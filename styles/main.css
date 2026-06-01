@@ -1522,8 +1522,8 @@ html {
   flex-shrink: 0;
 }
 /* En el app-header (páginas de contenido): reordena visualmente al extremo derecho */
-.app-header .header-breadcrumb { order: 1; }   /* breadcrumb en el medio */
-.app-header .theme-toggle       { order: 2; padding-right: var(--sp-2); }  /* toggle al final */
+.app-header .header-breadcrumb { order: 1; }
+.app-header .theme-toggle      { order: 2; margin-right: var(--sp-4); }
 .theme-toggle:hover {
   color: var(--text-primary);
   background: var(--bg-elevated);
