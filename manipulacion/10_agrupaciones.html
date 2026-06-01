@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agrupaciones con groupby() — Manipulación · Grow Up Data Analytics</title>
+  <meta name="description" content="groupby() con agg(), transform() y filter(). El corazón del análisis de datos en pandas — suma, promedio, conteo y estadísticas personalizadas por grupos.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/sidebar.css">
+  <link rel="stylesheet" href="../styles/code.css">
+  <link rel="stylesheet" href="../styles/animations.css">
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="app-shell" data-page="manipulacion-agrupaciones">
+
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-logo-area">
+      <a href="../index.html" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="../assets/Logo.png" alt="Grow Up Data Analytics"
+             style="height:30px;width:auto;display:block;"
+             onerror="this.style.display='none'">
+      </a>
+    </div>
+    <button class="header-nav-toggle" id="hamburger" aria-label="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html" class="breadcrumb-item">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Manipulación</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">10. Agrupaciones</span>
+    </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+  </header>
+
+  <div class="app-body">
+
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del curso">
+      <div class="sidebar-mobile-header">
+        <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:var(--w-semibold);color:var(--text-primary);">Grow Up <span style="color:var(--accent);">Data Analytics</span></div>
+        <button class="sidebar-mobile-close" id="sidebarClose" aria-label="Cerrar menú">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+            <nav class="sidebar-nav">
+        <div class="nav-section collapsed" data-section="fundamentos">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">01</span><span>Fundamentos</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../fundamentos/01_comentarios.html" class="nav-item"><span class="nav-item-number">01</span>Comentarios</a></li>
+            <li><a href="../fundamentos/02_operaciones_aritmeticas.html" class="nav-item"><span class="nav-item-number">02</span>Operaciones aritméticas</a></li>
+            <li><a href="../fundamentos/03_variables_tipos.html" class="nav-item"><span class="nav-item-number">03</span>Variables y tipos</a></li>
+            <li><a href="../fundamentos/04_strings_metodos.html" class="nav-item"><span class="nav-item-number">04</span>Strings — métodos</a></li>
+            <li><a href="../fundamentos/05_listas.html" class="nav-item"><span class="nav-item-number">05</span>Listas</a></li>
+            <li><a href="../fundamentos/06_tuplas.html" class="nav-item"><span class="nav-item-number">06</span>Tuplas</a></li>
+            <li><a href="../fundamentos/07_sets.html" class="nav-item"><span class="nav-item-number">07</span>Sets</a></li>
+            <li><a href="../fundamentos/08_diccionarios.html" class="nav-item"><span class="nav-item-number">08</span>Diccionarios</a></li>
+            <li><a href="../fundamentos/09_bucles.html" class="nav-item"><span class="nav-item-number">09</span>Bucles</a></li>
+            <li><a href="../fundamentos/10_condicionales.html" class="nav-item"><span class="nav-item-number">10</span>Condicionales</a></li>
+            <li><a href="../fundamentos/11_funciones.html" class="nav-item"><span class="nav-item-number">11</span>Funciones</a></li>
+            <li><a href="../fundamentos/12_dataframes_intro.html" class="nav-item"><span class="nav-item-number">12</span>DataFrames — intro</a></li>
+            <li><a href="../fundamentos/13_numpy_algebra.html" class="nav-item"><span class="nav-item-number">13</span>NumPy y álgebra lineal</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section" data-section="manipulacion">
+          <button class="nav-section-toggle" aria-expanded="true"><span class="nav-section-number">02</span><span>Manipulación</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="01_importacion_csv.html" class="nav-item"><span class="nav-item-number">01</span>Importar CSV</a></li>
+            <li><a href="02_importacion_excel.html" class="nav-item"><span class="nav-item-number">02</span>Importar Excel</a></li>
+            <li><a href="03_importacion_sql.html" class="nav-item"><span class="nav-item-number">03</span>Importar SQL</a></li>
+            <li><a href="04_importacion_json.html" class="nav-item"><span class="nav-item-number">04</span>Importar JSON</a></li>
+            <li><a href="05_importacion_glob.html" class="nav-item"><span class="nav-item-number">05</span>Importar con Glob</a></li>
+            <li><a href="06_importacion_web.html" class="nav-item"><span class="nav-item-number">06</span>Importar de la web</a></li>
+            <li><a href="07_exploracion_carga.html" class="nav-item"><span class="nav-item-number">07</span>Exploración y carga</a></li>
+            <li><a href="08_filtrado_condicional.html" class="nav-item"><span class="nav-item-number">08</span>Filtrado condicional</a></li>
+            <li><a href="09_transformacion_columnas.html" class="nav-item"><span class="nav-item-number">09</span>Transformación</a></li>
+            <li><a href="10_agrupaciones.html" class="nav-item active"><span class="nav-item-number">10</span>Agrupaciones</a></li>
+            <li><a href="11_limpieza_validacion.html" class="nav-item"><span class="nav-item-number">11</span>Limpieza y validación</a></li>
+            <li><a href="12_combinacion_fechas.html" class="nav-item"><span class="nav-item-number">12</span>Combinación y fechas</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="visualizacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">03</span><span>Visualización</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li class="nav-subsection-label">Matplotlib</li>
+            <li><a href="../visualizacion/matplotlib/01_line_plot.html" class="nav-item"><span class="nav-item-number">01</span>Line plot</a></li>
+            <li><a href="../visualizacion/matplotlib/02_scatter_plot.html" class="nav-item"><span class="nav-item-number">02</span>Scatter plot</a></li>
+            <li><a href="../visualizacion/matplotlib/03_bar_chart.html" class="nav-item"><span class="nav-item-number">03</span>Bar chart</a></li>
+            <li><a href="../visualizacion/matplotlib/04_histogram.html" class="nav-item"><span class="nav-item-number">04</span>Histogram</a></li>
+            <li><a href="../visualizacion/matplotlib/05_box_plot.html" class="nav-item"><span class="nav-item-number">05</span>Box plot</a></li>
+            <li><a href="../visualizacion/matplotlib/06_violin_plot.html" class="nav-item"><span class="nav-item-number">06</span>Violin plot</a></li>
+            <li><a href="../visualizacion/matplotlib/07_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>Heatmap</a></li>
+            <li><a href="../visualizacion/matplotlib/08_pie_chart.html" class="nav-item"><span class="nav-item-number">08</span>Pie chart</a></li>
+            <li><a href="../visualizacion/matplotlib/09_subplots.html" class="nav-item"><span class="nav-item-number">09</span>Subplots</a></li>
+            <li class="nav-subsection-label">Seaborn</li>
+            <li><a href="../visualizacion/seaborn/01_sns_scatterplot.html" class="nav-item"><span class="nav-item-number">01</span>sns.scatterplot</a></li>
+            <li><a href="../visualizacion/seaborn/02_sns_lineplot.html" class="nav-item"><span class="nav-item-number">02</span>sns.lineplot</a></li>
+            <li><a href="../visualizacion/seaborn/03_sns_barplot.html" class="nav-item"><span class="nav-item-number">03</span>sns.barplot</a></li>
+            <li><a href="../visualizacion/seaborn/04_sns_boxplot.html" class="nav-item"><span class="nav-item-number">04</span>sns.boxplot</a></li>
+            <li><a href="../visualizacion/seaborn/05_sns_violinplot.html" class="nav-item"><span class="nav-item-number">05</span>sns.violinplot</a></li>
+            <li><a href="../visualizacion/seaborn/06_sns_histplot.html" class="nav-item"><span class="nav-item-number">06</span>sns.histplot</a></li>
+            <li><a href="../visualizacion/seaborn/07_sns_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>sns.heatmap</a></li>
+            <li><a href="../visualizacion/seaborn/08_sns_pairplot.html" class="nav-item"><span class="nav-item-number">08</span>sns.pairplot</a></li>
+            <li><a href="../visualizacion/seaborn/09_sns_regplot.html" class="nav-item"><span class="nav-item-number">09</span>sns.regplot</a></li>
+            <li><a href="../visualizacion/seaborn/10_sns_facetgrid.html" class="nav-item"><span class="nav-item-number">10</span>sns.FacetGrid</a></li>
+            <li class="nav-subsection-label">Plotly Express</li>
+            <li><a href="../visualizacion/plotly/01_px_scatter.html" class="nav-item"><span class="nav-item-number">01</span>px.scatter</a></li>
+            <li><a href="../visualizacion/plotly/02_px_line.html" class="nav-item"><span class="nav-item-number">02</span>px.line</a></li>
+            <li><a href="../visualizacion/plotly/03_px_bar.html" class="nav-item"><span class="nav-item-number">03</span>px.bar</a></li>
+            <li><a href="../visualizacion/plotly/04_px_histogram.html" class="nav-item"><span class="nav-item-number">04</span>px.histogram</a></li>
+            <li><a href="../visualizacion/plotly/05_px_box.html" class="nav-item"><span class="nav-item-number">05</span>px.box</a></li>
+            <li><a href="../visualizacion/plotly/06_px_violin.html" class="nav-item"><span class="nav-item-number">06</span>px.violin</a></li>
+            <li><a href="../visualizacion/plotly/07_px_pie.html" class="nav-item"><span class="nav-item-number">07</span>px.pie</a></li>
+            <li><a href="../visualizacion/plotly/08_px_sunburst.html" class="nav-item"><span class="nav-item-number">08</span>px.sunburst</a></li>
+            <li><a href="../visualizacion/plotly/09_px_treemap.html" class="nav-item"><span class="nav-item-number">09</span>px.treemap</a></li>
+            <li><a href="../visualizacion/plotly/10_px_choropleth.html" class="nav-item"><span class="nav-item-number">10</span>px.choropleth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+    <main class="main-content">
+      <article class="content-wrapper">
+
+        <header class="topic-header">
+          <div class="module-tag">Módulo 2 — Manipulación de datos</div>
+          <h1 class="topic-title">Agrupaciones con groupby()</h1>
+          <p class="topic-description">
+            <code>groupby()</code> con <code>agg()</code>, <code>transform()</code> y <code>filter()</code>.
+            El corazón del análisis de datos en pandas — suma, promedio, conteo y estadísticas personalizadas por grupos.
+          </p>
+          <div class="topic-meta">
+            <span>⏱ Lectura: ~12 min</span>
+            <span>📗 Nivel: Intermedio</span>
+            <span>🐼 pandas 2.x</span>
+          </div>
+        </header>
+
+        <div class="tab-container" data-tab-group="agrupaciones">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn" data-tab="basico" role="tab">groupby básico</button>
+            <button class="tab-btn" data-tab="agg" role="tab">agg()</button>
+            <button class="tab-btn" data-tab="transform" role="tab">transform()</button>
+            <button class="tab-btn" data-tab="otras" role="tab">Otras funciones</button>
+            <button class="tab-btn" data-tab="ejercicio" role="tab">Ejercicio</button>
+          </div>
+
+          <!-- ── TAB: GROUPBY BÁSICO ── -->
+          <div class="tab-panel prose" data-panel="basico">
+            <h2>groupby() — agrupación de datos</h2>
+            <p><code>groupby()</code> divide el DataFrame en grupos según los valores de una o más columnas, aplica una función a cada grupo y combina los resultados. Es el equivalente del <code>GROUP BY</code> de SQL.</p>
+
+            <h3>Agrupación por una columna</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import pandas as pd
+
+# Suma por region
+df.groupby("region")["monto"].sum()
+
+# Promedio
+df.groupby("region")["monto"].mean()
+
+# Conteo de filas por grupo
+df.groupby("region")["monto"].count()
+
+# as_index=False — region queda como columna normal (no como indice)
+df.groupby("region", as_index=False)["monto"].sum()</code></pre>
+            </div>
+
+            <h3>Agrupación por múltiples columnas</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python"># Dos columnas de agrupacion
+resumen = df.groupby(["region", "categoria"])["monto"].sum()
+# Resultado con MultiIndex — (region, categoria) como indice
+
+# Aplanar el resultado con reset_index()
+resumen = resumen.reset_index()
+# Ahora region y categoria son columnas normales
+
+# dropna=False: incluir grupos con valores NaN en la clave
+df.groupby("region", dropna=False)["monto"].sum()</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: AGG ── -->
+          <div class="tab-panel prose" data-panel="agg">
+            <h2>agg() — agregaciones flexibles</h2>
+            <p><code>agg()</code> permite aplicar una o varias funciones de agregación en una sola llamada. Es más potente y expresivo que usar las funciones directamente.</p>
+
+            <h3>Función única</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">df.groupby("region")["monto"].agg("sum")
+df.groupby("region")["monto"].agg("mean")
+df.groupby("region")["monto"].agg("count")
+df.groupby("region")["monto"].agg("nunique")  # valores unicos</code></pre>
+            </div>
+
+            <h3>Lista de funciones</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python"># Multiples funciones — resultado con MultiIndex de columnas
+df.groupby("region")["monto"].agg(["sum", "mean", "count", "std"])
+
+# Resultado:
+#          sum       mean  count        std
+# region
+# Centro  ...       ...    ...         ...
+# Norte   ...       ...    ...         ...
+# Sur     ...       ...    ...         ...</code></pre>
+            </div>
+
+            <h3>Diccionario — función diferente por columna</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">resumen = df.groupby("region").agg({
+    "monto":    ["sum", "mean"],
+    "cantidad": "sum",
+    "cliente":  "nunique"   # clientes unicos por region
+})
+
+# Aplanar columnas MultiIndex
+resumen.columns = ["_".join(c) for c in resumen.columns]
+resumen = resumen.reset_index()
+# Columnas: region, monto_sum, monto_mean, cantidad_sum, cliente_nunique</code></pre>
+            </div>
+
+            <h3>Named aggregations (sintaxis moderna)</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python"># Nombres de columna directos — sin MultiIndex
+resumen = df.groupby("region").agg(
+    total_ventas  = ("monto", "sum"),
+    promedio      = ("monto", "mean"),
+    pedidos       = ("monto", "count"),
+    clientes_unic = ("cliente", "nunique"),
+    monto_max     = ("monto", "max")
+).reset_index()
+
+print(resumen)</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: TRANSFORM ── -->
+          <div class="tab-panel prose" data-panel="transform">
+            <h2>transform() y filter()</h2>
+
+            <h3>transform() — resultado con el mismo índice original</h3>
+            <p>A diferencia de <code>agg()</code>, <code>transform()</code> devuelve una Serie con el mismo índice y longitud que el DataFrame original, lo que permite usarla directamente como nueva columna.</p>
+
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import pandas as pd
+
+# Total de ventas por region repetido en cada fila
+df["total_region"] = df.groupby("region")["monto"].transform("sum")
+
+# Porcentaje de cada pedido respecto al total de su region
+df["pct_region"] = (df["monto"] / df["total_region"] * 100).round(2)
+
+# Normalizar (z-score) dentro del grupo
+df["monto_zscore"] = df.groupby("region")["monto"].transform(
+    lambda x: (x - x.mean()) / x.std()
+)
+
+# Rellenar nulos con la media del grupo
+df["precio"] = df.groupby("categoria")["precio"].transform(
+    lambda x: x.fillna(x.mean())
+)</code></pre>
+            </div>
+
+            <h3>filter() — conservar o eliminar grupos completos</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python"># Conservar solo regiones con mas de 100 pedidos
+df_filtrado = df.groupby("region").filter(lambda x: len(x) > 100)
+
+# Conservar grupos cuyo total supere 50000
+df_grandes = df.groupby("region").filter(
+    lambda x: x["monto"].sum() > 50_000
+)
+
+# Eliminar grupos con menos de 5 registros (grupos muy pequenos)
+df_limpio = df.groupby("categoria").filter(lambda x: len(x) >= 5)</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: OTRAS FUNCIONES ── -->
+          <div class="tab-panel prose" data-panel="otras">
+            <h2>Otras funciones útiles con groupby</h2>
+
+            <h3>nlargest y nsmallest por grupo</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python"># Top 3 productos por region segun monto
+top3 = (
+    df.groupby("region", group_keys=False)
+    .apply(lambda x: x.nlargest(3, "monto"))
+    .reset_index(drop=True)
+)
+
+# Forma alternativa con sort + groupby
+top3 = (
+    df.sort_values("monto", ascending=False)
+    .groupby("region")
+    .head(3)
+    .reset_index(drop=True)
+)</code></pre>
+            </div>
+
+            <h3>value_counts con normalize</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python"># Conteo con proporciones
+df["region"].value_counts()
+df["region"].value_counts(normalize=True)   # proporciones (suma 1)
+df["region"].value_counts(sort=False)       # sin ordenar
+df["region"].value_counts(dropna=False)     # incluir NaN</code></pre>
+            </div>
+
+            <h3>Aplanar columnas MultiIndex</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">resumen = df.groupby("region")["monto"].agg(["sum", "mean", "count"])
+# Columnas: MultiIndex [('monto', 'sum'), ('monto', 'mean'), ...]
+
+# Aplanar con join
+resumen.columns = ["_".join(c).strip() for c in resumen.columns.values]
+resumen = resumen.reset_index()
+# Columnas: region, monto_sum, monto_mean, monto_count</code></pre>
+            </div>
+
+            <div class="info-box info-box--tip">
+              <span class="info-box-icon">💡</span>
+              <span>Usa la sintaxis de <strong>named aggregations</strong> (<code>agg(nombre=(col, func))</code>) para evitar el MultiIndex de columnas desde el inicio. Es la forma más limpia y legible en pandas moderno.</span>
+            </div>
+          </div>
+
+          <!-- ── TAB: EJERCICIO ── -->
+          <div class="tab-panel" data-panel="ejercicio">
+            <div class="exercise-block">
+              <div class="exercise-header">
+                <div class="exercise-icon">🧪</div>
+                <h3>Ejercicio: análisis de ventas por región y categoría</h3>
+              </div>
+              <p>Calcula totales, promedios, conteos y porcentajes del total por grupo. Encuentra los 3 productos más vendidos por categoría.</p>
+
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span></div><button class="copy-btn"></button></div>
+                <pre><code class="language-python">import pandas as pd
+import numpy as np
+
+np.random.seed(5)
+n = 600
+productos = [f"Prod-{i:02d}" for i in range(1, 21)]
+df = pd.DataFrame({
+    "region":    np.random.choice(["Norte", "Sur", "Centro", "Este"], n),
+    "categoria": np.random.choice(["Electronica", "Ropa", "Alimentos"], n),
+    "producto":  np.random.choice(productos, n),
+    "monto":     np.random.uniform(100, 5000, n).round(2),
+    "cantidad":  np.random.randint(1, 20, n),
+})
+
+# TODO 1: Total, promedio, conteo y max de monto por region (named agg)
+resumen_region = ...
+
+# TODO 2: Por region y categoria: suma de monto y promedio de cantidad
+resumen_rc = ...
+
+# TODO 3: Columna pct_total: % de cada pedido sobre el total global
+df["pct_total"] = ...
+
+# TODO 4: Columna pct_region: % sobre el total de su region (usar transform)
+df["pct_region"] = ...
+
+# TODO 5: Top 3 productos por categoria segun suma de monto
+top3 = ...</code></pre>
+              </div>
+
+              <details class="solution-details">
+                <summary>Ver solución</summary>
+                <div>
+                  <div class="code-block">
+                    <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Solución</span></div><button class="copy-btn"></button></div>
+                    <pre><code class="language-python">import pandas as pd
+import numpy as np
+
+np.random.seed(5)
+n = 600
+productos = [f"Prod-{i:02d}" for i in range(1, 21)]
+df = pd.DataFrame({
+    "region":    np.random.choice(["Norte", "Sur", "Centro", "Este"], n),
+    "categoria": np.random.choice(["Electronica", "Ropa", "Alimentos"], n),
+    "producto":  np.random.choice(productos, n),
+    "monto":     np.random.uniform(100, 5000, n).round(2),
+    "cantidad":  np.random.randint(1, 20, n),
+})
+
+# 1. Resumen por region
+resumen_region = df.groupby("region").agg(
+    total_monto  = ("monto", "sum"),
+    promedio     = ("monto", "mean"),
+    pedidos      = ("monto", "count"),
+    monto_max    = ("monto", "max")
+).round(2).reset_index()
+print(resumen_region)
+
+# 2. Por region y categoria
+resumen_rc = df.groupby(["region", "categoria"]).agg(
+    suma_monto       = ("monto", "sum"),
+    prom_cantidad    = ("cantidad", "mean")
+).round(2).reset_index()
+print(resumen_rc.head(8))
+
+# 3. % de cada pedido sobre el total global
+total_global = df["monto"].sum()
+df["pct_total"] = (df["monto"] / total_global * 100).round(4)
+
+# 4. % sobre el total de su region (transform)
+df["total_region"] = df.groupby("region")["monto"].transform("sum")
+df["pct_region"]   = (df["monto"] / df["total_region"] * 100).round(2)
+print(df[["region", "monto", "pct_region"]].head(10))
+
+# 5. Top 3 productos por categoria
+top3 = (
+    df.groupby(["categoria", "producto"])
+    .agg(venta_total=("monto", "sum"))
+    .reset_index()
+    .sort_values(["categoria", "venta_total"], ascending=[True, False])
+    .groupby("categoria")
+    .head(3)
+)
+print(top3)</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+        </div><!-- /tab-container -->
+
+        <nav style="display:flex;justify-content:space-between;align-items:center;padding:var(--sp-8) 0;border-top:1px solid var(--border-faint);margin-top:var(--sp-8);">
+          <a href="09_transformacion_columnas.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            09. Transformación de columnas
+          </a>
+          <a href="11_limpieza_validacion.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            11. Limpieza y validación
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </nav>
+
+        <footer class="page-footer">
+          <span>Grow Up Data Analytics · Python para Ciencia de Datos</span>
+        </footer>
+
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/copy-code.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/tabs.js"></script>
+  <script src="../js/theme.js"></script>
+</body>
+</html>

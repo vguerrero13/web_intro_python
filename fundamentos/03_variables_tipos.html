@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Variables y Tipos de Datos — Fundamentos · Grow Up Data Analytics</title>
+  <meta name="description" content="Variables, tipos primitivos de Python (int, float, str, bool, None), conversión entre tipos y las funciones type() e isinstance().">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/sidebar.css">
+  <link rel="stylesheet" href="../styles/code.css">
+  <link rel="stylesheet" href="../styles/animations.css">
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="app-shell" data-page="fundamentos-variables">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-logo-area">
+      <a href="../index.html" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="../assets/Logo.png" alt="Grow Up Data Analytics" style="height:30px;width:auto;display:block;" onerror="this.style.display='none'">
+      </a>
+    </div>
+    <button class="header-nav-toggle" id="hamburger" aria-label="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html" class="breadcrumb-item">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Fundamentos</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">03. Variables y tipos</span>
+    </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del curso">
+      <div class="sidebar-mobile-header">
+        <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:var(--w-semibold);color:var(--text-primary);">Grow Up <span style="color:var(--accent);">Data Analytics</span></div>
+        <button class="sidebar-mobile-close" id="sidebarClose" aria-label="Cerrar menú">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+            <nav class="sidebar-nav">
+        <div class="nav-section" data-section="fundamentos">
+          <button class="nav-section-toggle" aria-expanded="true"><span class="nav-section-number">01</span><span>Fundamentos</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="01_comentarios.html" class="nav-item"><span class="nav-item-number">01</span>Comentarios</a></li>
+            <li><a href="02_operaciones_aritmeticas.html" class="nav-item"><span class="nav-item-number">02</span>Operaciones aritméticas</a></li>
+            <li><a href="03_variables_tipos.html" class="nav-item active"><span class="nav-item-number">03</span>Variables y tipos</a></li>
+            <li><a href="04_strings_metodos.html" class="nav-item"><span class="nav-item-number">04</span>Strings — métodos</a></li>
+            <li><a href="05_listas.html" class="nav-item"><span class="nav-item-number">05</span>Listas</a></li>
+            <li><a href="06_tuplas.html" class="nav-item"><span class="nav-item-number">06</span>Tuplas</a></li>
+            <li><a href="07_sets.html" class="nav-item"><span class="nav-item-number">07</span>Sets</a></li>
+            <li><a href="08_diccionarios.html" class="nav-item"><span class="nav-item-number">08</span>Diccionarios</a></li>
+            <li><a href="09_bucles.html" class="nav-item"><span class="nav-item-number">09</span>Bucles</a></li>
+            <li><a href="10_condicionales.html" class="nav-item"><span class="nav-item-number">10</span>Condicionales</a></li>
+            <li><a href="11_funciones.html" class="nav-item"><span class="nav-item-number">11</span>Funciones</a></li>
+            <li><a href="12_dataframes_intro.html" class="nav-item"><span class="nav-item-number">12</span>DataFrames — intro</a></li>
+            <li><a href="13_numpy_algebra.html" class="nav-item"><span class="nav-item-number">13</span>NumPy y álgebra lineal</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="manipulacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">02</span><span>Manipulación</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../manipulacion/01_importacion_csv.html" class="nav-item"><span class="nav-item-number">01</span>Importar CSV</a></li>
+            <li><a href="../manipulacion/02_importacion_excel.html" class="nav-item"><span class="nav-item-number">02</span>Importar Excel</a></li>
+            <li><a href="../manipulacion/03_importacion_sql.html" class="nav-item"><span class="nav-item-number">03</span>Importar SQL</a></li>
+            <li><a href="../manipulacion/04_importacion_json.html" class="nav-item"><span class="nav-item-number">04</span>Importar JSON</a></li>
+            <li><a href="../manipulacion/05_importacion_glob.html" class="nav-item"><span class="nav-item-number">05</span>Importar con Glob</a></li>
+            <li><a href="../manipulacion/06_importacion_web.html" class="nav-item"><span class="nav-item-number">06</span>Importar de la web</a></li>
+            <li><a href="../manipulacion/07_exploracion_carga.html" class="nav-item"><span class="nav-item-number">07</span>Exploración y carga</a></li>
+            <li><a href="../manipulacion/08_filtrado_condicional.html" class="nav-item"><span class="nav-item-number">08</span>Filtrado condicional</a></li>
+            <li><a href="../manipulacion/09_transformacion_columnas.html" class="nav-item"><span class="nav-item-number">09</span>Transformación</a></li>
+            <li><a href="../manipulacion/10_agrupaciones.html" class="nav-item"><span class="nav-item-number">10</span>Agrupaciones</a></li>
+            <li><a href="../manipulacion/11_limpieza_validacion.html" class="nav-item"><span class="nav-item-number">11</span>Limpieza y validación</a></li>
+            <li><a href="../manipulacion/12_combinacion_fechas.html" class="nav-item"><span class="nav-item-number">12</span>Combinación y fechas</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="visualizacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">03</span><span>Visualización</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li class="nav-subsection-label">Matplotlib</li>
+            <li><a href="../visualizacion/matplotlib/01_line_plot.html" class="nav-item"><span class="nav-item-number">01</span>Line plot</a></li>
+            <li><a href="../visualizacion/matplotlib/02_scatter_plot.html" class="nav-item"><span class="nav-item-number">02</span>Scatter plot</a></li>
+            <li><a href="../visualizacion/matplotlib/03_bar_chart.html" class="nav-item"><span class="nav-item-number">03</span>Bar chart</a></li>
+            <li><a href="../visualizacion/matplotlib/04_histogram.html" class="nav-item"><span class="nav-item-number">04</span>Histogram</a></li>
+            <li><a href="../visualizacion/matplotlib/05_box_plot.html" class="nav-item"><span class="nav-item-number">05</span>Box plot</a></li>
+            <li><a href="../visualizacion/matplotlib/06_violin_plot.html" class="nav-item"><span class="nav-item-number">06</span>Violin plot</a></li>
+            <li><a href="../visualizacion/matplotlib/07_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>Heatmap</a></li>
+            <li><a href="../visualizacion/matplotlib/08_pie_chart.html" class="nav-item"><span class="nav-item-number">08</span>Pie chart</a></li>
+            <li><a href="../visualizacion/matplotlib/09_subplots.html" class="nav-item"><span class="nav-item-number">09</span>Subplots</a></li>
+            <li class="nav-subsection-label">Seaborn</li>
+            <li><a href="../visualizacion/seaborn/01_sns_scatterplot.html" class="nav-item"><span class="nav-item-number">01</span>sns.scatterplot</a></li>
+            <li><a href="../visualizacion/seaborn/02_sns_lineplot.html" class="nav-item"><span class="nav-item-number">02</span>sns.lineplot</a></li>
+            <li><a href="../visualizacion/seaborn/03_sns_barplot.html" class="nav-item"><span class="nav-item-number">03</span>sns.barplot</a></li>
+            <li><a href="../visualizacion/seaborn/04_sns_boxplot.html" class="nav-item"><span class="nav-item-number">04</span>sns.boxplot</a></li>
+            <li><a href="../visualizacion/seaborn/05_sns_violinplot.html" class="nav-item"><span class="nav-item-number">05</span>sns.violinplot</a></li>
+            <li><a href="../visualizacion/seaborn/06_sns_histplot.html" class="nav-item"><span class="nav-item-number">06</span>sns.histplot</a></li>
+            <li><a href="../visualizacion/seaborn/07_sns_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>sns.heatmap</a></li>
+            <li><a href="../visualizacion/seaborn/08_sns_pairplot.html" class="nav-item"><span class="nav-item-number">08</span>sns.pairplot</a></li>
+            <li><a href="../visualizacion/seaborn/09_sns_regplot.html" class="nav-item"><span class="nav-item-number">09</span>sns.regplot</a></li>
+            <li><a href="../visualizacion/seaborn/10_sns_facetgrid.html" class="nav-item"><span class="nav-item-number">10</span>sns.FacetGrid</a></li>
+            <li class="nav-subsection-label">Plotly Express</li>
+            <li><a href="../visualizacion/plotly/01_px_scatter.html" class="nav-item"><span class="nav-item-number">01</span>px.scatter</a></li>
+            <li><a href="../visualizacion/plotly/02_px_line.html" class="nav-item"><span class="nav-item-number">02</span>px.line</a></li>
+            <li><a href="../visualizacion/plotly/03_px_bar.html" class="nav-item"><span class="nav-item-number">03</span>px.bar</a></li>
+            <li><a href="../visualizacion/plotly/04_px_histogram.html" class="nav-item"><span class="nav-item-number">04</span>px.histogram</a></li>
+            <li><a href="../visualizacion/plotly/05_px_box.html" class="nav-item"><span class="nav-item-number">05</span>px.box</a></li>
+            <li><a href="../visualizacion/plotly/06_px_violin.html" class="nav-item"><span class="nav-item-number">06</span>px.violin</a></li>
+            <li><a href="../visualizacion/plotly/07_px_pie.html" class="nav-item"><span class="nav-item-number">07</span>px.pie</a></li>
+            <li><a href="../visualizacion/plotly/08_px_sunburst.html" class="nav-item"><span class="nav-item-number">08</span>px.sunburst</a></li>
+            <li><a href="../visualizacion/plotly/09_px_treemap.html" class="nav-item"><span class="nav-item-number">09</span>px.treemap</a></li>
+            <li><a href="../visualizacion/plotly/10_px_choropleth.html" class="nav-item"><span class="nav-item-number">10</span>px.choropleth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+    <main class="main-content">
+      <article class="content-wrapper">
+
+        <header class="topic-header">
+          <div class="module-tag">Módulo 1 — Fundamentos</div>
+          <h1 class="topic-title">Variables y Tipos de Datos</h1>
+          <p class="topic-description">Variables, tipos primitivos de Python (int, float, str, bool, None), conversión entre tipos y las funciones type() e isinstance().</p>
+          <div class="topic-meta">
+            <span>⏱ Lectura: ~10 min</span>
+            <span>📘 Nivel: Básico</span>
+            <span>🐍 Python 3.x</span>
+          </div>
+        </header>
+
+        <div class="tab-container" data-tab-group="variables">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn" data-tab="variables" role="tab">Variables</button>
+            <button class="tab-btn" data-tab="tipos" role="tab">Tipos de datos</button>
+            <button class="tab-btn" data-tab="conversiones" role="tab">Conversiones</button>
+            <button class="tab-btn" data-tab="alcance" role="tab">Alcance</button>
+            <button class="tab-btn" data-tab="ejercicio" role="tab">Ejercicio</button>
+          </div>
+
+          <!-- VARIABLES -->
+          <div class="tab-panel prose" data-panel="variables">
+            <h2>Asignación de variables</h2>
+            <p>En Python, una variable es una <strong>etiqueta que apunta a un objeto en memoria</strong>. No se declara el tipo; Python lo infiere automáticamente.</p>
+
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python"># Asignacion basica
+nombre = "Ana"
+edad = 28
+sueldo = 850_000.0
+activo = True
+
+# Python infiere el tipo automaticamente
+print(type(nombre))  # &lt;class 'str'&gt;
+print(type(edad))    # &lt;class 'int'&gt;
+print(type(sueldo))  # &lt;class 'float'&gt;
+
+# Asignacion multiple en una linea
+a, b, c = 1, 2, 3
+print(a, b, c)  # 1 2 3
+
+# Asignar el mismo valor a varias variables
+x = y = z = 0
+print(x, y, z)  # 0 0 0
+
+# Intercambio Pythonico (sin variable temporal)
+a, b = 10, 20
+a, b = b, a
+print(a, b)  # 20 10</code></pre>
+            </div>
+
+            <div class="info-box info-box--tip">
+              <span class="info-box-icon">💡</span>
+              <div>
+                <strong>Convenciones de nomenclatura en Python (PEP 8):</strong>
+                <table class="comparison-table" style="margin-top:var(--sp-3);">
+                  <thead><tr><th>Estilo</th><th>Uso</th><th>Ejemplo</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>snake_case</code></td><td>Variables y funciones</td><td><code>precio_total</code></td></tr>
+                    <tr><td><code>PascalCase</code></td><td>Clases</td><td><code>ClienteVIP</code></td></tr>
+                    <tr><td><code>MAYUSCULAS</code></td><td>Constantes</td><td><code>TASA_IVA = 0.13</code></td></tr>
+                    <tr><td><code>_privado</code></td><td>Uso interno / privado</td><td><code>_cache</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <h3>Buenos nombres vs. malos nombres</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python"># ❌ MAL — nombres sin significado
+x = 72.0
+y = 1.75
+z = x / y ** 2
+
+# ✅ BIEN — nombres descriptivos
+peso_kg = 72.0
+altura_m = 1.75
+imc = peso_kg / altura_m ** 2
+
+# ❌ MAL — abreviaciones crípticas
+pu = 5000
+c = 3
+tt = pu * c
+
+# ✅ BIEN — contexto claro
+precio_unitario = 5_000
+cantidad = 3
+total = precio_unitario * cantidad
+
+# Constantes con MAYUSCULAS
+TASA_IVA = 0.13
+IVA = total * TASA_IVA</code></pre>
+            </div>
+          </div>
+
+          <!-- TIPOS DE DATOS -->
+          <div class="tab-panel prose" data-panel="tipos">
+            <h2>Tipos primitivos en Python</h2>
+
+            <h3>int — Números enteros</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python"># Enteros de precision arbitraria (sin desbordamiento)
+poblacion = 8_000_000_000    # separador visual _
+factorial_grande = 2 ** 100  # Python lo maneja sin problema
+
+# Diferentes bases
+binario = 0b1010    # base 2  -> 10
+octal   = 0o17      # base 8  -> 15
+hexadec = 0xFF      # base 16 -> 255
+
+print(binario, octal, hexadec)  # 10 15 255
+
+# Convertir entre bases
+print(bin(255))   # '0b11111111'
+print(oct(255))   # '0o377'
+print(hex(255))   # '0xff'</code></pre>
+            </div>
+
+            <h3>float — Números decimales</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python">precio = 1_299.99
+tasa   = 3.5e-2     # notacion cientifica: 0.035
+grande = 1.5e10     # 15000000000.0
+
+# Valores especiales
+infinito   = float('inf')
+neg_inf    = float('-inf')
+no_es_num  = float('nan')   # Not a Number
+
+print(infinito > 10**1000)  # True
+print(no_es_num == no_es_num)  # False  — NaN no es igual a si mismo!
+
+# ⚠️ Precision de punto flotante (IEEE 754)
+print(0.1 + 0.2)          # 0.30000000000000004
+print(0.1 + 0.2 == 0.3)   # False  — NO comparar floats con ==
+
+# Alternativas para comparar floats
+import math
+print(math.isclose(0.1 + 0.2, 0.3))  # True  — forma correcta
+print(round(0.1 + 0.2, 10) == 0.3)   # True</code></pre>
+            </div>
+
+            <h3>str — Cadenas de texto</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python"># Comillas simples o dobles (equivalentes)
+producto = 'Laptop'
+marca    = "Dell"
+
+# Triple comilla — strings multilinea
+descripcion = """Laptop Dell
+16 GB RAM
+512 GB SSD"""
+
+# f-string (Python 3.6+) — la forma preferida para formatear
+nombre = "Maria"
+edad   = 30
+print(f"Hola {nombre}, tienes {edad} anios")
+print(f"Precio con IVA: {1000 * 1.13:,.2f}")  # formateo numerico
+
+# r-string — raw string, ignora secuencias de escape
+ruta = r"C:\Users\data\archivo.csv"
+patron = r"\d{3}-\d{4}"  # util para expresiones regulares
+
+# Concatenacion y repeticion
+saludo = "Hola" + " " + "mundo"
+linea  = "-" * 30
+print(linea)  # ------------------------------</code></pre>
+            </div>
+
+            <h3>bool — Booleanos</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python">activo   = True
+inactivo = False
+
+# bool ES subclase de int en Python
+print(isinstance(True, int))   # True
+print(True + 1)                # 2
+print(True * 5)                # 5
+print(False + 10)              # 10
+
+# Valores "falsy" — se evaluan como False en contexto booleano
+valores_falsy = [False, 0, 0.0, 0j, "", [], {}, set(), None]
+
+for v in valores_falsy:
+    if not v:
+        print(f"{repr(v):12} es falsy")
+
+# Todo lo demas es "truthy"
+print(bool(42))       # True
+print(bool("hola"))   # True
+print(bool([1, 2]))   # True</code></pre>
+            </div>
+
+            <h3>None — Ausencia de valor</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python">resultado = None  # valor aun no disponible
+
+# Siempre comparar con "is", no con "=="
+if resultado is None:
+    print("Sin resultado todavia")
+
+if resultado is not None:
+    print(f"Resultado: {resultado}")
+
+# None NO es lo mismo que 0, "" o False
+print(None == 0)      # False
+print(None == "")     # False
+print(None == False)  # False
+print(None is None)   # True  — singleton, hay un solo None
+
+# Funcion que puede retornar None
+def buscar_cliente(id_cliente):
+    """Retorna datos del cliente o None si no existe."""
+    clientes = {1: "Ana", 2: "Luis"}
+    return clientes.get(id_cliente)  # .get() retorna None si no encuentra
+
+cliente = buscar_cliente(99)
+nombre = cliente if cliente is not None else "Desconocido"
+print(nombre)  # Desconocido</code></pre>
+            </div>
+          </div>
+
+          <!-- CONVERSIONES -->
+          <div class="tab-panel prose" data-panel="conversiones">
+            <h2>Conversión entre tipos (casting)</h2>
+            <p>Python no convierte tipos automáticamente. Debes ser explícito, lo cual previene errores silenciosos.</p>
+
+            <h3>int() — convertir a entero</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python"># Desde string
+print(int("42"))       # 42
+print(int("-7"))       # -7
+
+# Desde float — TRUNCA (no redondea)
+print(int(3.9))        # 3   (no 4!)
+print(int(-3.9))       # -3  (no -4!)
+
+# Desde bool
+print(int(True))       # 1
+print(int(False))      # 0
+
+# Con base numerica
+print(int("0xFF", 16)) # 255
+print(int("0b1010", 2)) # 10
+print(int("17", 8))    # 15  — octal
+
+# ❌ Esto lanza ValueError
+# int("3.14")  — no puede convertir string con punto decimal</code></pre>
+            </div>
+
+            <div class="info-box info-box--warning">
+              <span class="info-box-icon">⚠️</span>
+              <span><code>int("3.14")</code> lanza <code>ValueError</code>. El string debe representar un entero válido. Para convertir <code>"3.14"</code> a entero, usa <code>int(float("3.14"))</code>.</span>
+            </div>
+
+            <h3>float() y str()</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python"># float() — a numero decimal
+print(float("3.14"))   # 3.14
+print(float("1e3"))    # 1000.0
+print(float(42))       # 42.0
+print(float(True))     # 1.0
+
+# str() — a cadena de texto
+print(str(1_299))      # '1299'
+print(str(3.14))       # '3.14'
+print(str(True))       # 'True'
+print(str(None))       # 'None'
+
+# bool() — a booleano
+print(bool(0))         # False
+print(bool(""))        # False
+print(bool([]))        # False
+print(bool(42))        # True
+print(bool("hola"))    # True
+print(bool([0]))       # True  — lista con un elemento (aunque sea 0)
+
+# Caso comun: string de API -> float -> int
+precio_api = "1299.99"
+precio = int(float(precio_api))  # primero float, luego int
+print(precio)  # 1299</code></pre>
+            </div>
+
+            <h3>type() vs isinstance()</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python">x = 42
+
+# type() — tipo exacto del objeto
+print(type(x))          # &lt;class 'int'&gt;
+print(type(x) == int)   # True  — compara tipo exacto
+
+# isinstance() — preferida para verificaciones (respeta herencia)
+print(isinstance(x, int))           # True
+print(isinstance(x, (int, float)))  # True — acepta tupla de tipos
+
+# La diferencia importa con herencia: bool es subclase de int
+print(type(True) == int)       # False  — type() no sube por herencia
+print(isinstance(True, int))   # True   — isinstance() si lo detecta
+
+# Ejemplo practico: validar entrada
+def calcular_area(radio):
+    if not isinstance(radio, (int, float)):
+        raise TypeError(f"Se esperaba numero, recibido: {type(radio).__name__}")
+    if radio <= 0:
+        raise ValueError("El radio debe ser positivo")
+    import math
+    return math.pi * radio ** 2
+
+print(calcular_area(5))      # 78.539...
+# calcular_area("5")         # TypeError</code></pre>
+            </div>
+          </div>
+
+          <!-- ALCANCE -->
+          <div class="tab-panel prose" data-panel="alcance">
+            <h2>Alcance de variables (Scope)</h2>
+            <p>El <strong>alcance</strong> determina desde dónde es visible una variable. Python usa la regla <strong>LEGB</strong> para buscar nombres.</p>
+
+            <table class="comparison-table">
+              <thead>
+                <tr><th>Nivel</th><th>Nombre</th><th>Descripción</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>L</strong></td><td>Local</td><td>Variables definidas dentro de la función actual</td></tr>
+                <tr><td><strong>E</strong></td><td>Enclosing</td><td>Variables de funciones anidadas externas</td></tr>
+                <tr><td><strong>G</strong></td><td>Global</td><td>Variables definidas en el módulo (nivel superior)</td></tr>
+                <tr><td><strong>B</strong></td><td>Built-in</td><td>Nombres propios de Python: <code>print</code>, <code>len</code>, etc.</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Local vs Global</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python">contador = 0  # variable GLOBAL
+
+def incrementar():
+    # Sin 'global', Python crea una variable LOCAL nueva
+    # y la global no se modifica
+    local_var = 10  # solo existe dentro de esta funcion
+    print(f"local_var adentro: {local_var}")
+
+def incrementar_global():
+    global contador   # declara que usaremos la global
+    contador += 1
+
+incrementar()
+# print(local_var)  # NameError: no existe fuera de la funcion
+
+print(contador)    # 0 — no cambio
+incrementar_global()
+incrementar_global()
+print(contador)    # 2 — ahora si cambio</code></pre>
+            </div>
+
+            <div class="info-box info-box--warning">
+              <span class="info-box-icon">⚠️</span>
+              <span>Usa <code>global</code> con moderación. El código que depende de estado global es difícil de probar y depurar. Prefiere pasar valores como parámetros y retornarlos.</span>
+            </div>
+
+            <h3>nonlocal — funciones anidadas</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python">def crear_contador():
+    """Crea un contador usando closure."""
+    conteo = 0  # variable en el scope ENCLOSING
+
+    def incrementar():
+        nonlocal conteo   # modifica la variable del scope externo
+        conteo += 1
+        return conteo
+
+    def obtener():
+        return conteo  # lee el scope externo sin nonlocal
+
+    return incrementar, obtener
+
+inc, get = crear_contador()
+print(inc())  # 1
+print(inc())  # 2
+print(inc())  # 3
+print(get())  # 3
+
+# Regla LEGB en accion
+x = "global"
+
+def exterior():
+    x = "enclosing"
+    def interior():
+        # Python busca x en: Local -> Enclosing -> Global -> Built-in
+        print(x)  # "enclosing" (encontrado en E, no llega a G)
+    interior()
+
+exterior()  # enclosing</code></pre>
+            </div>
+          </div>
+
+          <!-- EJERCICIO -->
+          <div class="tab-panel" data-panel="ejercicio">
+            <div class="exercise-block">
+              <div class="exercise-header">
+                <div class="exercise-icon">🧪</div>
+                <h3>Ejercicio: procesar datos de una API</h3>
+              </div>
+              <p>Los datos llegan de una API como strings e ints mal tipados. Tu tarea es convertirlos, validarlos, aplicar IVA y construir un resumen.</p>
+
+              <div class="code-block">
+                <div class="code-header">
+                  <div class="code-header-left">
+                    <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                    <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span>
+                  </div>
+                  <button class="copy-btn" aria-label="Copiar"></button>
+                </div>
+                <pre><code class="language-python"># Datos tal como llegan de la API
+precio_str = "1299.99"   # float como string
+stock_str  = "50"        # int como string
+activo_int = 1           # bool como int
+
+TASA_IVA = 0.13
+
+# TODO 1: Convertir precio_str a float y stock_str a int
+# TODO 2: Convertir activo_int a bool usando bool()
+# TODO 3: Verificar tipos con isinstance()
+# TODO 4: Calcular precio_con_iva y total_inventario
+# TODO 5: Construir f-string de resumen y mostrarlo</code></pre>
+              </div>
+
+              <details class="solution-details">
+                <summary>Ver solución</summary>
+                <div>
+                  <div class="code-block">
+                    <div class="code-header">
+                      <div class="code-header-left">
+                        <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                        <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Solución</span>
+                      </div>
+                      <button class="copy-btn" aria-label="Copiar"></button>
+                    </div>
+                    <pre><code class="language-python"># Datos tal como llegan de la API
+precio_str = "1299.99"
+stock_str  = "50"
+activo_int = 1
+
+TASA_IVA = 0.13
+
+# ── Paso 1: Convertir tipos ────────────────────────────
+precio = float(precio_str)    # "1299.99" -> 1299.99
+stock  = int(stock_str)       # "50"      -> 50
+activo = bool(activo_int)     # 1         -> True
+
+# ── Paso 2: Verificar con isinstance ──────────────────
+assert isinstance(precio, float), "precio debe ser float"
+assert isinstance(stock, int),    "stock debe ser int"
+assert isinstance(activo, bool),  "activo debe ser bool"
+print("Tipos verificados correctamente")
+
+# ── Paso 3: Calcular ──────────────────────────────────
+precio_con_iva    = precio * (1 + TASA_IVA)
+total_inventario  = precio_con_iva * stock
+
+# ── Paso 4: Mostrar resumen ───────────────────────────
+estado = "Disponible" if activo else "Agotado"
+
+resumen = f"""
+=== Resumen de Producto ===
+Precio base:       {precio:>12,.2f}
+IVA (13%):         {precio * TASA_IVA:>12,.2f}
+Precio con IVA:    {precio_con_iva:>12,.2f}
+Stock:             {stock:>12} unidades
+Total inventario:  {total_inventario:>12,.2f}
+Estado:            {estado}
+==========================
+"""
+print(resumen)
+
+# ── Tipos finales verificados ─────────────────────────
+print(f"type(precio)  = {type(precio).__name__}")   # float
+print(f"type(stock)   = {type(stock).__name__}")     # int
+print(f"type(activo)  = {type(activo).__name__}")    # bool
+
+# ── Salida esperada: ──────────────────────────────────
+# === Resumen de Producto ===
+# Precio base:          1,299.99
+# IVA (13%):              169.00
+# Precio con IVA:       1,468.99
+# Stock:                      50 unidades
+# Total inventario:    73,449.37
+# Estado:            Disponible
+# ==========================</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <nav style="display:flex;justify-content:space-between;align-items:center;padding:var(--sp-8) 0;border-top:1px solid var(--border-faint);margin-top:var(--sp-8);">
+          <a href="02_operaciones_aritmeticas.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            02. Operaciones aritméticas
+          </a>
+          <a href="04_strings_metodos.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            04. Strings — métodos
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </nav>
+        <footer class="page-footer"><span>Grow Up Data Analytics · Python para Ciencia de Datos</span></footer>
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/copy-code.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/tabs.js"></script>
+  <script src="../js/theme.js"></script>
+</body>
+</html>

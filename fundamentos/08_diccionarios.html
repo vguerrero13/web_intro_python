@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diccionarios en Python — Fundamentos · Grow Up Data Analytics</title>
+  <meta name="description" content="Colección de pares clave-valor, mutable y (desde Python 3.7) ordenada por inserción. La estructura de datos más usada en análisis de datos y APIs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/sidebar.css">
+  <link rel="stylesheet" href="../styles/code.css">
+  <link rel="stylesheet" href="../styles/animations.css">
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="app-shell" data-page="fundamentos-diccionarios">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-logo-area">
+      <a href="../index.html" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="../assets/Logo.png" alt="Grow Up Data Analytics" style="height:30px;width:auto;display:block;" onerror="this.style.display='none'">
+      </a>
+    </div>
+    <button class="header-nav-toggle" id="hamburger" aria-label="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html" class="breadcrumb-item">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Fundamentos</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">08. Diccionarios</span>
+    </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del curso">
+      <div class="sidebar-mobile-header">
+        <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:var(--w-semibold);color:var(--text-primary);">Grow Up <span style="color:var(--accent);">Data Analytics</span></div>
+        <button class="sidebar-mobile-close" id="sidebarClose" aria-label="Cerrar menú">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+            <nav class="sidebar-nav">
+        <div class="nav-section" data-section="fundamentos">
+          <button class="nav-section-toggle" aria-expanded="true"><span class="nav-section-number">01</span><span>Fundamentos</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="01_comentarios.html" class="nav-item"><span class="nav-item-number">01</span>Comentarios</a></li>
+            <li><a href="02_operaciones_aritmeticas.html" class="nav-item"><span class="nav-item-number">02</span>Operaciones aritméticas</a></li>
+            <li><a href="03_variables_tipos.html" class="nav-item"><span class="nav-item-number">03</span>Variables y tipos</a></li>
+            <li><a href="04_strings_metodos.html" class="nav-item"><span class="nav-item-number">04</span>Strings — métodos</a></li>
+            <li><a href="05_listas.html" class="nav-item"><span class="nav-item-number">05</span>Listas</a></li>
+            <li><a href="06_tuplas.html" class="nav-item"><span class="nav-item-number">06</span>Tuplas</a></li>
+            <li><a href="07_sets.html" class="nav-item"><span class="nav-item-number">07</span>Sets</a></li>
+            <li><a href="08_diccionarios.html" class="nav-item active"><span class="nav-item-number">08</span>Diccionarios</a></li>
+            <li><a href="09_bucles.html" class="nav-item"><span class="nav-item-number">09</span>Bucles</a></li>
+            <li><a href="10_condicionales.html" class="nav-item"><span class="nav-item-number">10</span>Condicionales</a></li>
+            <li><a href="11_funciones.html" class="nav-item"><span class="nav-item-number">11</span>Funciones</a></li>
+            <li><a href="12_dataframes_intro.html" class="nav-item"><span class="nav-item-number">12</span>DataFrames — intro</a></li>
+            <li><a href="13_numpy_algebra.html" class="nav-item"><span class="nav-item-number">13</span>NumPy y álgebra lineal</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="manipulacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">02</span><span>Manipulación</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../manipulacion/01_importacion_csv.html" class="nav-item"><span class="nav-item-number">01</span>Importar CSV</a></li>
+            <li><a href="../manipulacion/02_importacion_excel.html" class="nav-item"><span class="nav-item-number">02</span>Importar Excel</a></li>
+            <li><a href="../manipulacion/03_importacion_sql.html" class="nav-item"><span class="nav-item-number">03</span>Importar SQL</a></li>
+            <li><a href="../manipulacion/04_importacion_json.html" class="nav-item"><span class="nav-item-number">04</span>Importar JSON</a></li>
+            <li><a href="../manipulacion/05_importacion_glob.html" class="nav-item"><span class="nav-item-number">05</span>Importar con Glob</a></li>
+            <li><a href="../manipulacion/06_importacion_web.html" class="nav-item"><span class="nav-item-number">06</span>Importar de la web</a></li>
+            <li><a href="../manipulacion/07_exploracion_carga.html" class="nav-item"><span class="nav-item-number">07</span>Exploración y carga</a></li>
+            <li><a href="../manipulacion/08_filtrado_condicional.html" class="nav-item"><span class="nav-item-number">08</span>Filtrado condicional</a></li>
+            <li><a href="../manipulacion/09_transformacion_columnas.html" class="nav-item"><span class="nav-item-number">09</span>Transformación</a></li>
+            <li><a href="../manipulacion/10_agrupaciones.html" class="nav-item"><span class="nav-item-number">10</span>Agrupaciones</a></li>
+            <li><a href="../manipulacion/11_limpieza_validacion.html" class="nav-item"><span class="nav-item-number">11</span>Limpieza y validación</a></li>
+            <li><a href="../manipulacion/12_combinacion_fechas.html" class="nav-item"><span class="nav-item-number">12</span>Combinación y fechas</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="visualizacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">03</span><span>Visualización</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li class="nav-subsection-label">Matplotlib</li>
+            <li><a href="../visualizacion/matplotlib/01_line_plot.html" class="nav-item"><span class="nav-item-number">01</span>Line plot</a></li>
+            <li><a href="../visualizacion/matplotlib/02_scatter_plot.html" class="nav-item"><span class="nav-item-number">02</span>Scatter plot</a></li>
+            <li><a href="../visualizacion/matplotlib/03_bar_chart.html" class="nav-item"><span class="nav-item-number">03</span>Bar chart</a></li>
+            <li><a href="../visualizacion/matplotlib/04_histogram.html" class="nav-item"><span class="nav-item-number">04</span>Histogram</a></li>
+            <li><a href="../visualizacion/matplotlib/05_box_plot.html" class="nav-item"><span class="nav-item-number">05</span>Box plot</a></li>
+            <li><a href="../visualizacion/matplotlib/06_violin_plot.html" class="nav-item"><span class="nav-item-number">06</span>Violin plot</a></li>
+            <li><a href="../visualizacion/matplotlib/07_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>Heatmap</a></li>
+            <li><a href="../visualizacion/matplotlib/08_pie_chart.html" class="nav-item"><span class="nav-item-number">08</span>Pie chart</a></li>
+            <li><a href="../visualizacion/matplotlib/09_subplots.html" class="nav-item"><span class="nav-item-number">09</span>Subplots</a></li>
+            <li class="nav-subsection-label">Seaborn</li>
+            <li><a href="../visualizacion/seaborn/01_sns_scatterplot.html" class="nav-item"><span class="nav-item-number">01</span>sns.scatterplot</a></li>
+            <li><a href="../visualizacion/seaborn/02_sns_lineplot.html" class="nav-item"><span class="nav-item-number">02</span>sns.lineplot</a></li>
+            <li><a href="../visualizacion/seaborn/03_sns_barplot.html" class="nav-item"><span class="nav-item-number">03</span>sns.barplot</a></li>
+            <li><a href="../visualizacion/seaborn/04_sns_boxplot.html" class="nav-item"><span class="nav-item-number">04</span>sns.boxplot</a></li>
+            <li><a href="../visualizacion/seaborn/05_sns_violinplot.html" class="nav-item"><span class="nav-item-number">05</span>sns.violinplot</a></li>
+            <li><a href="../visualizacion/seaborn/06_sns_histplot.html" class="nav-item"><span class="nav-item-number">06</span>sns.histplot</a></li>
+            <li><a href="../visualizacion/seaborn/07_sns_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>sns.heatmap</a></li>
+            <li><a href="../visualizacion/seaborn/08_sns_pairplot.html" class="nav-item"><span class="nav-item-number">08</span>sns.pairplot</a></li>
+            <li><a href="../visualizacion/seaborn/09_sns_regplot.html" class="nav-item"><span class="nav-item-number">09</span>sns.regplot</a></li>
+            <li><a href="../visualizacion/seaborn/10_sns_facetgrid.html" class="nav-item"><span class="nav-item-number">10</span>sns.FacetGrid</a></li>
+            <li class="nav-subsection-label">Plotly Express</li>
+            <li><a href="../visualizacion/plotly/01_px_scatter.html" class="nav-item"><span class="nav-item-number">01</span>px.scatter</a></li>
+            <li><a href="../visualizacion/plotly/02_px_line.html" class="nav-item"><span class="nav-item-number">02</span>px.line</a></li>
+            <li><a href="../visualizacion/plotly/03_px_bar.html" class="nav-item"><span class="nav-item-number">03</span>px.bar</a></li>
+            <li><a href="../visualizacion/plotly/04_px_histogram.html" class="nav-item"><span class="nav-item-number">04</span>px.histogram</a></li>
+            <li><a href="../visualizacion/plotly/05_px_box.html" class="nav-item"><span class="nav-item-number">05</span>px.box</a></li>
+            <li><a href="../visualizacion/plotly/06_px_violin.html" class="nav-item"><span class="nav-item-number">06</span>px.violin</a></li>
+            <li><a href="../visualizacion/plotly/07_px_pie.html" class="nav-item"><span class="nav-item-number">07</span>px.pie</a></li>
+            <li><a href="../visualizacion/plotly/08_px_sunburst.html" class="nav-item"><span class="nav-item-number">08</span>px.sunburst</a></li>
+            <li><a href="../visualizacion/plotly/09_px_treemap.html" class="nav-item"><span class="nav-item-number">09</span>px.treemap</a></li>
+            <li><a href="../visualizacion/plotly/10_px_choropleth.html" class="nav-item"><span class="nav-item-number">10</span>px.choropleth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+    <main class="main-content">
+      <article class="content-wrapper">
+
+        <header class="topic-header">
+          <div class="module-tag">Módulo 1 — Fundamentos</div>
+          <h1 class="topic-title">Diccionarios en Python</h1>
+          <p class="topic-description">Colección de pares clave-valor, mutable y (desde Python 3.7) ordenada por inserción. La estructura de datos más usada en análisis de datos y APIs.</p>
+          <div class="topic-meta">
+            <span>⏱ Lectura: ~12 min</span>
+            <span>📗 Nivel: Básico-Intermedio</span>
+            <span>🐍 Python 3.7+</span>
+          </div>
+        </header>
+
+        <div class="tab-container" data-tab-group="diccionarios">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn" data-tab="concepto" role="tab">¿Qué es?</button>
+            <button class="tab-btn" data-tab="sintaxis" role="tab">Sintaxis</button>
+            <button class="tab-btn" data-tab="metodos" role="tab">Métodos</button>
+            <button class="tab-btn" data-tab="avanzado" role="tab">Avanzado</button>
+            <button class="tab-btn" data-tab="ejercicio" role="tab">Ejercicio</button>
+          </div>
+
+          <!-- ¿QUÉ ES? -->
+          <div class="tab-panel prose" data-panel="concepto">
+            <h2>¿Qué es un diccionario?</h2>
+            <p>Un diccionario es una colección de <strong>pares clave-valor</strong>. Cada clave actúa como un identificador único que permite acceder a su valor asociado en tiempo constante O(1). Es la estructura de datos más usada en análisis de datos, consumo de APIs y procesamiento de JSON.</p>
+
+            <div class="info-box info-box--tip">
+              <span class="info-box-icon">💡</span>
+              <span>Desde <strong>Python 3.7</strong> los diccionarios mantienen el <strong>orden de inserción</strong> como parte de la especificación del lenguaje. En versiones anteriores el orden no estaba garantizado.</span>
+            </div>
+
+            <h3>Reglas de las claves</h3>
+            <ul>
+              <li>Deben ser <strong>hashables</strong> (inmutables): <code>str</code>, <code>int</code>, <code>float</code>, <code>tuple</code>.</li>
+              <li><strong>No pueden ser</strong> listas ni sets (son mutables, no hashables).</li>
+              <li>Son únicas: asignar a una clave que ya existe reemplaza el valor anterior.</li>
+            </ul>
+
+            <h3>Reglas de los valores</h3>
+            <ul>
+              <li>Pueden ser <strong>cualquier tipo</strong>: int, str, list, otro dict, función, objeto.</li>
+              <li>No necesitan ser únicos.</li>
+            </ul>
+
+            <h3>¿Por qué usar un diccionario?</h3>
+            <ul>
+              <li><strong>Acceso por nombre</strong> en lugar de índice — el código es más legible.</li>
+              <li><strong>Estructura JSON-like</strong> — natural para trabajar con APIs y archivos de configuración.</li>
+              <li><strong>Agrupación</strong> — agrupar registros por categoría, región, cliente.</li>
+              <li><strong>Conteo</strong> — frecuencia de elementos sin librerías externas.</li>
+            </ul>
+
+            <h3>Comparación de estructuras</h3>
+            <table class="comparison-table">
+              <thead>
+                <tr><th>Característica</th><th>dict</th><th>list</th><th>set</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Método de acceso</td><td>Por clave</td><td>Por índice</td><td>Solo pertenencia</td></tr>
+                <tr><td>Ordenado</td><td>Sí (inserción)</td><td>Sí</td><td>No</td></tr>
+                <tr><td>Duplicados</td><td>No (en claves)</td><td>Sí</td><td>No</td></tr>
+                <tr><td>Mutable</td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
+                <tr><td>Búsqueda</td><td>O(1)</td><td>O(n)</td><td>O(1)</td></tr>
+                <tr><td>Caso de uso principal</td><td>Datos nombrados, JSON</td><td>Secuencias ordenadas</td><td>Unicidad, conjuntos</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SINTAXIS -->
+          <div class="tab-panel prose" data-panel="sintaxis">
+            <h2>Crear un diccionario</h2>
+
+            <h3>Literal con llaves</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python">cliente = {
+    "nombre": "Ana",
+    "edad":   28,
+    "activo": True,
+    "ventas": [1200, 3400, 900]
+}
+
+# Diccionario vacio
+vacio = {}</code></pre>
+            </div>
+
+            <h3>Constructor dict()</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python"># Usando kwargs — las claves deben ser identificadores validos
+cliente = dict(nombre="Ana", edad=28, activo=True)
+
+# Desde lista de tuplas (clave, valor)
+pares = [("region", "norte"), ("ventas", 5000)]
+d = dict(pares)
+print(d)  # {'region': 'norte', 'ventas': 5000}</code></pre>
+            </div>
+
+            <h3>dict.fromkeys() — inicializar con valor por defecto</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python">metricas = dict.fromkeys(["ventas", "clientes", "margen"], 0)
+print(metricas)
+# {'ventas': 0, 'clientes': 0, 'margen': 0}</code></pre>
+            </div>
+
+            <h2>Acceder y modificar valores</h2>
+
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python">d = {"nombre": "Ana", "edad": 28}
+
+# Acceso directo — lanza KeyError si la clave no existe
+print(d["nombre"])   # "Ana"
+# print(d["altura"]) # KeyError: 'altura'
+
+# Acceso seguro con .get() — retorna None (o default) si no existe
+print(d.get("nombre"))           # "Ana"
+print(d.get("altura"))           # None
+print(d.get("altura", 0))        # 0  — valor por defecto
+
+# Modificar valor existente
+d["edad"] = 29
+
+# Agregar nueva clave
+d["ciudad"] = "San Jose"
+
+# Eliminar clave
+del d["ciudad"]
+
+# Verificar existencia — O(1)
+print("nombre" in d)    # True
+print("altura" in d)    # False</code></pre>
+            </div>
+
+            <h2>Diccionarios anidados</h2>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python">producto = {
+    "codigo":  "P001",
+    "nombre":  "Laptop",
+    "precio": {
+        "sin_iva": 800,
+        "con_iva": 904
+    },
+    "stock": {"norte": 12, "sur": 5}
+}
+
+# Acceso encadenado
+print(producto["precio"]["con_iva"])   # 904
+print(producto["stock"]["norte"])      # 12
+
+# Acceso seguro en niveles anidados
+precio = producto.get("precio", {}).get("con_iva", 0)
+print(precio)  # 904</code></pre>
+            </div>
+
+            <h2>Dict comprehension</h2>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python">precios = {"manzana": 200, "pera": 350, "uva": 500}
+
+# Aplicar descuento del 10% a todos
+con_descuento = {k: round(v * 0.9) for k, v in precios.items()}
+print(con_descuento)
+# {'manzana': 180, 'pera': 315, 'uva': 450}
+
+# Filtrar solo los que cuestan mas de 300
+caros = {k: v for k, v in precios.items() if v > 300}
+print(caros)
+# {'pera': 350, 'uva': 500}
+
+# Invertir — valor pasa a ser clave
+invertido = {v: k for k, v in precios.items()}
+print(invertido)
+# {200: 'manzana', 350: 'pera', 500: 'uva'}</code></pre>
+            </div>
+          </div>
+
+          <!-- MÉTODOS -->
+          <div class="tab-panel prose" data-panel="metodos">
+            <h2>Métodos de los diccionarios</h2>
+
+            <div class="method-cards">
+
+              <div class="method-card">
+                <div class="method-card-header">
+                  <code class="method-name">.keys() / .values() / .items()</code>
+                </div>
+                <p>Las tres vistas del diccionario. Son vistas dinámicas — se actualizan si el dict cambia.</p>
+                <div class="code-block">
+                  <div class="code-header">
+                    <div class="code-header-left">
+                      <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                      <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                    </div>
+                    <button class="copy-btn" aria-label="Copiar"></button>
+                  </div>
+                  <pre><code class="language-python">d = {"a": 1, "b": 2, "c": 3}
+
+print(list(d.keys()))    # ['a', 'b', 'c']
+print(list(d.values()))  # [1, 2, 3]
+print(list(d.items()))   # [('a',1), ('b',2), ('c',3)]
+
+# Iteracion comun con .items()
+for clave, valor in d.items():
+    print(f"{clave}: {valor}")</code></pre>
+                </div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-card-header">
+                  <code class="method-name">.get(key, default)</code>
+                </div>
+                <p>Acceso seguro. Retorna <code>default</code> (None si no se pasa) en lugar de lanzar <code>KeyError</code>.</p>
+                <div class="code-block">
+                  <div class="code-header">
+                    <div class="code-header-left">
+                      <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                      <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                    </div>
+                    <button class="copy-btn" aria-label="Copiar"></button>
+                  </div>
+                  <pre><code class="language-python">config = {"timeout": 30, "retries": 3}
+
+print(config.get("timeout"))       # 30
+print(config.get("host"))          # None
+print(config.get("host", "localhost"))  # "localhost"</code></pre>
+                </div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-card-header">
+                  <code class="method-name">.update(dict2)</code>
+                </div>
+                <p>Fusiona otro dict (o kwargs) en el actual. Las claves existentes se sobreescriben.</p>
+                <div class="code-block">
+                  <div class="code-header">
+                    <div class="code-header-left">
+                      <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                      <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                    </div>
+                    <button class="copy-btn" aria-label="Copiar"></button>
+                  </div>
+                  <pre><code class="language-python">base = {"nombre": "Ana", "edad": 28}
+extra = {"ciudad": "San Jose", "edad": 29}
+
+base.update(extra)
+print(base)
+# {'nombre': 'Ana', 'edad': 29, 'ciudad': 'San Jose'}
+
+# Tambien con kwargs
+base.update(activo=True, score=95)
+print(base["activo"])  # True</code></pre>
+                </div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-card-header">
+                  <code class="method-name">.pop(key, default) / .popitem()</code>
+                </div>
+                <p><code>.pop(key)</code> elimina y retorna el valor. <code>.popitem()</code> elimina y retorna el último par insertado (LIFO).</p>
+                <div class="code-block">
+                  <div class="code-header">
+                    <div class="code-header-left">
+                      <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                      <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                    </div>
+                    <button class="copy-btn" aria-label="Copiar"></button>
+                  </div>
+                  <pre><code class="language-python">d = {"a": 1, "b": 2, "c": 3}
+
+val = d.pop("b")
+print(val)   # 2
+print(d)     # {'a': 1, 'c': 3}
+
+# Con default — no lanza error si no existe
+val2 = d.pop("z", 0)
+print(val2)  # 0
+
+# popitem — LIFO desde Python 3.7
+clave, valor = d.popitem()
+print(clave, valor)  # c 3  (ultimo insertado)</code></pre>
+                </div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-card-header">
+                  <code class="method-name">.setdefault(key, default)</code>
+                </div>
+                <p>Si la clave existe, retorna su valor. Si no existe, la crea con <code>default</code> y retorna ese valor. Muy útil para acumular listas.</p>
+                <div class="code-block">
+                  <div class="code-header">
+                    <div class="code-header-left">
+                      <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                      <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                    </div>
+                    <button class="copy-btn" aria-label="Copiar"></button>
+                  </div>
+                  <pre><code class="language-python"># Agrupar ventas por region
+ventas_raw = [
+    {"region": "norte", "monto": 1200},
+    {"region": "sur",   "monto":  800},
+    {"region": "norte", "monto": 2100},
+]
+
+por_region = {}
+for v in ventas_raw:
+    # Si la clave no existe, crea una lista vacia; luego agrega
+    por_region.setdefault(v["region"], []).append(v["monto"])
+
+print(por_region)
+# {'norte': [1200, 2100], 'sur': [800]}</code></pre>
+                </div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-card-header">
+                  <code class="method-name">.clear() / .copy()</code>
+                </div>
+                <p><code>.clear()</code> vacía el diccionario en-lugar. <code>.copy()</code> retorna una copia superficial.</p>
+                <div class="code-block">
+                  <div class="code-header">
+                    <div class="code-header-left">
+                      <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                      <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                    </div>
+                    <button class="copy-btn" aria-label="Copiar"></button>
+                  </div>
+                  <pre><code class="language-python">original = {"a": 1, "b": 2}
+copia    = original.copy()
+
+original.clear()
+print(original)  # {}
+print(copia)     # {'a': 1, 'b': 2} — intacta</code></pre>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- AVANZADO -->
+          <div class="tab-panel prose" data-panel="avanzado">
+            <h2>Técnicas avanzadas</h2>
+
+            <h3>Fusionar diccionarios</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python">defaults = {"timeout": 30, "retries": 3, "verbose": False}
+overrides = {"timeout": 60, "host": "api.ejemplo.com"}
+
+# Python 3.5+ — unpacking
+merged_35 = {**defaults, **overrides}
+print(merged_35)
+# {'timeout': 60, 'retries': 3, 'verbose': False, 'host': 'api.ejemplo.com'}
+
+# Python 3.9+ — operador |
+merged_39 = defaults | overrides
+print(merged_39)
+# mismo resultado
+
+# El dict de la DERECHA tiene prioridad en claves duplicadas
+print(merged_35["timeout"])  # 60  (de overrides, no 30 de defaults)</code></pre>
+            </div>
+
+            <h3>collections.defaultdict</h3>
+            <div class="info-box info-box--info">
+              <span class="info-box-icon">ℹ️</span>
+              <span><code>defaultdict</code> es igual que un dict normal pero nunca lanza <code>KeyError</code> — crea un valor por defecto automáticamente cuando accedes a una clave que no existe.</span>
+            </div>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python">from collections import defaultdict
+
+# Agrupar por region — list como fabrica de defaults
+por_region = defaultdict(list)
+
+ventas = [
+    ("norte", 1200), ("sur", 800),
+    ("norte", 2100), ("sur", 450), ("norte", 900)
+]
+
+for region, monto in ventas:
+    por_region[region].append(monto)  # sin necesidad de setdefault
+
+print(dict(por_region))
+# {'norte': [1200, 2100, 900], 'sur': [800, 450]}
+
+# Contar con int como fabrica (default = 0)
+conteo = defaultdict(int)
+palabras = ["python", "data", "python", "set", "python"]
+for p in palabras:
+    conteo[p] += 1  # si no existe, empieza en 0
+print(dict(conteo))
+# {'python': 3, 'data': 1, 'set': 1}</code></pre>
+            </div>
+
+            <h3>collections.Counter</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python">from collections import Counter
+
+# Contar caracteres
+c1 = Counter("banana")
+print(c1)
+# Counter({'a': 3, 'n': 2, 'b': 1})
+
+# Contar palabras
+texto = "el gato y el perro y el gato"
+c2 = Counter(texto.split())
+print(c2)
+# Counter({'el': 3, 'gato': 2, 'y': 2, 'perro': 1})
+
+# Los N mas comunes
+print(c2.most_common(2))
+# [('el', 3), ('gato', 2)]
+
+# Counter es un dict normal — acceso directo
+print(c2["el"])      # 3
+print(c2["unicornio"])  # 0 — no lanza error
+
+# Operaciones aritmeticas entre contadores
+c3 = Counter({"el": 1, "sol": 5})
+print(c2 + c3)   # suma frecuencias
+print(c2 - c3)   # resta (ignora resultados <= 0)</code></pre>
+            </div>
+
+            <h3>Patrones de dict comprehension</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python">empleados = [
+    {"id": "E01", "nombre": "Ana",  "region": "norte", "ventas": 5200},
+    {"id": "E02", "nombre": "Luis", "region": "sur",   "ventas": 3100},
+    {"id": "E03", "nombre": "Mia",  "region": "norte", "ventas": 7800},
+]
+
+# Indexar por id — acceso O(1) por id
+por_id = {e["id"]: e for e in empleados}
+print(por_id["E02"]["nombre"])  # "Luis"
+
+# Solo nombres — clave: id, valor: nombre
+nombres = {e["id"]: e["nombre"] for e in empleados}
+print(nombres)  # {'E01': 'Ana', 'E02': 'Luis', 'E03': 'Mia'}
+
+# Filtrar los que superan meta
+sobre_meta = {e["nombre"]: e["ventas"] for e in empleados if e["ventas"] > 4000}
+print(sobre_meta)  # {'Ana': 5200, 'Mia': 7800}</code></pre>
+            </div>
+          </div>
+
+          <!-- EJERCICIO -->
+          <div class="tab-panel" data-panel="ejercicio">
+            <div class="exercise-block">
+              <div class="exercise-header">
+                <div class="exercise-icon">🧪</div>
+                <h3>Ejercicio: análisis de frecuencia y agrupación</h3>
+              </div>
+              <p>Practica los tres patrones más comunes con diccionarios en ciencia de datos: contar frecuencias, usar Counter y agrupar registros por categoría.</p>
+
+              <div class="code-block">
+                <div class="code-header">
+                  <div class="code-header-left">
+                    <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                    <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span>
+                  </div>
+                  <button class="copy-btn" aria-label="Copiar"></button>
+                </div>
+                <pre><code class="language-python">from collections import Counter, defaultdict
+
+# --- PARTE 1: contar frecuencia con dict manual ---
+texto = "el gato y el perro y el gato"
+palabras = texto.split()
+frecuencias = {}
+
+for palabra in palabras:
+    # TODO: incrementar el conteo de cada palabra
+    # Pista: usa .get(palabra, 0) para el valor actual
+    pass
+
+# Resultado esperado: {'el': 3, 'gato': 2, 'y': 2, 'perro': 1}
+print(frecuencias)
+
+
+# --- PARTE 2: misma tarea con Counter ---
+# TODO: usar Counter para contar las palabras en una sola linea
+frecuencias_counter = ...
+print(frecuencias_counter.most_common(3))
+
+
+# --- PARTE 3: agrupar ventas por region ---
+ventas = [
+    {"region": "norte", "vendedor": "Ana",  "monto": 1200},
+    {"region": "sur",   "vendedor": "Luis", "monto":  850},
+    {"region": "norte", "vendedor": "Mia",  "monto": 2100},
+    {"region": "este",  "vendedor": "Juan", "monto":  600},
+    {"region": "sur",   "vendedor": "Rosa", "monto": 1750},
+    {"region": "norte", "vendedor": "Ana",  "monto":  900},
+]
+
+# TODO: agrupar montos por region usando defaultdict(list)
+por_region = defaultdict(list)
+for v in ventas:
+    pass  # TODO: agregar v["monto"] a la lista de su region
+
+# TODO: calcular el total por region
+totales = ...
+print(totales)</code></pre>
+              </div>
+
+              <details class="solution-details">
+                <summary>Ver solución</summary>
+                <div>
+                  <div class="code-block">
+                    <div class="code-header">
+                      <div class="code-header-left">
+                        <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                        <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Solución</span>
+                      </div>
+                      <button class="copy-btn" aria-label="Copiar"></button>
+                    </div>
+                    <pre><code class="language-python">from collections import Counter, defaultdict
+
+# --- PARTE 1: contar frecuencia con dict manual ---
+texto = "el gato y el perro y el gato"
+palabras = texto.split()
+frecuencias = {}
+
+for palabra in palabras:
+    frecuencias[palabra] = frecuencias.get(palabra, 0) + 1
+
+print(frecuencias)
+# {'el': 3, 'gato': 2, 'y': 2, 'perro': 1}
+
+
+# --- PARTE 2: misma tarea con Counter ---
+frecuencias_counter = Counter(palabras)
+print(frecuencias_counter)
+# Counter({'el': 3, 'gato': 2, 'y': 2, 'perro': 1})
+
+print(frecuencias_counter.most_common(3))
+# [('el', 3), ('gato', 2), ('y', 2)]
+
+
+# --- PARTE 3: agrupar ventas por region ---
+ventas = [
+    {"region": "norte", "vendedor": "Ana",  "monto": 1200},
+    {"region": "sur",   "vendedor": "Luis", "monto":  850},
+    {"region": "norte", "vendedor": "Mia",  "monto": 2100},
+    {"region": "este",  "vendedor": "Juan", "monto":  600},
+    {"region": "sur",   "vendedor": "Rosa", "monto": 1750},
+    {"region": "norte", "vendedor": "Ana",  "monto":  900},
+]
+
+por_region = defaultdict(list)
+for v in ventas:
+    por_region[v["region"]].append(v["monto"])
+
+# Total por region usando dict comprehension
+totales = {region: sum(montos) for region, montos in por_region.items()}
+print(totales)
+# {'norte': 4200, 'sur': 2600, 'este': 600}
+
+# Bonus: region con mayor total
+mejor_region = max(totales, key=totales.get)
+print(f"Mejor region: {mejor_region} con {totales[mejor_region]}")</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+        </div>
+
+        <nav style="display:flex;justify-content:space-between;align-items:center;padding:var(--sp-8) 0;border-top:1px solid var(--border-faint);margin-top:var(--sp-8);">
+          <a href="07_sets.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            07. Sets
+          </a>
+          <a href="09_bucles.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            09. Bucles
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </nav>
+        <footer class="page-footer"><span>Grow Up Data Analytics · Python para Ciencia de Datos</span></footer>
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/copy-code.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/tabs.js"></script>
+  <script src="../js/theme.js"></script>
+</body>
+</html>

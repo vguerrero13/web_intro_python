@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aprende Python para Ciencia de Datos con Grow Up Data Analytics. Fundamentos, manipulación de datos con Pandas y visualización con Matplotlib, Seaborn y Plotly.">
+  <title>Grow Up Data Analytics — Python para Ciencia de Datos</title>
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/animations.css">
+
+  <!-- ── Landing page — hero-specific styles ── -->
+  <style>
+    /* Grid de fondo azul en el hero */
+    .hero-grid-bg {
+      background-image:
+        linear-gradient(rgba(33, 88, 149, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(33, 88, 149, 0.07) 1px, transparent 1px);
+    }
+
+    /* Glow del hero: teal + azul profundo */
+    .hero-glow {
+      background: radial-gradient(circle,
+        rgba(0, 200, 192, 0.07) 0%,
+        rgba(33, 88, 149, 0.06) 40%,
+        transparent 70%);
+      width: 700px;
+      height: 700px;
+    }
+
+    /* Gradiente del título "Python": teal → ámbar */
+    .hero-title .gradient-text {
+      background: linear-gradient(125deg, #00c8c0 0%, #00a89f 35%, #f9b62d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Stats box con tinte azul */
+    .hero-stats {
+      background: rgba(25, 32, 53, 0.80);
+      border-color: rgba(33, 88, 149, 0.30);
+      backdrop-filter: blur(10px);
+    }
+    .stat-divider { background: rgba(33, 88, 149, 0.30); }
+
+    /* Línea divisora decorativa antes de módulos */
+    #modulos { position: relative; }
+    #modulos::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%; transform: translateX(-50%);
+      width: 1px; height: 80px;
+      background: linear-gradient(180deg, transparent, rgba(0,200,192,0.35), transparent);
+    }
+
+    /* Separadores de sección y footer */
+    .stack-section   { border-top-color: rgba(33, 88, 149, 0.15); }
+    .landing-footer  { border-top-color: rgba(33, 88, 149, 0.15); }
+
+    /* Topic chips en las cards */
+    .topic-chip {
+      background: rgba(33, 88, 149, 0.15);
+      border-color: rgba(33, 88, 149, 0.25);
+    }
+  </style>
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="landing-page">
+
+  <!-- ── Reading progress ── -->
+  <div class="read-progress" id="readProgress" role="progressbar" aria-label="Progreso de lectura"></div>
+
+  <!-- ── Navigation ── -->
+  <nav class="landing-nav" aria-label="Navegación principal">
+    <div class="nav-brand">
+      <img src="assets/Logo.png" alt="Grow Up Data Analytics"
+           style="height:36px;width:auto;display:block;"
+           onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-text',innerHTML:'Grow Up <span>Data Analytics</span>'}))">
+    </div>
+    <div class="nav-actions">
+      <a href="fundamentos/01_comentarios.html" class="btn btn-ghost">Documentación</a>
+      <a href="fundamentos/01_comentarios.html" class="btn btn-primary">Comenzar</a>
+          <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════ -->
+  <section class="hero" aria-label="Introducción al curso">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-pulse" aria-hidden="true"></span>
+        Documentación técnica · Python Data Science
+      </div>
+
+      <h1 class="hero-title">
+        Domina el análisis<br>
+        de datos con <span class="gradient-text">Python</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Fundamentos, Pandas, NumPy, Matplotlib, Seaborn y Plotly.<br>
+        Referencia técnica de alto nivel — directa, sin relleno.
+      </p>
+
+      <div class="hero-actions">
+        <a href="fundamentos/01_comentarios.html" class="btn btn-primary btn-lg">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
+          Comenzar desde cero
+        </a>
+        <a href="#modulos" class="btn btn-secondary btn-lg">
+          Ver módulos
+        </a>
+      </div>
+
+      <div class="hero-stats" aria-label="Estadísticas del curso">
+        <div class="stat-item">
+          <span class="stat-value">45+</span>
+          <span class="stat-label">Temas</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item">
+          <span class="stat-value">3</span>
+          <span class="stat-label">Módulos</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       MODULES
+  ══════════════════════════════════════════ -->
+  <section id="modulos" class="modules-section">
+    <p class="section-label">Contenido del curso</p>
+    <h2 class="section-title">Tres módulos completos</h2>
+    <p class="section-subtitle">De los fundamentos a la visualización interactiva — un recorrido estructurado y progresivo.</p>
+
+    <div class="modules-grid">
+
+      <!-- Módulo 1 -->
+      <article class="module-card">
+        <div class="module-card-icon" aria-hidden="true">🐍</div>
+        <div class="module-card-label">Módulo 01</div>
+        <h3 class="module-card-title">Fundamentos de Python</h3>
+        <p class="module-card-desc">
+          Variables, tipos de datos, listas, tuplas, sets, diccionarios, bucles, condicionales, funciones y una introducción a Pandas y NumPy.
+        </p>
+        <div class="module-card-topics">
+          <span class="topic-chip">Variables &amp; tipos</span>
+          <span class="topic-chip">Estructuras de datos</span>
+          <span class="topic-chip">Funciones</span>
+          <span class="topic-chip">NumPy</span>
+          <span class="topic-chip">+9 temas</span>
+        </div>
+        <div class="module-card-cta">
+          <a href="fundamentos/01_comentarios.html" class="link-text" aria-label="Ir al Módulo 1: Fundamentos">
+            Ir al módulo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <span style="font-size:var(--text-xs);color:var(--text-tertiary);">13 temas</span>
+        </div>
+      </article>
+
+      <!-- Módulo 2 -->
+      <article class="module-card">
+        <div class="module-card-icon" aria-hidden="true">🐼</div>
+        <div class="module-card-label">Módulo 02</div>
+        <h3 class="module-card-title">Manipulación de Datos</h3>
+        <p class="module-card-desc">
+          Importación desde CSV, Excel, SQL, JSON, web y Glob. Filtrado, transformación, agrupaciones, limpieza de datos y manejo de fechas con Pandas.
+        </p>
+        <div class="module-card-topics">
+          <span class="topic-chip">pd.read_csv()</span>
+          <span class="topic-chip">groupby()</span>
+          <span class="topic-chip">merge() / concat()</span>
+          <span class="topic-chip">Regex</span>
+          <span class="topic-chip">+8 temas</span>
+        </div>
+        <div class="module-card-cta">
+          <a href="manipulacion/01_importacion_csv.html" class="link-text" aria-label="Ir al Módulo 2: Manipulación">
+            Ir al módulo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <span style="font-size:var(--text-xs);color:var(--text-tertiary);">12 temas</span>
+        </div>
+      </article>
+
+      <!-- Módulo 3 -->
+      <article class="module-card">
+        <div class="module-card-icon" aria-hidden="true">📊</div>
+        <div class="module-card-label">Módulo 03</div>
+        <h3 class="module-card-title">Visualización de Datos</h3>
+        <p class="module-card-desc">
+          Gráficos estáticos con Matplotlib, visualizaciones estadísticas con Seaborn e interactividad completa con Plotly Express.
+        </p>
+        <div class="module-card-topics">
+          <span class="topic-chip">Matplotlib</span>
+          <span class="topic-chip">Seaborn</span>
+          <span class="topic-chip">Plotly Express</span>
+          <span class="topic-chip">+20 gráficos</span>
+        </div>
+        <div class="module-card-cta">
+          <a href="visualizacion/matplotlib/01_line_plot.html" class="link-text" aria-label="Ir al Módulo 3: Visualización">
+            Ir al módulo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <span style="font-size:var(--text-xs);color:var(--text-tertiary);">29 temas</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       WHAT YOU'LL LEARN
+  ══════════════════════════════════════════ -->
+  <section style="max-width:1100px;margin:0 auto;padding:var(--sp-20) var(--sp-6);border-top:1px solid var(--border-faint);">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-16);align-items:center;">
+      <div>
+        <p class="section-label" style="text-align:left;">¿Qué aprenderás?</p>
+        <h2 class="section-title" style="text-align:left;font-size:var(--text-3xl);margin-bottom:var(--sp-6);">
+          Todo lo que necesitas para trabajar con datos
+        </h2>
+        <p style="color:var(--text-secondary);line-height:var(--lh-relaxed);margin-bottom:var(--sp-6);">
+          Desde la sintaxis básica de Python hasta visualizaciones interactivas. Cada tema incluye definición, sintaxis, todos los parámetros y un ejercicio práctico.
+        </p>
+        <a href="fundamentos/01_comentarios.html" class="btn btn-primary">
+          Empezar ahora
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <ul style="display:flex;flex-direction:column;gap:var(--sp-3);">
+        <!-- Feature list -->
+        <li style="display:flex;gap:var(--sp-3);align-items:flex-start;">
+          <span style="width:20px;height:20px;background:var(--accent-muted);border:1px solid rgba(163,230,53,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#a3e635" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <div>
+            <strong style="color:var(--text-primary);font-size:var(--text-sm);">Todos los métodos documentados</strong>
+            <p style="color:var(--text-tertiary);font-size:var(--text-sm);margin:0;">Cada función con sus parámetros, tipos, valores por defecto y ejemplos.</p>
+          </div>
+        </li>
+        <li style="display:flex;gap:var(--sp-3);align-items:flex-start;">
+          <span style="width:20px;height:20px;background:var(--accent-muted);border:1px solid rgba(163,230,53,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#a3e635" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <div>
+            <strong style="color:var(--text-primary);font-size:var(--text-sm);">Errores comunes explicados</strong>
+            <p style="color:var(--text-tertiary);font-size:var(--text-sm);margin:0;">IndexError, KeyError, TypeError — qué los causa y cómo evitarlos.</p>
+          </div>
+        </li>
+        <li style="display:flex;gap:var(--sp-3);align-items:flex-start;">
+          <span style="width:20px;height:20px;background:var(--accent-muted);border:1px solid rgba(163,230,53,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#a3e635" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <div>
+            <strong style="color:var(--text-primary);font-size:var(--text-sm);">Ejercicios con solución incluida</strong>
+            <p style="color:var(--text-tertiary);font-size:var(--text-sm);margin:0;">Practica con datos realistas: ventas, clientes, series de tiempo.</p>
+          </div>
+        </li>
+        <li style="display:flex;gap:var(--sp-3);align-items:flex-start;">
+          <span style="width:20px;height:20px;background:var(--accent-muted);border:1px solid rgba(163,230,53,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#a3e635" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <div>
+            <strong style="color:var(--text-primary);font-size:var(--text-sm);">Código listo para copiar</strong>
+            <p style="color:var(--text-tertiary);font-size:var(--text-sm);margin:0;">Bloques de código con resaltado de sintaxis y botón de copiar.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       TECH STACK
+  ══════════════════════════════════════════ -->
+  <section class="stack-section">
+    <p class="section-label">Tecnologías cubiertas</p>
+    <h2 class="section-title" style="font-size:var(--text-3xl);">El stack de Ciencia de Datos en Python</h2>
+
+    <div class="stack-grid">
+      <div class="stack-item">
+        <span class="stack-icon">🐍</span>
+        <span class="stack-name">Python 3.10+</span>
+      </div>
+      <div class="stack-item">
+        <span class="stack-icon">🐼</span>
+        <span class="stack-name">Pandas</span>
+      </div>
+      <div class="stack-item">
+        <span class="stack-icon">🔢</span>
+        <span class="stack-name">NumPy</span>
+      </div>
+      <div class="stack-item">
+        <span class="stack-icon">📉</span>
+        <span class="stack-name">Matplotlib</span>
+      </div>
+      <div class="stack-item">
+        <span class="stack-icon">🎨</span>
+        <span class="stack-name">Seaborn</span>
+      </div>
+      <div class="stack-item">
+        <span class="stack-icon">⚡</span>
+        <span class="stack-name">Plotly</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════ -->
+  <footer class="landing-footer">
+    <div style="display:flex;align-items:center;gap:var(--sp-3);">
+      <span style="font-family:var(--font-display);font-weight:var(--w-semibold);color:var(--text-secondary);">
+        Grow Up Data Analytics
+      </span>
+    </div>
+    <span>Documentación educativa · Python para Ciencia de Datos</span>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/progress.js"></script>
+  <script src="../js/theme.js"></script>
+</body>
+</html>

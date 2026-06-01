@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operaciones Aritméticas en Python — Fundamentos · Grow Up Data Analytics</title>
+  <meta name="description" content="Operadores +,-,*,/,//,%,** — división entera, módulo, potencia y la librería math. La base de todo cálculo en Python.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/sidebar.css">
+  <link rel="stylesheet" href="../styles/code.css">
+  <link rel="stylesheet" href="../styles/animations.css">
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="app-shell" data-page="fundamentos-operaciones">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-logo-area">
+      <a href="../index.html" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="../assets/Logo.png" alt="Grow Up Data Analytics" style="height:30px;width:auto;display:block;" onerror="this.style.display='none'">
+      </a>
+    </div>
+    <button class="header-nav-toggle" id="hamburger" aria-label="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html" class="breadcrumb-item">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Fundamentos</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">02. Operaciones aritméticas</span>
+    </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del curso">
+      <div class="sidebar-mobile-header">
+        <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:var(--w-semibold);color:var(--text-primary);">Grow Up <span style="color:var(--accent);">Data Analytics</span></div>
+        <button class="sidebar-mobile-close" id="sidebarClose" aria-label="Cerrar menú">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+            <nav class="sidebar-nav">
+        <div class="nav-section" data-section="fundamentos">
+          <button class="nav-section-toggle" aria-expanded="true"><span class="nav-section-number">01</span><span>Fundamentos</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="01_comentarios.html" class="nav-item"><span class="nav-item-number">01</span>Comentarios</a></li>
+            <li><a href="02_operaciones_aritmeticas.html" class="nav-item active"><span class="nav-item-number">02</span>Operaciones aritméticas</a></li>
+            <li><a href="03_variables_tipos.html" class="nav-item"><span class="nav-item-number">03</span>Variables y tipos</a></li>
+            <li><a href="04_strings_metodos.html" class="nav-item"><span class="nav-item-number">04</span>Strings — métodos</a></li>
+            <li><a href="05_listas.html" class="nav-item"><span class="nav-item-number">05</span>Listas</a></li>
+            <li><a href="06_tuplas.html" class="nav-item"><span class="nav-item-number">06</span>Tuplas</a></li>
+            <li><a href="07_sets.html" class="nav-item"><span class="nav-item-number">07</span>Sets</a></li>
+            <li><a href="08_diccionarios.html" class="nav-item"><span class="nav-item-number">08</span>Diccionarios</a></li>
+            <li><a href="09_bucles.html" class="nav-item"><span class="nav-item-number">09</span>Bucles</a></li>
+            <li><a href="10_condicionales.html" class="nav-item"><span class="nav-item-number">10</span>Condicionales</a></li>
+            <li><a href="11_funciones.html" class="nav-item"><span class="nav-item-number">11</span>Funciones</a></li>
+            <li><a href="12_dataframes_intro.html" class="nav-item"><span class="nav-item-number">12</span>DataFrames — intro</a></li>
+            <li><a href="13_numpy_algebra.html" class="nav-item"><span class="nav-item-number">13</span>NumPy y álgebra lineal</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="manipulacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">02</span><span>Manipulación</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../manipulacion/01_importacion_csv.html" class="nav-item"><span class="nav-item-number">01</span>Importar CSV</a></li>
+            <li><a href="../manipulacion/02_importacion_excel.html" class="nav-item"><span class="nav-item-number">02</span>Importar Excel</a></li>
+            <li><a href="../manipulacion/03_importacion_sql.html" class="nav-item"><span class="nav-item-number">03</span>Importar SQL</a></li>
+            <li><a href="../manipulacion/04_importacion_json.html" class="nav-item"><span class="nav-item-number">04</span>Importar JSON</a></li>
+            <li><a href="../manipulacion/05_importacion_glob.html" class="nav-item"><span class="nav-item-number">05</span>Importar con Glob</a></li>
+            <li><a href="../manipulacion/06_importacion_web.html" class="nav-item"><span class="nav-item-number">06</span>Importar de la web</a></li>
+            <li><a href="../manipulacion/07_exploracion_carga.html" class="nav-item"><span class="nav-item-number">07</span>Exploración y carga</a></li>
+            <li><a href="../manipulacion/08_filtrado_condicional.html" class="nav-item"><span class="nav-item-number">08</span>Filtrado condicional</a></li>
+            <li><a href="../manipulacion/09_transformacion_columnas.html" class="nav-item"><span class="nav-item-number">09</span>Transformación</a></li>
+            <li><a href="../manipulacion/10_agrupaciones.html" class="nav-item"><span class="nav-item-number">10</span>Agrupaciones</a></li>
+            <li><a href="../manipulacion/11_limpieza_validacion.html" class="nav-item"><span class="nav-item-number">11</span>Limpieza y validación</a></li>
+            <li><a href="../manipulacion/12_combinacion_fechas.html" class="nav-item"><span class="nav-item-number">12</span>Combinación y fechas</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="visualizacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">03</span><span>Visualización</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li class="nav-subsection-label">Matplotlib</li>
+            <li><a href="../visualizacion/matplotlib/01_line_plot.html" class="nav-item"><span class="nav-item-number">01</span>Line plot</a></li>
+            <li><a href="../visualizacion/matplotlib/02_scatter_plot.html" class="nav-item"><span class="nav-item-number">02</span>Scatter plot</a></li>
+            <li><a href="../visualizacion/matplotlib/03_bar_chart.html" class="nav-item"><span class="nav-item-number">03</span>Bar chart</a></li>
+            <li><a href="../visualizacion/matplotlib/04_histogram.html" class="nav-item"><span class="nav-item-number">04</span>Histogram</a></li>
+            <li><a href="../visualizacion/matplotlib/05_box_plot.html" class="nav-item"><span class="nav-item-number">05</span>Box plot</a></li>
+            <li><a href="../visualizacion/matplotlib/06_violin_plot.html" class="nav-item"><span class="nav-item-number">06</span>Violin plot</a></li>
+            <li><a href="../visualizacion/matplotlib/07_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>Heatmap</a></li>
+            <li><a href="../visualizacion/matplotlib/08_pie_chart.html" class="nav-item"><span class="nav-item-number">08</span>Pie chart</a></li>
+            <li><a href="../visualizacion/matplotlib/09_subplots.html" class="nav-item"><span class="nav-item-number">09</span>Subplots</a></li>
+            <li class="nav-subsection-label">Seaborn</li>
+            <li><a href="../visualizacion/seaborn/01_sns_scatterplot.html" class="nav-item"><span class="nav-item-number">01</span>sns.scatterplot</a></li>
+            <li><a href="../visualizacion/seaborn/02_sns_lineplot.html" class="nav-item"><span class="nav-item-number">02</span>sns.lineplot</a></li>
+            <li><a href="../visualizacion/seaborn/03_sns_barplot.html" class="nav-item"><span class="nav-item-number">03</span>sns.barplot</a></li>
+            <li><a href="../visualizacion/seaborn/04_sns_boxplot.html" class="nav-item"><span class="nav-item-number">04</span>sns.boxplot</a></li>
+            <li><a href="../visualizacion/seaborn/05_sns_violinplot.html" class="nav-item"><span class="nav-item-number">05</span>sns.violinplot</a></li>
+            <li><a href="../visualizacion/seaborn/06_sns_histplot.html" class="nav-item"><span class="nav-item-number">06</span>sns.histplot</a></li>
+            <li><a href="../visualizacion/seaborn/07_sns_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>sns.heatmap</a></li>
+            <li><a href="../visualizacion/seaborn/08_sns_pairplot.html" class="nav-item"><span class="nav-item-number">08</span>sns.pairplot</a></li>
+            <li><a href="../visualizacion/seaborn/09_sns_regplot.html" class="nav-item"><span class="nav-item-number">09</span>sns.regplot</a></li>
+            <li><a href="../visualizacion/seaborn/10_sns_facetgrid.html" class="nav-item"><span class="nav-item-number">10</span>sns.FacetGrid</a></li>
+            <li class="nav-subsection-label">Plotly Express</li>
+            <li><a href="../visualizacion/plotly/01_px_scatter.html" class="nav-item"><span class="nav-item-number">01</span>px.scatter</a></li>
+            <li><a href="../visualizacion/plotly/02_px_line.html" class="nav-item"><span class="nav-item-number">02</span>px.line</a></li>
+            <li><a href="../visualizacion/plotly/03_px_bar.html" class="nav-item"><span class="nav-item-number">03</span>px.bar</a></li>
+            <li><a href="../visualizacion/plotly/04_px_histogram.html" class="nav-item"><span class="nav-item-number">04</span>px.histogram</a></li>
+            <li><a href="../visualizacion/plotly/05_px_box.html" class="nav-item"><span class="nav-item-number">05</span>px.box</a></li>
+            <li><a href="../visualizacion/plotly/06_px_violin.html" class="nav-item"><span class="nav-item-number">06</span>px.violin</a></li>
+            <li><a href="../visualizacion/plotly/07_px_pie.html" class="nav-item"><span class="nav-item-number">07</span>px.pie</a></li>
+            <li><a href="../visualizacion/plotly/08_px_sunburst.html" class="nav-item"><span class="nav-item-number">08</span>px.sunburst</a></li>
+            <li><a href="../visualizacion/plotly/09_px_treemap.html" class="nav-item"><span class="nav-item-number">09</span>px.treemap</a></li>
+            <li><a href="../visualizacion/plotly/10_px_choropleth.html" class="nav-item"><span class="nav-item-number">10</span>px.choropleth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+    <main class="main-content">
+      <article class="content-wrapper">
+
+        <header class="topic-header">
+          <div class="module-tag">Módulo 1 — Fundamentos</div>
+          <h1 class="topic-title">Operaciones Aritméticas en Python</h1>
+          <p class="topic-description">Operadores +, -, *, /, //, %, ** — división entera, módulo, potencia y la librería math. La base de todo cálculo en Python.</p>
+          <div class="topic-meta">
+            <span>⏱ Lectura: ~8 min</span>
+            <span>📘 Nivel: Básico</span>
+            <span>🐍 Python 3.x</span>
+          </div>
+        </header>
+
+        <div class="tab-container" data-tab-group="operaciones">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn" data-tab="operadores" role="tab">Operadores</button>
+            <button class="tab-btn" data-tab="precedencia" role="tab">Precedencia</button>
+            <button class="tab-btn" data-tab="asignacion" role="tab">Asignación compuesta</button>
+            <button class="tab-btn" data-tab="libmath" role="tab">Librería math</button>
+            <button class="tab-btn" data-tab="ejercicio" role="tab">Ejercicio</button>
+          </div>
+
+          <!-- OPERADORES -->
+          <div class="tab-panel prose" data-panel="operadores">
+            <h2>Los 7 operadores aritméticos de Python</h2>
+            <p>Python ofrece siete operadores aritméticos. Tres de ellos — <code>//</code>, <code>%</code> y <code>**</code> — suelen sorprender a quienes vienen de otros lenguajes.</p>
+
+            <table class="comparison-table">
+              <thead>
+                <tr><th>Operador</th><th>Nombre</th><th>Ejemplo</th><th>Resultado</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>+</code></td><td>Suma</td><td><code>17 + 5</code></td><td><code>22</code></td></tr>
+                <tr><td><code>-</code></td><td>Resta</td><td><code>17 - 5</code></td><td><code>12</code></td></tr>
+                <tr><td><code>*</code></td><td>Multiplicación</td><td><code>17 * 5</code></td><td><code>85</code></td></tr>
+                <tr><td><code>/</code></td><td>División (siempre float)</td><td><code>17 / 5</code></td><td><code>3.4</code></td></tr>
+                <tr><td><code>//</code></td><td>División entera (piso)</td><td><code>17 // 5</code></td><td><code>3</code></td></tr>
+                <tr><td><code>%</code></td><td>Módulo (resto)</td><td><code>17 % 5</code></td><td><code>2</code></td></tr>
+                <tr><td><code>**</code></td><td>Potencia</td><td><code>2 ** 8</code></td><td><code>256</code></td></tr>
+              </tbody>
+            </table>
+
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python">a = 17
+b = 5
+
+print(a + b)   # 22
+print(a - b)   # 12
+print(a * b)   # 85
+print(a / b)   # 3.4   — siempre retorna float
+print(a // b)  # 3     — division entera (descarta decimales hacia -inf)
+print(a % b)   # 2     — resto de la division
+print(a ** b)  # 1419857 (17^5)
+
+# Comprobacion: a == (a // b) * b + (a % b)
+print(17 == (17 // 5) * 5 + (17 % 5))  # True</code></pre>
+            </div>
+
+            <div class="info-box info-box--warning">
+              <span class="info-box-icon">⚠️</span>
+              <div>
+                <strong>Tres gotchas importantes:</strong>
+                <ul style="margin:var(--sp-2) 0 0 var(--sp-4);">
+                  <li><code>/</code> <strong>siempre</strong> retorna <code>float</code>, incluso <code>4 / 2 == 2.0</code>.</li>
+                  <li><code>//</code> hace <em>floor division</em> (redondea hacia −∞, no hacia cero): <code>-7 // 2 == -4</code>, no <code>-3</code>.</li>
+                  <li><code>divmod(a, b)</code> retorna la tupla <code>(a//b, a%b)</code> en una sola llamada.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python"># Floor division con negativos — comportamiento no obvio
+print(-7 // 2)   # -4  (no -3 como truncamiento hacia cero)
+print(7 // -2)   # -4  (tambien hacia -inf)
+print(-7 // -2)  # 3   (negativo / negativo = positivo, piso)
+
+# divmod retorna (cociente, resto) en una tupla
+cociente, resto = divmod(17, 5)
+print(cociente, resto)  # 3 2
+
+# Usar // y % para convertir segundos a h:m:s
+segundos_totales = 3723
+horas, resto = divmod(segundos_totales, 3600)
+minutos, segs = divmod(resto, 60)
+print(f"{horas}h {minutos}m {segs}s")  # 1h 2m 3s</code></pre>
+            </div>
+          </div>
+
+          <!-- PRECEDENCIA -->
+          <div class="tab-panel prose" data-panel="precedencia">
+            <h2>Precedencia de operadores (PEMDAS / BODMAS)</h2>
+            <p>Python evalúa las expresiones siguiendo un orden de prioridad estricto. Recordarlo evita errores silenciosos en fórmulas.</p>
+
+            <table class="comparison-table">
+              <thead>
+                <tr><th>Prioridad</th><th>Operador(es)</th><th>Descripción</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1 (más alta)</td><td><code>**</code></td><td>Potencia (se asocia de derecha a izquierda)</td></tr>
+                <tr><td>2</td><td><code>+x</code>, <code>-x</code></td><td>Unario positivo / negativo</td></tr>
+                <tr><td>3</td><td><code>*</code>, <code>/</code>, <code>//</code>, <code>%</code></td><td>Multiplicación, división, módulo</td></tr>
+                <tr><td>4 (más baja)</td><td><code>+</code>, <code>-</code></td><td>Suma y resta</td></tr>
+              </tbody>
+            </table>
+
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python"># Multiplicacion antes que suma
+print(2 + 3 * 4)    # 14  (no 20)
+
+# Potencia antes que suma
+print(2 ** 3 + 1)   # 9   (no 16)
+
+# Parentesis anulan la precedencia
+print((2 + 3) * 4)  # 20
+print(2 ** (3 + 1)) # 16
+
+# Asociatividad derecha del operador **
+print(2 ** 3 ** 2)  # 512  (= 2 ** 9, no 8 ** 2)
+print((2 ** 3) ** 2) # 64</code></pre>
+            </div>
+
+            <h3>Ejercicio mental: paso a paso</h3>
+            <p>Resolvamos <code>3 + 4**2 / 2 - 1</code>:</p>
+
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python"># Expresion: 3 + 4**2 / 2 - 1
+# Paso 1: potencia      4**2  = 16
+# Paso 2: division      16/2  = 8.0   (/ siempre float)
+# Paso 3: suma          3+8.0 = 11.0
+# Paso 4: resta         11.0-1 = 10.0
+
+resultado = 3 + 4**2 / 2 - 1
+print(resultado)   # 10.0
+
+# Otro ejemplo con modulo y potencia mezclados
+# 10 % 3 ** 2  =>  10 % 9  =>  1   (** primero)
+print(10 % 3 ** 2)  # 1
+print((10 % 3) ** 2) # 4  (con parentesis: 1 ** 2)</code></pre>
+            </div>
+
+            <div class="info-box info-box--tip">
+              <span class="info-box-icon">💡</span>
+              <span>Usa paréntesis generosamente aunque no sean obligatorios. Hacen el código más legible y eliminan ambigüedad: <code>(precio * cantidad) * (1 + iva)</code> es más claro que <code>precio * cantidad * 1 + iva</code>.</span>
+            </div>
+          </div>
+
+          <!-- ASIGNACIÓN COMPUESTA -->
+          <div class="tab-panel prose" data-panel="asignacion">
+            <h2>Operadores de asignación compuesta</h2>
+            <p>Combinan una operación aritmética con la asignación en una sola instrucción. Hacen el código más limpio y son idiomáticos en Python.</p>
+
+            <table class="comparison-table">
+              <thead>
+                <tr><th>Operador</th><th>Equivalente a</th><th>Descripción</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>x += 5</code></td><td><code>x = x + 5</code></td><td>Suma acumulada</td></tr>
+                <tr><td><code>x -= 3</code></td><td><code>x = x - 3</code></td><td>Resta acumulada</td></tr>
+                <tr><td><code>x *= 2</code></td><td><code>x = x * 2</code></td><td>Multiplicación acumulada</td></tr>
+                <tr><td><code>x /= 4</code></td><td><code>x = x / 4</code></td><td>División acumulada (resultado float)</td></tr>
+                <tr><td><code>x //= 4</code></td><td><code>x = x // 4</code></td><td>División entera acumulada</td></tr>
+                <tr><td><code>x %= 3</code></td><td><code>x = x % 3</code></td><td>Módulo acumulado</td></tr>
+                <tr><td><code>x **= 2</code></td><td><code>x = x ** 2</code></td><td>Potencia acumulada</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Ejemplo práctico: cálculo de precio con IVA, envío y descuento</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python">precio = 10_000  # precio base del producto
+
+# Aplicar IVA del 13%
+precio *= 1.13
+print(f"Con IVA:      {precio:,.2f}")  # 11,300.00
+
+# Agregar costo de envio
+precio += 2_500
+print(f"Con envio:    {precio:,.2f}")  # 13,800.00
+
+# Aplicar descuento del 10% por cupon
+precio *= 0.90
+print(f"Con descuento: {precio:,.2f}") # 12,420.00
+
+# Redondear al entero mas cercano (sin decimales)
+precio = round(precio)
+print(f"Precio final:  {precio:,}")    # 12,420</code></pre>
+            </div>
+
+            <h3>Contador clásico con bucle</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python">ventas = [1500, 3200, 800, 4100, 950, 6700, 2300]
+
+total = 0
+conteo_altas = 0
+
+for venta in ventas:
+    total += venta          # acumular total
+    if venta > 3000:
+        conteo_altas += 1   # contar ventas altas
+
+print(f"Total:        {total:,}")          # 19,550
+print(f"Ventas altas: {conteo_altas}")      # 3
+print(f"Promedio:     {total / len(ventas):,.2f}")  # 2,792.86</code></pre>
+            </div>
+          </div>
+
+          <!-- LIBRERÍA MATH -->
+          <div class="tab-panel prose" data-panel="libmath">
+            <h2>Funciones matemáticas en Python</h2>
+
+            <h3>Funciones integradas (sin import)</h3>
+            <p>Estas funciones siempre están disponibles, no requieren ningún import.</p>
+
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python"># abs() — valor absoluto
+print(abs(-42))     # 42
+print(abs(-3.14))   # 3.14
+
+# round() — redondeo a n decimales
+print(round(3.14159, 2))  # 3.14
+print(round(2.5))          # 2  (banker's rounding: redondea al par mas cercano)
+print(round(3.5))          # 4
+
+# pow() — potencia (equivale a **)
+print(pow(2, 10))          # 1024
+print(pow(2, 10, 1000))    # 24  (modular exponentiation: muy util en criptografia)
+
+# divmod() — cociente y resto a la vez
+print(divmod(17, 5))       # (3, 2)
+
+# max() y min() — maximo y minimo
+print(max(3, 1, 4, 1, 5, 9, 2, 6))  # 9
+print(min(3, 1, 4, 1, 5, 9, 2, 6))  # 1
+print(max([10, 20, 5]))              # 20  (tambien acepta listas)
+print(max("banana", "mango", "kiwi"))  # mango  (orden lexicografico)</code></pre>
+            </div>
+
+            <h3>Módulo math (import math)</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <div class="code-header-left">
+                  <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                  <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span>
+                </div>
+                <button class="copy-btn" aria-label="Copiar"></button>
+              </div>
+              <pre><code class="language-python">import math
+
+# Constantes
+print(math.pi)    # 3.141592653589793
+print(math.e)     # 2.718281828459045
+print(math.inf)   # inf
+print(-math.inf)  # -inf
+
+# Raiz cuadrada
+print(math.sqrt(144))  # 12.0
+
+# Redondeo
+print(math.ceil(3.2))   # 4   — hacia arriba (techo)
+print(math.floor(3.8))  # 3   — hacia abajo (piso)
+print(math.trunc(3.9))  # 3   — trunca hacia cero
+print(math.trunc(-3.9)) # -3  (diferente de floor(-3.9) = -4)
+
+# Logaritmos
+print(math.log(math.e))     # 1.0      — logaritmo natural (base e)
+print(math.log(100, 10))    # 2.0      — log base 10
+print(math.log10(1000))     # 3.0      — equivalente
+print(math.log2(1024))      # 10.0     — log base 2
+
+# Trigonometria (trabaja en radianes)
+angulo_grados = 45
+angulo_rad = math.radians(angulo_grados)  # grados -> radianes
+print(math.sin(angulo_rad))   # 0.7071...
+print(math.cos(angulo_rad))   # 0.7071...
+print(math.degrees(math.pi))  # 180.0  (radianes -> grados)
+
+# Combinatoria
+print(math.factorial(6))  # 720
+print(math.comb(10, 3))   # 120  — combinaciones sin repeticion C(10,3)
+print(math.perm(10, 3))   # 720  — permutaciones P(10,3)</code></pre>
+            </div>
+
+            <div class="info-box info-box--tip">
+              <span class="info-box-icon">💡</span>
+              <span>Para análisis de datos, <code>numpy</code> ofrece versiones vectorizadas de todas estas funciones que operan sobre arrays completos a la vez. <code>math</code> es para valores escalares.</span>
+            </div>
+          </div>
+
+          <!-- EJERCICIO -->
+          <div class="tab-panel" data-panel="ejercicio">
+            <div class="exercise-block">
+              <div class="exercise-header">
+                <div class="exercise-icon">🧪</div>
+                <h3>Ejercicio: IMC e interés compuesto</h3>
+              </div>
+
+              <h4 style="margin-bottom:var(--sp-2);">Parte 1 — Índice de Masa Corporal (IMC)</h4>
+              <p>Calcula el IMC dado peso y altura, y clasifica el resultado según la tabla estándar.</p>
+
+              <table class="comparison-table">
+                <thead><tr><th>IMC</th><th>Clasificación</th></tr></thead>
+                <tbody>
+                  <tr><td>Menos de 18.5</td><td>Bajo peso</td></tr>
+                  <tr><td>18.5 – 24.9</td><td>Peso normal</td></tr>
+                  <tr><td>25.0 – 29.9</td><td>Sobrepeso</td></tr>
+                  <tr><td>30.0 o más</td><td>Obesidad</td></tr>
+                </tbody>
+              </table>
+
+              <h4 style="margin:var(--sp-4) 0 var(--sp-2);">Parte 2 — Interés compuesto</h4>
+              <p>Usa la fórmula <strong>A = P × (1 + r/n)<sup>n×t</sup></strong> para calcular el monto final de una inversión.</p>
+              <ul style="margin:0 0 var(--sp-4) var(--sp-6);">
+                <li>Capital inicial <code>P = 1_000_000</code></li>
+                <li>Tasa anual <code>r = 0.08</code> (8 %)</li>
+                <li>Capitalizaciones por año <code>n = 12</code> (mensual)</li>
+                <li>Plazo <code>t = 5</code> años</li>
+              </ul>
+
+              <div class="code-block">
+                <div class="code-header">
+                  <div class="code-header-left">
+                    <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                    <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span>
+                  </div>
+                  <button class="copy-btn" aria-label="Copiar"></button>
+                </div>
+                <pre><code class="language-python">import math
+
+# PARTE 1 — IMC
+peso = 72.0    # kg
+altura = 1.75  # metros
+
+# TODO: calcular imc = peso / altura**2
+# TODO: clasificar segun tabla y mostrar resultado
+
+# PARTE 2 — Interes compuesto
+capital = 1_000_000
+tasa = 0.08
+n = 12
+anos = 5
+
+# TODO: aplicar formula A = capital * (1 + tasa/n) ** (n*anos)
+# TODO: mostrar capital inicial, monto final y ganancia</code></pre>
+              </div>
+
+              <details class="solution-details">
+                <summary>Ver solución</summary>
+                <div>
+                  <div class="code-block">
+                    <div class="code-header">
+                      <div class="code-header-left">
+                        <div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div>
+                        <span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Solución</span>
+                      </div>
+                      <button class="copy-btn" aria-label="Copiar"></button>
+                    </div>
+                    <pre><code class="language-python">import math
+
+# ─── PARTE 1: IMC ─────────────────────────────────────
+peso = 72.0    # kg
+altura = 1.75  # metros
+
+imc = peso / altura ** 2
+imc = round(imc, 2)
+
+# Clasificacion con operadores de comparacion
+if imc < 18.5:
+    clasificacion = "Bajo peso"
+elif imc < 25.0:
+    clasificacion = "Peso normal"
+elif imc < 30.0:
+    clasificacion = "Sobrepeso"
+else:
+    clasificacion = "Obesidad"
+
+print("─── IMC ──────────────────────")
+print(f"Peso:          {peso} kg")
+print(f"Altura:        {altura} m")
+print(f"IMC:           {imc}")
+print(f"Clasificacion: {clasificacion}")
+
+# ─── PARTE 2: INTERES COMPUESTO ───────────────────────
+# Formula: A = P * (1 + r/n) ** (n*t)
+capital = 1_000_000
+tasa    = 0.08
+n       = 12
+anos    = 5
+
+monto_final = capital * (1 + tasa / n) ** (n * anos)
+ganancia    = monto_final - capital
+
+print("\n─── Interes Compuesto ────────")
+print(f"Capital inicial: {capital:>15,.2f}")
+print(f"Monto final:     {monto_final:>15,.2f}")
+print(f"Ganancia:        {ganancia:>15,.2f}")
+print(f"Rendimiento:     {(ganancia/capital*100):>14.2f}%")
+
+# ─────────────────────────────────────────────────────
+# Salida esperada:
+# ─── IMC ──────────────────────
+# Peso:          72.0 kg
+# Altura:        1.75 m
+# IMC:           23.51
+# Clasificacion: Peso normal
+#
+# ─── Interes Compuesto ────────
+# Capital inicial:   1,000,000.00
+# Monto final:       1,489,845.71
+# Ganancia:            489,845.71
+# Rendimiento:              48.98%</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <nav style="display:flex;justify-content:space-between;align-items:center;padding:var(--sp-8) 0;border-top:1px solid var(--border-faint);margin-top:var(--sp-8);">
+          <a href="01_comentarios.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            01. Comentarios
+          </a>
+          <a href="03_variables_tipos.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            03. Variables y tipos
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </nav>
+        <footer class="page-footer"><span>Grow Up Data Analytics · Python para Ciencia de Datos</span></footer>
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/copy-code.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/tabs.js"></script>
+  <script src="../js/theme.js"></script>
+</body>
+</html>

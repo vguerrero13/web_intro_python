@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Importar datos desde SQL con Pandas — Manipulación · Grow Up Data Analytics</title>
+  <meta name="description" content="Conecta Python a SQL Server y bases de datos relacionales. pyodbc para conexión directa, SQLAlchemy para la interfaz moderna con pd.read_sql().">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/sidebar.css">
+  <link rel="stylesheet" href="../styles/code.css">
+  <link rel="stylesheet" href="../styles/animations.css">
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="app-shell" data-page="manipulacion-sql">
+
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-logo-area">
+      <a href="../index.html" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="../assets/Logo.png" alt="Grow Up Data Analytics"
+             style="height:30px;width:auto;display:block;"
+             onerror="this.style.display='none'">
+      </a>
+    </div>
+    <button class="header-nav-toggle" id="hamburger" aria-label="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html" class="breadcrumb-item">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Manipulación</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">03. Importar SQL</span>
+    </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+  </header>
+
+  <div class="app-body">
+
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del curso">
+      <div class="sidebar-mobile-header">
+        <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:var(--w-semibold);color:var(--text-primary);">Grow Up <span style="color:var(--accent);">Data Analytics</span></div>
+        <button class="sidebar-mobile-close" id="sidebarClose" aria-label="Cerrar menú">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+            <nav class="sidebar-nav">
+        <div class="nav-section collapsed" data-section="fundamentos">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">01</span><span>Fundamentos</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../fundamentos/01_comentarios.html" class="nav-item"><span class="nav-item-number">01</span>Comentarios</a></li>
+            <li><a href="../fundamentos/02_operaciones_aritmeticas.html" class="nav-item"><span class="nav-item-number">02</span>Operaciones aritméticas</a></li>
+            <li><a href="../fundamentos/03_variables_tipos.html" class="nav-item"><span class="nav-item-number">03</span>Variables y tipos</a></li>
+            <li><a href="../fundamentos/04_strings_metodos.html" class="nav-item"><span class="nav-item-number">04</span>Strings — métodos</a></li>
+            <li><a href="../fundamentos/05_listas.html" class="nav-item"><span class="nav-item-number">05</span>Listas</a></li>
+            <li><a href="../fundamentos/06_tuplas.html" class="nav-item"><span class="nav-item-number">06</span>Tuplas</a></li>
+            <li><a href="../fundamentos/07_sets.html" class="nav-item"><span class="nav-item-number">07</span>Sets</a></li>
+            <li><a href="../fundamentos/08_diccionarios.html" class="nav-item"><span class="nav-item-number">08</span>Diccionarios</a></li>
+            <li><a href="../fundamentos/09_bucles.html" class="nav-item"><span class="nav-item-number">09</span>Bucles</a></li>
+            <li><a href="../fundamentos/10_condicionales.html" class="nav-item"><span class="nav-item-number">10</span>Condicionales</a></li>
+            <li><a href="../fundamentos/11_funciones.html" class="nav-item"><span class="nav-item-number">11</span>Funciones</a></li>
+            <li><a href="../fundamentos/12_dataframes_intro.html" class="nav-item"><span class="nav-item-number">12</span>DataFrames — intro</a></li>
+            <li><a href="../fundamentos/13_numpy_algebra.html" class="nav-item"><span class="nav-item-number">13</span>NumPy y álgebra lineal</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section" data-section="manipulacion">
+          <button class="nav-section-toggle" aria-expanded="true"><span class="nav-section-number">02</span><span>Manipulación</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="01_importacion_csv.html" class="nav-item"><span class="nav-item-number">01</span>Importar CSV</a></li>
+            <li><a href="02_importacion_excel.html" class="nav-item"><span class="nav-item-number">02</span>Importar Excel</a></li>
+            <li><a href="03_importacion_sql.html" class="nav-item active"><span class="nav-item-number">03</span>Importar SQL</a></li>
+            <li><a href="04_importacion_json.html" class="nav-item"><span class="nav-item-number">04</span>Importar JSON</a></li>
+            <li><a href="05_importacion_glob.html" class="nav-item"><span class="nav-item-number">05</span>Importar con Glob</a></li>
+            <li><a href="06_importacion_web.html" class="nav-item"><span class="nav-item-number">06</span>Importar de la web</a></li>
+            <li><a href="07_exploracion_carga.html" class="nav-item"><span class="nav-item-number">07</span>Exploración y carga</a></li>
+            <li><a href="08_filtrado_condicional.html" class="nav-item"><span class="nav-item-number">08</span>Filtrado condicional</a></li>
+            <li><a href="09_transformacion_columnas.html" class="nav-item"><span class="nav-item-number">09</span>Transformación</a></li>
+            <li><a href="10_agrupaciones.html" class="nav-item"><span class="nav-item-number">10</span>Agrupaciones</a></li>
+            <li><a href="11_limpieza_validacion.html" class="nav-item"><span class="nav-item-number">11</span>Limpieza y validación</a></li>
+            <li><a href="12_combinacion_fechas.html" class="nav-item"><span class="nav-item-number">12</span>Combinación y fechas</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="visualizacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">03</span><span>Visualización</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li class="nav-subsection-label">Matplotlib</li>
+            <li><a href="../visualizacion/matplotlib/01_line_plot.html" class="nav-item"><span class="nav-item-number">01</span>Line plot</a></li>
+            <li><a href="../visualizacion/matplotlib/02_scatter_plot.html" class="nav-item"><span class="nav-item-number">02</span>Scatter plot</a></li>
+            <li><a href="../visualizacion/matplotlib/03_bar_chart.html" class="nav-item"><span class="nav-item-number">03</span>Bar chart</a></li>
+            <li><a href="../visualizacion/matplotlib/04_histogram.html" class="nav-item"><span class="nav-item-number">04</span>Histogram</a></li>
+            <li><a href="../visualizacion/matplotlib/05_box_plot.html" class="nav-item"><span class="nav-item-number">05</span>Box plot</a></li>
+            <li><a href="../visualizacion/matplotlib/06_violin_plot.html" class="nav-item"><span class="nav-item-number">06</span>Violin plot</a></li>
+            <li><a href="../visualizacion/matplotlib/07_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>Heatmap</a></li>
+            <li><a href="../visualizacion/matplotlib/08_pie_chart.html" class="nav-item"><span class="nav-item-number">08</span>Pie chart</a></li>
+            <li><a href="../visualizacion/matplotlib/09_subplots.html" class="nav-item"><span class="nav-item-number">09</span>Subplots</a></li>
+            <li class="nav-subsection-label">Seaborn</li>
+            <li><a href="../visualizacion/seaborn/01_sns_scatterplot.html" class="nav-item"><span class="nav-item-number">01</span>sns.scatterplot</a></li>
+            <li><a href="../visualizacion/seaborn/02_sns_lineplot.html" class="nav-item"><span class="nav-item-number">02</span>sns.lineplot</a></li>
+            <li><a href="../visualizacion/seaborn/03_sns_barplot.html" class="nav-item"><span class="nav-item-number">03</span>sns.barplot</a></li>
+            <li><a href="../visualizacion/seaborn/04_sns_boxplot.html" class="nav-item"><span class="nav-item-number">04</span>sns.boxplot</a></li>
+            <li><a href="../visualizacion/seaborn/05_sns_violinplot.html" class="nav-item"><span class="nav-item-number">05</span>sns.violinplot</a></li>
+            <li><a href="../visualizacion/seaborn/06_sns_histplot.html" class="nav-item"><span class="nav-item-number">06</span>sns.histplot</a></li>
+            <li><a href="../visualizacion/seaborn/07_sns_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>sns.heatmap</a></li>
+            <li><a href="../visualizacion/seaborn/08_sns_pairplot.html" class="nav-item"><span class="nav-item-number">08</span>sns.pairplot</a></li>
+            <li><a href="../visualizacion/seaborn/09_sns_regplot.html" class="nav-item"><span class="nav-item-number">09</span>sns.regplot</a></li>
+            <li><a href="../visualizacion/seaborn/10_sns_facetgrid.html" class="nav-item"><span class="nav-item-number">10</span>sns.FacetGrid</a></li>
+            <li class="nav-subsection-label">Plotly Express</li>
+            <li><a href="../visualizacion/plotly/01_px_scatter.html" class="nav-item"><span class="nav-item-number">01</span>px.scatter</a></li>
+            <li><a href="../visualizacion/plotly/02_px_line.html" class="nav-item"><span class="nav-item-number">02</span>px.line</a></li>
+            <li><a href="../visualizacion/plotly/03_px_bar.html" class="nav-item"><span class="nav-item-number">03</span>px.bar</a></li>
+            <li><a href="../visualizacion/plotly/04_px_histogram.html" class="nav-item"><span class="nav-item-number">04</span>px.histogram</a></li>
+            <li><a href="../visualizacion/plotly/05_px_box.html" class="nav-item"><span class="nav-item-number">05</span>px.box</a></li>
+            <li><a href="../visualizacion/plotly/06_px_violin.html" class="nav-item"><span class="nav-item-number">06</span>px.violin</a></li>
+            <li><a href="../visualizacion/plotly/07_px_pie.html" class="nav-item"><span class="nav-item-number">07</span>px.pie</a></li>
+            <li><a href="../visualizacion/plotly/08_px_sunburst.html" class="nav-item"><span class="nav-item-number">08</span>px.sunburst</a></li>
+            <li><a href="../visualizacion/plotly/09_px_treemap.html" class="nav-item"><span class="nav-item-number">09</span>px.treemap</a></li>
+            <li><a href="../visualizacion/plotly/10_px_choropleth.html" class="nav-item"><span class="nav-item-number">10</span>px.choropleth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+    <main class="main-content">
+      <article class="content-wrapper">
+
+        <header class="topic-header">
+          <div class="module-tag">Módulo 2 — Manipulación de datos</div>
+          <h1 class="topic-title">Importar datos desde SQL con Pandas</h1>
+          <p class="topic-description">
+            Conecta Python a SQL Server y bases de datos relacionales.
+            <code>pyodbc</code> para conexión directa, <code>SQLAlchemy</code> para la interfaz moderna con <code>pd.read_sql()</code>.
+          </p>
+          <div class="topic-meta">
+            <span>⏱ Lectura: ~10 min</span>
+            <span>📗 Nivel: Intermedio</span>
+            <span>🐼 pandas 2.x</span>
+          </div>
+        </header>
+
+        <div class="tab-container" data-tab-group="sql">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn" data-tab="pyodbc" role="tab">pyodbc</button>
+            <button class="tab-btn" data-tab="sqlalchemy" role="tab">SQLAlchemy</button>
+            <button class="tab-btn" data-tab="read_sql" role="tab">pd.read_sql()</button>
+            <button class="tab-btn" data-tab="to_sql" role="tab">to_sql()</button>
+            <button class="tab-btn" data-tab="ejercicio" role="tab">Ejercicio</button>
+          </div>
+
+          <!-- ── TAB: PYODBC ── -->
+          <div class="tab-panel prose" data-panel="pyodbc">
+            <h2>Conexión directa con pyodbc</h2>
+            <p>
+              <code>pyodbc</code> es la librería estándar para conectarse a SQL Server desde Python usando
+              un driver ODBC. Funciona sin ORM y es ideal para consultas simples o cuando SQLAlchemy no está disponible.
+            </p>
+
+            <div class="info-box info-box--tip">
+              <span class="info-box-icon">💡</span>
+              <span>Instala el driver antes: <code>pip install pyodbc</code>. En Windows el driver ODBC de SQL Server
+              viene con el sistema. En Linux instala <code>msodbcsql18</code> desde Microsoft.</span>
+            </div>
+
+            <h3>Connection string — todos los parámetros</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import pyodbc
+
+# Connection string para SQL Server
+conn_str = (
+    "Driver={ODBC Driver 18 for SQL Server};"  # driver instalado en el sistema
+    "Server=mi_servidor\\SQLEXPRESS;"           # nombre del servidor o IP
+    "Database=NorthWind;"                       # base de datos
+    "Uid=mi_usuario;"                           # usuario SQL
+    "Pwd=mi_contrasena;"                        # contrasena
+    "Encrypt=yes;"                              # cifrar la conexion
+    "TrustServerCertificate=yes;"               # confiar en cert autofirmado (dev)
+    "Connection Timeout=30;"                    # timeout en segundos
+)
+
+conn = pyodbc.connect(conn_str)
+print("Conexion exitosa")</code></pre>
+            </div>
+
+            <h3>Autenticación Windows (sin usuario/contraseña)</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import pyodbc
+
+# Autenticacion integrada de Windows (sin usuario/pass)
+conn_str = (
+    "Driver={ODBC Driver 18 for SQL Server};"
+    "Server=localhost;"
+    "Database=NorthWind;"
+    "Trusted_Connection=yes;"
+    "TrustServerCertificate=yes;"
+)
+
+conn = pyodbc.connect(conn_str)</code></pre>
+            </div>
+
+            <h3>Ejecutar query y convertir a DataFrame</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import pyodbc
+import pandas as pd
+
+conn = pyodbc.connect(conn_str)
+cursor = conn.cursor()
+
+# Ejecutar query
+query = """
+    SELECT OrderID, CustomerID, OrderDate, Freight
+    FROM Orders
+    WHERE OrderDate >= '1997-01-01'
+    ORDER BY OrderDate DESC
+"""
+cursor.execute(query)
+
+# Obtener nombres de columnas desde cursor.description
+columnas = [desc[0] for desc in cursor.description]
+
+# Obtener todos los datos
+datos = cursor.fetchall()
+
+# Convertir a DataFrame
+df = pd.DataFrame(datos, columns=columnas)
+print(df.shape)
+print(df.head())
+
+# Cerrar cursor y conexion
+cursor.close()
+conn.close()</code></pre>
+            </div>
+
+            <h3>Manejo de errores con try/except</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import pyodbc
+import pandas as pd
+
+conn = None
+try:
+    conn = pyodbc.connect(conn_str, timeout=10)
+    cursor = conn.cursor()
+    cursor.execute("SELECT TOP 100 * FROM Orders")
+    cols = [c[0] for c in cursor.description]
+    df = pd.DataFrame(cursor.fetchall(), columns=cols)
+    print(f"Cargadas {len(df)} filas")
+
+except pyodbc.Error as e:
+    print(f"Error de conexion SQL: {e}")
+
+except Exception as e:
+    print(f"Error inesperado: {e}")
+
+finally:
+    if conn:
+        conn.close()
+        print("Conexion cerrada")</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: SQLALCHEMY ── -->
+          <div class="tab-panel prose" data-panel="sqlalchemy">
+            <h2>Interfaz moderna con SQLAlchemy</h2>
+            <p>
+              <code>SQLAlchemy</code> es el ORM estándar de Python. Su <code>create_engine()</code> genera
+              una conexión compatible con <code>pd.read_sql()</code> y es la forma recomendada en pandas 2.x.
+            </p>
+
+            <div class="info-box info-box--tip">
+              <span class="info-box-icon">💡</span>
+              <span>Instala: <code>pip install sqlalchemy pyodbc</code>. Para SQL Server también
+              necesitas el driver ODBC: <code>pip install sqlalchemy[mssql]</code>.</span>
+            </div>
+
+            <h3>create_engine() — SQL Server con pyodbc</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">from sqlalchemy import create_engine
+import urllib
+
+# Construir el connection string de pyodbc
+params = urllib.parse.quote_plus(
+    "Driver={ODBC Driver 18 for SQL Server};"
+    "Server=mi_servidor;"
+    "Database=NorthWind;"
+    "Uid=mi_usuario;"
+    "Pwd=mi_contrasena;"
+    "TrustServerCertificate=yes;"
+)
+
+# Crear engine de SQLAlchemy
+engine = create_engine(
+    f"mssql+pyodbc:///?odbc_connect={params}",
+    fast_executemany=True   # mejor rendimiento en inserciones masivas
+)
+
+print("Engine creado:", engine)</code></pre>
+            </div>
+
+            <h3>Otros motores de base de datos</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">from sqlalchemy import create_engine
+
+# PostgreSQL (pip install psycopg2)
+engine_pg = create_engine(
+    "postgresql+psycopg2://usuario:contrasena@localhost:5432/mi_bd"
+)
+
+# MySQL / MariaDB (pip install pymysql)
+engine_mysql = create_engine(
+    "mysql+pymysql://usuario:contrasena@localhost:3306/mi_bd"
+)
+
+# SQLite (sin instalacion extra — incluido en Python)
+engine_sqlite = create_engine("sqlite:///datos.db")
+
+# SQLite en memoria (util para tests)
+engine_mem = create_engine("sqlite:///:memory:")</code></pre>
+            </div>
+
+            <h3>Probar la conexión</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">from sqlalchemy import create_engine, text
+
+try:
+    with engine.connect() as con:
+        result = con.execute(text("SELECT 1 AS test"))
+        print("Conexion OK:", result.fetchone())
+except Exception as e:
+    print(f"Error: {e}")</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: READ_SQL ── -->
+          <div class="tab-panel" data-panel="read_sql">
+            <div class="prose" style="margin-bottom:var(--sp-6);">
+              <h2>pd.read_sql() y variantes</h2>
+              <p>Pandas ofrece tres funciones para leer desde bases de datos. Las tres aceptan una conexión de pyodbc o un engine de SQLAlchemy.</p>
+            </div>
+
+            <div class="method-grid">
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">pd.read_sql()</code><span class="method-badge">Universal</span></div>
+                <p class="method-desc">Función unificada. Detecta automáticamente si recibe una query SQL o un nombre de tabla. El más flexible y el más usado.</p>
+                <div class="params-table">
+                  <div class="params-table-header"><span>Parámetro</span><span>Default</span><span>Descripción</span></div>
+                  <div class="param-row"><code>sql</code><span class="param-type">—</span><span class="param-desc">Query SQL o nombre de tabla.</span></div>
+                  <div class="param-row"><code>con</code><span class="param-type">—</span><span class="param-desc">Conexión pyodbc o engine SQLAlchemy.</span></div>
+                  <div class="param-row"><code>index_col</code><span class="param-type">None</span><span class="param-desc">Columna usada como índice.</span></div>
+                  <div class="param-row"><code>parse_dates</code><span class="param-type">None</span><span class="param-desc">Lista de columnas a parsear como fecha.</span></div>
+                  <div class="param-row"><code>params</code><span class="param-type">None</span><span class="param-desc">Parámetros para queries parametrizadas.</span></div>
+                  <div class="param-row"><code>chunksize</code><span class="param-type">None</span><span class="param-desc">Retorna un iterador de N filas por chunk.</span></div>
+                  <div class="param-row"><code>dtype</code><span class="param-type">None</span><span class="param-desc">Tipos de columna a aplicar.</span></div>
+                </div>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">import pandas as pd
+
+# Query SQL completa
+df = pd.read_sql(
+    sql        = "SELECT * FROM Orders WHERE Freight > 50",
+    con        = engine,
+    parse_dates = ["OrderDate", "ShippedDate"]
+)
+
+# Solo nombre de tabla (lee toda la tabla)
+df = pd.read_sql("Orders", con=engine)
+
+# Query parametrizada (seguro contra SQL injection)
+df = pd.read_sql(
+    "SELECT * FROM Orders WHERE CustomerID = %(cid)s",
+    con    = engine,
+    params = {"cid": "VINET"}
+)</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">pd.read_sql_query()</code><span class="method-badge">Solo queries</span></div>
+                <p class="method-desc">Versión explícita para queries SQL. No acepta nombres de tabla directamente. Idénticos parámetros a <code>read_sql()</code>.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">df = pd.read_sql_query(
+    """
+    SELECT c.CustomerID, c.CompanyName,
+           COUNT(o.OrderID) AS NumPedidos,
+           SUM(od.Quantity * od.UnitPrice) AS TotalComprado
+    FROM Customers c
+    JOIN Orders o ON c.CustomerID = o.CustomerID
+    JOIN [Order Details] od ON o.OrderID = od.OrderID
+    GROUP BY c.CustomerID, c.CompanyName
+    ORDER BY TotalComprado DESC
+    """,
+    con = engine
+)</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">pd.read_sql_table()</code><span class="method-badge">Solo tablas</span></div>
+                <p class="method-desc">Lee una tabla completa. Solo funciona con SQLAlchemy (no con conexiones pyodbc directas). Permite filtrar columnas y fijar el índice.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python"># Requiere engine de SQLAlchemy (no pyodbc directo)
+df = pd.read_sql_table(
+    table_name  = "Orders",
+    con         = engine,
+    columns     = ["OrderID", "CustomerID", "Freight"],
+    parse_dates = ["OrderDate"]
+)</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">chunksize — lectura en bloques</code><span class="method-badge">Para tablas grandes</span></div>
+                <p class="method-desc">Retorna un iterador en vez de un DataFrame completo. Esencial para tablas que no caben en memoria.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">total = 0
+chunks_procesados = 0
+
+for chunk in pd.read_sql(
+    "SELECT OrderID, Freight FROM Orders",
+    con=engine,
+    chunksize=500
+):
+    total += chunk["Freight"].sum()
+    chunks_procesados += 1
+
+print(f"Flete total: {total:,.2f}")
+print(f"Chunks procesados: {chunks_procesados}")</code></pre></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── TAB: TO_SQL ── -->
+          <div class="tab-panel prose" data-panel="to_sql">
+            <h2>Escribir a la base de datos con to_sql()</h2>
+            <p>
+              <code>df.to_sql()</code> escribe un DataFrame directamente a una tabla de base de datos.
+              Funciona con SQLAlchemy y SQLite. Para SQL Server usa el parámetro
+              <code>method='multi'</code> o <code>fast_executemany</code> para mejor rendimiento.
+            </p>
+
+            <div class="method-grid">
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">df.to_sql(name, con, **kwargs)</code><span class="method-badge">None | int</span></div>
+                <p class="method-desc">Escribe el DataFrame a una tabla SQL. Crea la tabla si no existe.</p>
+                <div class="params-table">
+                  <div class="params-table-header"><span>Parámetro</span><span>Default</span><span>Descripción</span></div>
+                  <div class="param-row"><code>name</code><span class="param-type">—</span><span class="param-desc">Nombre de la tabla destino.</span></div>
+                  <div class="param-row"><code>con</code><span class="param-type">—</span><span class="param-desc">Engine de SQLAlchemy o conexión.</span></div>
+                  <div class="param-row"><code>if_exists</code><span class="param-type">"fail"</span><span class="param-desc"><code>'fail'</code> error si existe, <code>'replace'</code> sobreescribe, <code>'append'</code> agrega filas.</span></div>
+                  <div class="param-row"><code>index</code><span class="param-type">True</span><span class="param-desc">Escribir índice como columna. Casi siempre <code>False</code>.</span></div>
+                  <div class="param-row"><code>chunksize</code><span class="param-type">None</span><span class="param-desc">Filas por lote de inserción.</span></div>
+                  <div class="param-row"><code>dtype</code><span class="param-type">None</span><span class="param-desc">Diccionario con tipos SQLAlchemy por columna.</span></div>
+                  <div class="param-row"><code>method</code><span class="param-type">None</span><span class="param-desc"><code>'multi'</code> para INSERT múltiple (más rápido).</span></div>
+                </div>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">import pandas as pd
+from sqlalchemy import create_engine
+
+# Crear engine
+engine = create_engine("sqlite:///datos.db")
+
+# Escribir DataFrame a tabla nueva
+df.to_sql(
+    name      = "ventas_procesadas",
+    con       = engine,
+    if_exists = "replace",   # sobreescribir si ya existe
+    index     = False,
+    chunksize = 1000,
+    method    = "multi"      # inserciones multifila
+)
+
+# Agregar filas a tabla existente
+df_nuevas.to_sql(
+    name      = "ventas_procesadas",
+    con       = engine,
+    if_exists = "append",
+    index     = False
+)</code></pre></div>
+              </div>
+            </div>
+
+            <h3>to_sql() con tipos de columna personalizados</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">from sqlalchemy import types
+
+df.to_sql(
+    "clientes",
+    engine,
+    if_exists = "replace",
+    index     = False,
+    dtype = {
+        "ClienteID":  types.Integer(),
+        "Nombre":     types.String(100),
+        "Monto":      types.Numeric(12, 2),
+        "FechaAlta":  types.Date(),
+        "Activo":     types.Boolean()
+    }
+)</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: EJERCICIO ── -->
+          <div class="tab-panel" data-panel="ejercicio">
+            <div class="exercise-block">
+              <div class="exercise-header">
+                <div class="exercise-icon">🧪</div>
+                <h3>Ejercicio: consultar una DB, procesar y exportar a CSV</h3>
+              </div>
+              <p>Usa SQLAlchemy para conectarte a una base de datos SQLite local (o SQL Server si tienes acceso),
+              ejecuta una query de ventas por cliente, carga en DataFrame, y exporta el resultado a CSV.</p>
+
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span></div><button class="copy-btn"></button></div>
+                <pre><code class="language-python">import pandas as pd
+from sqlalchemy import create_engine
+
+# Usar SQLite con datos de ejemplo
+engine = create_engine("sqlite:///northwind.db")
+
+# TODO 1: Leer la tabla Orders con pd.read_sql()
+# TODO 2: Leer la tabla OrderDetails con pd.read_sql()
+# TODO 3: Unir ambas tablas con merge()
+# TODO 4: Calcular TotalVenta = Quantity * UnitPrice
+# TODO 5: Agrupar por CustomerID y sumar TotalVenta
+# TODO 6: Exportar el resumen a "resumen_clientes.csv"</code></pre>
+              </div>
+
+              <details class="solution-details">
+                <summary>Ver solución</summary>
+                <div>
+                  <div class="code-block">
+                    <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Solución</span></div><button class="copy-btn"></button></div>
+                    <pre><code class="language-python">import pandas as pd
+from sqlalchemy import create_engine
+
+engine = create_engine("sqlite:///northwind.db")
+
+# 1-2. Leer tablas
+df_orders = pd.read_sql(
+    "SELECT OrderID, CustomerID, OrderDate FROM Orders",
+    con=engine,
+    parse_dates=["OrderDate"]
+)
+
+df_details = pd.read_sql(
+    "SELECT OrderID, Quantity, UnitPrice FROM [Order Details]",
+    con=engine
+)
+
+# 3. Unir tablas
+df = df_orders.merge(df_details, on="OrderID", how="inner")
+print(f"Registros combinados: {len(df):,}")
+
+# 4. Calcular TotalVenta
+df["TotalVenta"] = df["Quantity"] * df["UnitPrice"]
+
+# 5. Resumen por cliente
+resumen = df.groupby("CustomerID").agg(
+    TotalVenta=("TotalVenta", "sum"),
+    NumPedidos=("OrderID", "nunique"),
+    PrimerPedido=("OrderDate", "min"),
+    UltimoPedido=("OrderDate", "max")
+).round(2).reset_index()
+
+resumen = resumen.sort_values("TotalVenta", ascending=False)
+print(resumen.head(10))
+
+# 6. Exportar
+resumen.to_csv("resumen_clientes.csv", index=False, encoding="utf-8-sig")
+print("Exportado: resumen_clientes.csv")</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+        </div><!-- /tab-container -->
+
+        <nav style="display:flex;justify-content:space-between;align-items:center;padding:var(--sp-8) 0;border-top:1px solid var(--border-faint);margin-top:var(--sp-8);">
+          <a href="02_importacion_excel.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            02. Importar Excel
+          </a>
+          <a href="04_importacion_json.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            04. Importar JSON
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </nav>
+
+        <footer class="page-footer">
+          <span>Grow Up Data Analytics · Python para Ciencia de Datos</span>
+        </footer>
+
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/copy-code.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/tabs.js"></script>
+  <script src="../js/theme.js"></script>
+</body>
+</html>

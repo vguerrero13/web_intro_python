@@ -1,0 +1,234 @@
+/* ============================================================
+   GROW UP DATA ANALYTICS — CODE BLOCKS
+   code.css · Code blocks, copy button, syntax enhancements
+   ============================================================ */
+
+/* === CODE BLOCK WRAPPER === */
+
+.code-block {
+  position: relative;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: #0d1117;
+  margin: var(--sp-5) 0;
+  transition: border-color var(--dur-normal),
+              box-shadow   var(--dur-normal);
+  box-shadow: var(--shadow-code);
+}
+
+.code-block:hover {
+  border-color: var(--border-default);
+  box-shadow: 0 0 0 1px rgba(163, 230, 53, 0.08),
+              0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Code block header ── */
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-2) var(--sp-4) var(--sp-2) var(--sp-4);
+  background: #0a0d12;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  min-height: 36px;
+  gap: var(--sp-3);
+}
+
+.code-header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+/* Traffic light dots (macOS style — subtle) */
+.code-dots {
+  display: flex;
+  gap: 5px;
+}
+.code-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  opacity: 0.5;
+}
+.code-dot--red    { background: #ff5f57; }
+.code-dot--yellow { background: #febc2e; }
+.code-dot--green  { background: #28c840; }
+
+.lang-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--w-medium);
+  color: #9a9a99;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+}
+.lang-badge-icon {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: #3572A5;
+  flex-shrink: 0;
+}
+.lang-badge-icon--python { background: linear-gradient(135deg, #3572A5 50%, #FFD43B 50%); }
+.lang-badge-icon--bash   { background: #293137; }
+.lang-badge-icon--json   { background: #292929; }
+
+/* ── Copy button ── */
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-sm);
+  font-size: var(--text-xs);
+  font-weight: var(--w-medium);
+  color: #9a9a99;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: color var(--dur-fast),
+              background var(--dur-fast),
+              border-color var(--dur-fast);
+  white-space: nowrap;
+}
+.copy-btn svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+.copy-btn:hover {
+  color: var(--text-secondary);
+  background: rgba(255,255,255,0.09);
+  border-color: var(--border-subtle);
+}
+.copy-btn.copied {
+  color: var(--accent);
+  background: var(--accent-muted);
+  border-color: rgba(163, 230, 53, 0.2);
+}
+
+/* Optional: filename label in header */
+.code-filename {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  flex: 1;
+}
+
+/* ── Pre / Code element ── */
+
+.code-block pre {
+  margin: 0;
+  padding: var(--sp-5) var(--sp-5);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;       /* 13px */
+  line-height: 1.75;
+  tab-size: 4;
+  -webkit-overflow-scrolling: touch;
+
+  /* Override Highlight.js background */
+  background: transparent !important;
+}
+
+.code-block pre::-webkit-scrollbar { height: 4px; }
+.code-block pre::-webkit-scrollbar-track { background: transparent; }
+.code-block pre::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.08);
+  border-radius: var(--r-full);
+}
+
+.code-block code.hljs {
+  padding: 0 !important;
+  background: transparent !important;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* ── Atom One Dark enhancements (matching our palette) ── */
+
+.hljs-comment,
+.hljs-quote   { color: #4e5a6e; font-style: italic; }
+.hljs-keyword { color: #c084fc; font-weight: var(--w-medium); }
+.hljs-string  { color: #86efac; }
+.hljs-number  { color: #fb923c; }
+.hljs-built_in,
+.hljs-class   { color: #60a5fa; }
+.hljs-function { color: #fde68a; }
+.hljs-params  { color: #94a3b8; }
+.hljs-attr    { color: #93c5fd; }
+.hljs-variable,
+.hljs-name    { color: var(--text-primary); }
+.hljs-title.class_ { color: #f0abfc; }
+.hljs-decorator     { color: var(--accent-dim); }
+
+/* ── Output block (shown below code) ── */
+
+.code-output {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: var(--sp-3) var(--sp-5);
+  background: #060809;
+}
+.code-output-label {
+  font-size: var(--text-xs);
+  font-weight: var(--w-semibold);
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-wide);
+  margin-bottom: var(--sp-2);
+}
+.code-output pre {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: #86efac;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  background: transparent !important;
+}
+
+/* ── Mini code block (inside method cards) ── */
+
+.code-block.mini {
+  margin: 0;
+  border-radius: var(--r-md);
+}
+.code-block.mini pre { padding: var(--sp-3) var(--sp-4); font-size: 0.75rem; }
+.code-block.mini .code-header { padding: var(--sp-1) var(--sp-3); }
+
+/* ── Inline code (handled in main.css, enhanced here) ── */
+
+/* Line numbers — optional enhancement */
+.code-block.with-lines pre {
+  counter-reset: line;
+}
+.code-block.with-lines pre > span::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 2.5em;
+  margin-right: var(--sp-5);
+  text-align: right;
+  color: rgba(255,255,255,0.15);
+  font-size: 0.9em;
+  user-select: none;
+}
+
+/* ── Highlighted lines ── */
+
+.code-block .hl-line {
+  display: block;
+  background: rgba(163, 230, 53, 0.06);
+  border-left: 2px solid var(--accent);
+  margin: 0 calc(-1 * var(--sp-5));
+  padding: 0 var(--sp-5);
+  padding-left: calc(var(--sp-5) - 2px);
+}

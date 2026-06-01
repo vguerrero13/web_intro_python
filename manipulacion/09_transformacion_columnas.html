@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transformación de Columnas — Manipulación · Grow Up Data Analytics</title>
+  <meta name="description" content="Crea y modifica columnas con assign(), operaciones vectorizadas, str accessor, np.where, np.select, pivot_table y apply/map.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/sidebar.css">
+  <link rel="stylesheet" href="../styles/code.css">
+  <link rel="stylesheet" href="../styles/animations.css">
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="app-shell" data-page="manipulacion-transformacion">
+
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-logo-area">
+      <a href="../index.html" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="../assets/Logo.png" alt="Grow Up Data Analytics"
+             style="height:30px;width:auto;display:block;"
+             onerror="this.style.display='none'">
+      </a>
+    </div>
+    <button class="header-nav-toggle" id="hamburger" aria-label="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html" class="breadcrumb-item">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Manipulación</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">09. Transformación de columnas</span>
+    </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+  </header>
+
+  <div class="app-body">
+
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del curso">
+      <div class="sidebar-mobile-header">
+        <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:var(--w-semibold);color:var(--text-primary);">Grow Up <span style="color:var(--accent);">Data Analytics</span></div>
+        <button class="sidebar-mobile-close" id="sidebarClose" aria-label="Cerrar menú">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+            <nav class="sidebar-nav">
+        <div class="nav-section collapsed" data-section="fundamentos">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">01</span><span>Fundamentos</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../fundamentos/01_comentarios.html" class="nav-item"><span class="nav-item-number">01</span>Comentarios</a></li>
+            <li><a href="../fundamentos/02_operaciones_aritmeticas.html" class="nav-item"><span class="nav-item-number">02</span>Operaciones aritméticas</a></li>
+            <li><a href="../fundamentos/03_variables_tipos.html" class="nav-item"><span class="nav-item-number">03</span>Variables y tipos</a></li>
+            <li><a href="../fundamentos/04_strings_metodos.html" class="nav-item"><span class="nav-item-number">04</span>Strings — métodos</a></li>
+            <li><a href="../fundamentos/05_listas.html" class="nav-item"><span class="nav-item-number">05</span>Listas</a></li>
+            <li><a href="../fundamentos/06_tuplas.html" class="nav-item"><span class="nav-item-number">06</span>Tuplas</a></li>
+            <li><a href="../fundamentos/07_sets.html" class="nav-item"><span class="nav-item-number">07</span>Sets</a></li>
+            <li><a href="../fundamentos/08_diccionarios.html" class="nav-item"><span class="nav-item-number">08</span>Diccionarios</a></li>
+            <li><a href="../fundamentos/09_bucles.html" class="nav-item"><span class="nav-item-number">09</span>Bucles</a></li>
+            <li><a href="../fundamentos/10_condicionales.html" class="nav-item"><span class="nav-item-number">10</span>Condicionales</a></li>
+            <li><a href="../fundamentos/11_funciones.html" class="nav-item"><span class="nav-item-number">11</span>Funciones</a></li>
+            <li><a href="../fundamentos/12_dataframes_intro.html" class="nav-item"><span class="nav-item-number">12</span>DataFrames — intro</a></li>
+            <li><a href="../fundamentos/13_numpy_algebra.html" class="nav-item"><span class="nav-item-number">13</span>NumPy y álgebra lineal</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section" data-section="manipulacion">
+          <button class="nav-section-toggle" aria-expanded="true"><span class="nav-section-number">02</span><span>Manipulación</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="01_importacion_csv.html" class="nav-item"><span class="nav-item-number">01</span>Importar CSV</a></li>
+            <li><a href="02_importacion_excel.html" class="nav-item"><span class="nav-item-number">02</span>Importar Excel</a></li>
+            <li><a href="03_importacion_sql.html" class="nav-item"><span class="nav-item-number">03</span>Importar SQL</a></li>
+            <li><a href="04_importacion_json.html" class="nav-item"><span class="nav-item-number">04</span>Importar JSON</a></li>
+            <li><a href="05_importacion_glob.html" class="nav-item"><span class="nav-item-number">05</span>Importar con Glob</a></li>
+            <li><a href="06_importacion_web.html" class="nav-item"><span class="nav-item-number">06</span>Importar de la web</a></li>
+            <li><a href="07_exploracion_carga.html" class="nav-item"><span class="nav-item-number">07</span>Exploración y carga</a></li>
+            <li><a href="08_filtrado_condicional.html" class="nav-item"><span class="nav-item-number">08</span>Filtrado condicional</a></li>
+            <li><a href="09_transformacion_columnas.html" class="nav-item active"><span class="nav-item-number">09</span>Transformación</a></li>
+            <li><a href="10_agrupaciones.html" class="nav-item"><span class="nav-item-number">10</span>Agrupaciones</a></li>
+            <li><a href="11_limpieza_validacion.html" class="nav-item"><span class="nav-item-number">11</span>Limpieza y validación</a></li>
+            <li><a href="12_combinacion_fechas.html" class="nav-item"><span class="nav-item-number">12</span>Combinación y fechas</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="visualizacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">03</span><span>Visualización</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li class="nav-subsection-label">Matplotlib</li>
+            <li><a href="../visualizacion/matplotlib/01_line_plot.html" class="nav-item"><span class="nav-item-number">01</span>Line plot</a></li>
+            <li><a href="../visualizacion/matplotlib/02_scatter_plot.html" class="nav-item"><span class="nav-item-number">02</span>Scatter plot</a></li>
+            <li><a href="../visualizacion/matplotlib/03_bar_chart.html" class="nav-item"><span class="nav-item-number">03</span>Bar chart</a></li>
+            <li><a href="../visualizacion/matplotlib/04_histogram.html" class="nav-item"><span class="nav-item-number">04</span>Histogram</a></li>
+            <li><a href="../visualizacion/matplotlib/05_box_plot.html" class="nav-item"><span class="nav-item-number">05</span>Box plot</a></li>
+            <li><a href="../visualizacion/matplotlib/06_violin_plot.html" class="nav-item"><span class="nav-item-number">06</span>Violin plot</a></li>
+            <li><a href="../visualizacion/matplotlib/07_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>Heatmap</a></li>
+            <li><a href="../visualizacion/matplotlib/08_pie_chart.html" class="nav-item"><span class="nav-item-number">08</span>Pie chart</a></li>
+            <li><a href="../visualizacion/matplotlib/09_subplots.html" class="nav-item"><span class="nav-item-number">09</span>Subplots</a></li>
+            <li class="nav-subsection-label">Seaborn</li>
+            <li><a href="../visualizacion/seaborn/01_sns_scatterplot.html" class="nav-item"><span class="nav-item-number">01</span>sns.scatterplot</a></li>
+            <li><a href="../visualizacion/seaborn/02_sns_lineplot.html" class="nav-item"><span class="nav-item-number">02</span>sns.lineplot</a></li>
+            <li><a href="../visualizacion/seaborn/03_sns_barplot.html" class="nav-item"><span class="nav-item-number">03</span>sns.barplot</a></li>
+            <li><a href="../visualizacion/seaborn/04_sns_boxplot.html" class="nav-item"><span class="nav-item-number">04</span>sns.boxplot</a></li>
+            <li><a href="../visualizacion/seaborn/05_sns_violinplot.html" class="nav-item"><span class="nav-item-number">05</span>sns.violinplot</a></li>
+            <li><a href="../visualizacion/seaborn/06_sns_histplot.html" class="nav-item"><span class="nav-item-number">06</span>sns.histplot</a></li>
+            <li><a href="../visualizacion/seaborn/07_sns_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>sns.heatmap</a></li>
+            <li><a href="../visualizacion/seaborn/08_sns_pairplot.html" class="nav-item"><span class="nav-item-number">08</span>sns.pairplot</a></li>
+            <li><a href="../visualizacion/seaborn/09_sns_regplot.html" class="nav-item"><span class="nav-item-number">09</span>sns.regplot</a></li>
+            <li><a href="../visualizacion/seaborn/10_sns_facetgrid.html" class="nav-item"><span class="nav-item-number">10</span>sns.FacetGrid</a></li>
+            <li class="nav-subsection-label">Plotly Express</li>
+            <li><a href="../visualizacion/plotly/01_px_scatter.html" class="nav-item"><span class="nav-item-number">01</span>px.scatter</a></li>
+            <li><a href="../visualizacion/plotly/02_px_line.html" class="nav-item"><span class="nav-item-number">02</span>px.line</a></li>
+            <li><a href="../visualizacion/plotly/03_px_bar.html" class="nav-item"><span class="nav-item-number">03</span>px.bar</a></li>
+            <li><a href="../visualizacion/plotly/04_px_histogram.html" class="nav-item"><span class="nav-item-number">04</span>px.histogram</a></li>
+            <li><a href="../visualizacion/plotly/05_px_box.html" class="nav-item"><span class="nav-item-number">05</span>px.box</a></li>
+            <li><a href="../visualizacion/plotly/06_px_violin.html" class="nav-item"><span class="nav-item-number">06</span>px.violin</a></li>
+            <li><a href="../visualizacion/plotly/07_px_pie.html" class="nav-item"><span class="nav-item-number">07</span>px.pie</a></li>
+            <li><a href="../visualizacion/plotly/08_px_sunburst.html" class="nav-item"><span class="nav-item-number">08</span>px.sunburst</a></li>
+            <li><a href="../visualizacion/plotly/09_px_treemap.html" class="nav-item"><span class="nav-item-number">09</span>px.treemap</a></li>
+            <li><a href="../visualizacion/plotly/10_px_choropleth.html" class="nav-item"><span class="nav-item-number">10</span>px.choropleth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+    <main class="main-content">
+      <article class="content-wrapper">
+
+        <header class="topic-header">
+          <div class="module-tag">Módulo 2 — Manipulación de datos</div>
+          <h1 class="topic-title">Transformación de Columnas</h1>
+          <p class="topic-description">
+            Crea y modifica columnas con <code>assign()</code>, operaciones vectorizadas, <code>str</code> accessor,
+            <code>np.where</code>, <code>np.select</code>, <code>pivot_table</code> y <code>apply</code>/<code>map</code>.
+          </p>
+          <div class="topic-meta">
+            <span>⏱ Lectura: ~12 min</span>
+            <span>📗 Nivel: Intermedio</span>
+            <span>🐼 pandas 2.x</span>
+          </div>
+        </header>
+
+        <div class="tab-container" data-tab-group="transformacion">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn" data-tab="crear" role="tab">Crear columnas</button>
+            <button class="tab-btn" data-tab="str" role="tab">str accessor</button>
+            <button class="tab-btn" data-tab="npwhere" role="tab">np.where / np.select</button>
+            <button class="tab-btn" data-tab="pivot" role="tab">pivot_table</button>
+            <button class="tab-btn" data-tab="apply" role="tab">apply/map</button>
+            <button class="tab-btn" data-tab="ejercicio" role="tab">Ejercicio</button>
+          </div>
+
+          <!-- ── TAB: CREAR COLUMNAS ── -->
+          <div class="tab-panel prose" data-panel="crear">
+            <h2>Crear y modificar columnas</h2>
+
+            <h3>Asignación directa y operaciones vectorizadas</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import pandas as pd
+
+# Crear columna con operacion vectorizada
+df["total"] = df["cantidad"] * df["precio"]
+df["iva"]   = df["total"] * 0.13
+df["total_con_iva"] = df["total"] + df["iva"]
+
+# Modificar columna existente
+df["precio"] = df["precio"].round(2)
+
+# Columna constante
+df["moneda"] = "CRC"
+
+# Columna basada en condicion de otra
+df["precio_mayus"] = df["precio"].astype(str)
+
+# Eliminar columna
+df = df.drop(columns=["col_temporal"])
+df.drop(columns=["col1", "col2"], inplace=True)</code></pre>
+            </div>
+
+            <h3>assign() — cadenas de transformaciones</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python"># assign() no modifica el original — retorna un nuevo DataFrame
+df_nuevo = df.assign(
+    total     = lambda x: x["cantidad"] * x["precio"],
+    iva       = lambda x: x["total"] * 0.13,
+    total_iva = lambda x: x["total"] + x["iva"]
+)
+
+# Encadenamiento con pipes
+resultado = (
+    df
+    .assign(total=lambda x: x["cantidad"] * x["precio"])
+    .assign(categoria_precio=lambda x: pd.cut(x["precio"], bins=3,
+                                               labels=["bajo", "medio", "alto"]))
+    .query("total > 500")
+    .sort_values("total", ascending=False)
+)
+
+# sort_values con multiples columnas
+df.sort_values(by=["region", "monto"], ascending=[True, False],
+               na_position="last")</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: STR ACCESSOR ── -->
+          <div class="tab-panel" data-panel="str">
+            <div class="prose" style="margin-bottom:var(--sp-6);">
+              <h2>str accessor — operaciones sobre texto</h2>
+              <p>El accessor <code>.str</code> aplica métodos de string de Python de forma vectorizada sobre toda una Serie.</p>
+            </div>
+
+            <div class="method-grid">
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">str.upper() / lower() / title()</code><span class="method-badge">Series[str]</span></div>
+                <p class="method-desc">Convierte a mayúsculas, minúsculas o título (primera letra de cada palabra en mayúscula).</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">df["nombre"].str.upper()    # "ANA GARCIA"
+df["nombre"].str.lower()    # "ana garcia"
+df["nombre"].str.title()    # "Ana Garcia"</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">str.len()</code><span class="method-badge">Series[int]</span></div>
+                <p class="method-desc">Longitud de cada string en la Serie.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">df["nombre"].str.len()      # 9, 7, 12...
+df[df["nombre"].str.len() > 10]  # filtrar por longitud</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">str[:n] / str[-n:]</code><span class="method-badge">Series[str]</span></div>
+                <p class="method-desc">Slicing de strings — equivalente a LEFT(n) y RIGHT(n) de SQL.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">df["codigo"].str[:3]        # primeros 3 chars (LEFT)
+df["codigo"].str[-4:]       # ultimos 4 chars (RIGHT)
+df["codigo"].str[2:5]       # posicion 2 a 4</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">str.strip() / lstrip() / rstrip()</code><span class="method-badge">Series[str]</span></div>
+                <p class="method-desc">Elimina espacios (o caracteres especificados) al inicio y/o final del string.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">df["nombre"] = df["nombre"].str.strip()    # ambos lados
+df["nombre"] = df["nombre"].str.lstrip()   # solo izquierda
+df["nombre"] = df["nombre"].str.rstrip()   # solo derecha</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">str.replace(pat, repl, regex)</code><span class="method-badge">Series[str]</span></div>
+                <p class="method-desc">Reemplaza un patrón por otro. Acepta regex.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">df["telefono"].str.replace("-", "")
+df["precio_str"].str.replace(",", ".", regex=False)
+df["codigo"].str.replace(r"\s+", "_", regex=True)</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">str.split(pat, expand)</code><span class="method-badge">Series[list] | DataFrame</span></div>
+                <p class="method-desc">Divide el string por un separador. Con <code>expand=True</code> retorna un DataFrame con una columna por parte.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">df["nombre"].str.split(" ")          # lista de palabras
+partes = df["nombre"].str.split(" ", expand=True)
+df["nombre"]    = partes[0]
+df["apellido"]  = partes[1]</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">str.extract(r'(patron)')</code><span class="method-badge">DataFrame</span></div>
+                <p class="method-desc">Extrae grupos de captura de una regex. Cada grupo en un paréntesis se convierte en una columna.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python"># Extraer codigo numerico de "COD-12345"
+df["codigo"].str.extract(r"COD-(\d+)")
+
+# Extraer nombre y dominio de email
+df["email"].str.extract(r"([^@]+)@(.+)")
+# Retorna DataFrame con 2 columnas</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">str.zfill(width)</code><span class="method-badge">Series[str]</span></div>
+                <p class="method-desc">Rellena con ceros a la izquierda hasta la longitud indicada. Útil para códigos con ceros iniciales.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">df["id"].astype(str).str.zfill(6)
+# 42   -> "000042"
+# 1234 -> "001234"</code></pre></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── TAB: NP.WHERE / NP.SELECT ── -->
+          <div class="tab-panel prose" data-panel="npwhere">
+            <h2>np.where, np.select y binning</h2>
+
+            <h3>np.where — condición binaria (si/si no)</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import numpy as np
+import pandas as pd
+
+# np.where(condicion, valor_si_verdadero, valor_si_falso)
+df["nivel"] = np.where(df["monto"] >= 1000, "alto", "bajo")
+
+# Pueden ser expresiones complejas
+df["descuento"] = np.where(
+    df["cliente_vip"] == True,
+    df["precio"] * 0.15,   # 15% de descuento
+    df["precio"] * 0.05    # 5% de descuento
+)</code></pre>
+            </div>
+
+            <h3>np.select — múltiples condiciones</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python"># np.select([condiciones], [valores], default)
+condiciones = [
+    df["monto"] < 500,
+    df["monto"].between(500, 1999),
+    df["monto"] >= 2000
+]
+valores = ["bajo", "medio", "alto"]
+
+df["categoria_monto"] = np.select(condiciones, valores, default="desconocido")</code></pre>
+            </div>
+
+            <h3>pd.cut y pd.qcut — bins</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python"># pd.cut: bins de ancho fijo (por rango de valor)
+df["rango_precio"] = pd.cut(
+    df["precio"],
+    bins=[0, 500, 1000, 2000, 5000],
+    labels=["economico", "moderado", "premium", "lujo"]
+)
+
+# pd.qcut: bins por cuantiles (igual cantidad de datos en cada bin)
+df["cuartil"] = pd.qcut(
+    df["precio"],
+    q=4,                              # 4 bins = cuartiles
+    labels=["Q1", "Q2", "Q3", "Q4"]
+)
+
+# Verificar distribucion
+print(df["rango_precio"].value_counts())</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: PIVOT_TABLE ── -->
+          <div class="tab-panel prose" data-panel="pivot">
+            <h2>pivot_table y crosstab</h2>
+
+            <h3>pd.pivot_table</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import pandas as pd
+
+# pivot_table basico
+tabla = pd.pivot_table(
+    df,
+    index   = "region",          # filas
+    columns = "mes",             # columnas
+    values  = "monto",           # valores a agregar
+    aggfunc = "sum",             # funcion de agregacion
+    fill_value = 0               # reemplaza NaN por 0
+)
+
+# Multiples funciones
+tabla2 = pd.pivot_table(
+    df,
+    index   = ["region", "categoria"],
+    values  = "monto",
+    aggfunc = ["sum", "mean", "count"],
+    margins = True,              # agrega fila/columna de total
+    margins_name = "Total"
+)
+
+# Acceder a los datos
+print(tabla.loc["Norte"])       # todas las columnas de Norte
+print(tabla.T)                  # transponer</code></pre>
+            </div>
+
+            <h3>pd.crosstab — tabla de frecuencias</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python"># Conteo de combinaciones de dos variables categoricas
+ct = pd.crosstab(df["region"], df["categoria"])
+
+# Con normalizacion (proporciones)
+ct_norm = pd.crosstab(df["region"], df["categoria"], normalize="index")
+
+# Con margenes y valores personalizados
+ct2 = pd.crosstab(
+    df["region"],
+    df["nivel_precio"],
+    values  = df["monto"],
+    aggfunc = "sum",
+    margins = True
+)</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: APPLY/MAP ── -->
+          <div class="tab-panel prose" data-panel="apply">
+            <h2>apply, map y transform</h2>
+
+            <h3>apply() — función sobre filas o columnas</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import pandas as pd
+
+# apply sobre columna (Serie) — axis no aplica
+df["precio"].apply(lambda x: x * 1.13)  # aplicar IVA
+
+# apply sobre DataFrame — axis=0 (columnas) o axis=1 (filas)
+df.apply(lambda col: col.max() - col.min(), axis=0)  # rango por columna
+
+# axis=1: combinar valores de varias columnas en cada fila
+def calcular_comision(row):
+    if row["region"] == "Norte":
+        return row["monto"] * 0.08
+    else:
+        return row["monto"] * 0.05
+
+df["comision"] = df.apply(calcular_comision, axis=1)</code></pre>
+            </div>
+
+            <h3>map() — transformación elemento a elemento en Series</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python"># map con diccionario — traduce valores
+mapa_region = {"Norte": "N", "Sur": "S", "Centro": "C", "Este": "E"}
+df["region_cod"] = df["region"].map(mapa_region)
+
+# map con funcion
+df["precio_fmt"] = df["precio"].map(lambda x: f"${x:,.2f}")
+
+# Valores no encontrados se convierten en NaN
+df["cod"] = df["region"].map({"Norte": 1, "Sur": 2})  # Centro y Este -> NaN</code></pre>
+            </div>
+
+            <h3>transform() — mantiene la forma del DataFrame</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python"># transform dentro de groupby: el resultado tiene el mismo indice que el original
+# util para crear columnas derivadas del grupo
+
+# % del monto respecto al total del grupo (region)
+df["pct_region"] = df.groupby("region")["monto"].transform(
+    lambda x: x / x.sum() * 100
+)
+
+# Normalizar dentro del grupo
+df["monto_norm"] = df.groupby("region")["monto"].transform(
+    lambda x: (x - x.mean()) / x.std()
+)</code></pre>
+            </div>
+
+            <div class="info-box info-box--tip">
+              <span class="info-box-icon">💡</span>
+              <span><strong>Velocidad:</strong> Prefiere operaciones vectorizadas nativas de pandas/numpy sobre <code>apply()</code>. <code>apply()</code> con <code>axis=1</code> es el más lento — úsalo solo cuando no hay alternativa vectorizada.</span>
+            </div>
+          </div>
+
+          <!-- ── TAB: EJERCICIO ── -->
+          <div class="tab-panel" data-panel="ejercicio">
+            <div class="exercise-block">
+              <div class="exercise-header">
+                <div class="exercise-icon">🧪</div>
+                <h3>Ejercicio: calcular columnas, pivot y función personalizada</h3>
+              </div>
+              <p>A partir de un dataset de ventas, crea columnas calculadas (IVA, total, categoría), construye un pivot por región y mes, y aplica una función personalizada.</p>
+
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span></div><button class="copy-btn"></button></div>
+                <pre><code class="language-python">import pandas as pd
+import numpy as np
+
+np.random.seed(7)
+n = 400
+df = pd.DataFrame({
+    "region":    np.random.choice(["Norte", "Sur", "Centro"], n),
+    "mes":       np.random.choice(["Ene", "Feb", "Mar", "Abr"], n),
+    "cantidad":  np.random.randint(1, 50, n),
+    "precio":    np.random.uniform(100, 2000, n).round(2),
+    "categoria": np.random.choice(["A", "B", "C"], n)
+})
+
+# TODO 1: Crea columnas: subtotal (cantidad * precio), iva (subtotal * 0.13), total
+# TODO 2: Usa np.select para clasificar total: bajo < 1000, medio 1000-5000, alto > 5000
+# TODO 3: Construye pivot_table: region x mes, valores=total, aggfunc=sum
+# TODO 4: Usa str.upper() en la columna region y str.lower() en categoria
+# TODO 5: Aplica funcion que calcule comision (5% si region Norte, 3% si no)</code></pre>
+              </div>
+
+              <details class="solution-details">
+                <summary>Ver solución</summary>
+                <div>
+                  <div class="code-block">
+                    <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Solución</span></div><button class="copy-btn"></button></div>
+                    <pre><code class="language-python">import pandas as pd
+import numpy as np
+
+np.random.seed(7)
+n = 400
+df = pd.DataFrame({
+    "region":    np.random.choice(["Norte", "Sur", "Centro"], n),
+    "mes":       np.random.choice(["Ene", "Feb", "Mar", "Abr"], n),
+    "cantidad":  np.random.randint(1, 50, n),
+    "precio":    np.random.uniform(100, 2000, n).round(2),
+    "categoria": np.random.choice(["A", "B", "C"], n)
+})
+
+# 1. Columnas calculadas con assign
+df = df.assign(
+    subtotal = lambda x: x["cantidad"] * x["precio"],
+    iva      = lambda x: x["subtotal"] * 0.13,
+    total    = lambda x: x["subtotal"] + x["iva"]
+)
+
+# 2. Clasificacion con np.select
+condiciones = [df["total"] < 1000, df["total"].between(1000, 5000)]
+valores     = ["bajo", "medio"]
+df["nivel"] = np.select(condiciones, valores, default="alto")
+print(df["nivel"].value_counts())
+
+# 3. Pivot region x mes
+pivot = pd.pivot_table(
+    df,
+    index    = "region",
+    columns  = "mes",
+    values   = "total",
+    aggfunc  = "sum",
+    fill_value = 0
+).round(2)
+print(pivot)
+
+# 4. Transformaciones str
+df["region"]    = df["region"].str.upper()
+df["categoria"] = df["categoria"].str.lower()
+
+# 5. Comision con apply
+df["comision"] = df.apply(
+    lambda row: row["total"] * 0.05 if row["region"] == "NORTE"
+                else row["total"] * 0.03,
+    axis=1
+).round(2)
+print(df[["region", "total", "comision"]].head(10))</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+        </div><!-- /tab-container -->
+
+        <nav style="display:flex;justify-content:space-between;align-items:center;padding:var(--sp-8) 0;border-top:1px solid var(--border-faint);margin-top:var(--sp-8);">
+          <a href="08_filtrado_condicional.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            08. Filtrado condicional
+          </a>
+          <a href="10_agrupaciones.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            10. Agrupaciones
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </nav>
+
+        <footer class="page-footer">
+          <span>Grow Up Data Analytics · Python para Ciencia de Datos</span>
+        </footer>
+
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/copy-code.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/tabs.js"></script>
+  <script src="../js/theme.js"></script>
+</body>
+</html>

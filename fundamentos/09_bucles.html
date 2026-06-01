@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bucles en Python — Fundamentos · Grow Up Data Analytics</title>
+  <meta name="description" content="Bucles for y while con enumerate, zip y comprensiones. El control de flujo más importante para procesar colecciones de datos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/sidebar.css">
+  <link rel="stylesheet" href="../styles/code.css">
+  <link rel="stylesheet" href="../styles/animations.css">
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="app-shell" data-page="fundamentos-bucles">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-logo-area">
+      <a href="../index.html" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="../assets/Logo.png" alt="Grow Up Data Analytics" style="height:30px;width:auto;display:block;" onerror="this.style.display='none'">
+      </a>
+    </div>
+    <button class="header-nav-toggle" id="hamburger" aria-label="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html" class="breadcrumb-item">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Fundamentos</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">09. Bucles</span>
+    </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del curso">
+      <div class="sidebar-mobile-header">
+        <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:var(--w-semibold);color:var(--text-primary);">Grow Up <span style="color:var(--accent);">Data Analytics</span></div>
+        <button class="sidebar-mobile-close" id="sidebarClose" aria-label="Cerrar menú">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+            <nav class="sidebar-nav">
+        <div class="nav-section" data-section="fundamentos">
+          <button class="nav-section-toggle" aria-expanded="true"><span class="nav-section-number">01</span><span>Fundamentos</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="01_comentarios.html" class="nav-item"><span class="nav-item-number">01</span>Comentarios</a></li>
+            <li><a href="02_operaciones_aritmeticas.html" class="nav-item"><span class="nav-item-number">02</span>Operaciones aritméticas</a></li>
+            <li><a href="03_variables_tipos.html" class="nav-item"><span class="nav-item-number">03</span>Variables y tipos</a></li>
+            <li><a href="04_strings_metodos.html" class="nav-item"><span class="nav-item-number">04</span>Strings — métodos</a></li>
+            <li><a href="05_listas.html" class="nav-item"><span class="nav-item-number">05</span>Listas</a></li>
+            <li><a href="06_tuplas.html" class="nav-item"><span class="nav-item-number">06</span>Tuplas</a></li>
+            <li><a href="07_sets.html" class="nav-item"><span class="nav-item-number">07</span>Sets</a></li>
+            <li><a href="08_diccionarios.html" class="nav-item"><span class="nav-item-number">08</span>Diccionarios</a></li>
+            <li><a href="09_bucles.html" class="nav-item active"><span class="nav-item-number">09</span>Bucles</a></li>
+            <li><a href="10_condicionales.html" class="nav-item"><span class="nav-item-number">10</span>Condicionales</a></li>
+            <li><a href="11_funciones.html" class="nav-item"><span class="nav-item-number">11</span>Funciones</a></li>
+            <li><a href="12_dataframes_intro.html" class="nav-item"><span class="nav-item-number">12</span>DataFrames — intro</a></li>
+            <li><a href="13_numpy_algebra.html" class="nav-item"><span class="nav-item-number">13</span>NumPy y álgebra lineal</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="manipulacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">02</span><span>Manipulación</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../manipulacion/01_importacion_csv.html" class="nav-item"><span class="nav-item-number">01</span>Importar CSV</a></li>
+            <li><a href="../manipulacion/02_importacion_excel.html" class="nav-item"><span class="nav-item-number">02</span>Importar Excel</a></li>
+            <li><a href="../manipulacion/03_importacion_sql.html" class="nav-item"><span class="nav-item-number">03</span>Importar SQL</a></li>
+            <li><a href="../manipulacion/04_importacion_json.html" class="nav-item"><span class="nav-item-number">04</span>Importar JSON</a></li>
+            <li><a href="../manipulacion/05_importacion_glob.html" class="nav-item"><span class="nav-item-number">05</span>Importar con Glob</a></li>
+            <li><a href="../manipulacion/06_importacion_web.html" class="nav-item"><span class="nav-item-number">06</span>Importar de la web</a></li>
+            <li><a href="../manipulacion/07_exploracion_carga.html" class="nav-item"><span class="nav-item-number">07</span>Exploración y carga</a></li>
+            <li><a href="../manipulacion/08_filtrado_condicional.html" class="nav-item"><span class="nav-item-number">08</span>Filtrado condicional</a></li>
+            <li><a href="../manipulacion/09_transformacion_columnas.html" class="nav-item"><span class="nav-item-number">09</span>Transformación</a></li>
+            <li><a href="../manipulacion/10_agrupaciones.html" class="nav-item"><span class="nav-item-number">10</span>Agrupaciones</a></li>
+            <li><a href="../manipulacion/11_limpieza_validacion.html" class="nav-item"><span class="nav-item-number">11</span>Limpieza y validación</a></li>
+            <li><a href="../manipulacion/12_combinacion_fechas.html" class="nav-item"><span class="nav-item-number">12</span>Combinación y fechas</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="visualizacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">03</span><span>Visualización</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li class="nav-subsection-label">Matplotlib</li>
+            <li><a href="../visualizacion/matplotlib/01_line_plot.html" class="nav-item"><span class="nav-item-number">01</span>Line plot</a></li>
+            <li><a href="../visualizacion/matplotlib/02_scatter_plot.html" class="nav-item"><span class="nav-item-number">02</span>Scatter plot</a></li>
+            <li><a href="../visualizacion/matplotlib/03_bar_chart.html" class="nav-item"><span class="nav-item-number">03</span>Bar chart</a></li>
+            <li><a href="../visualizacion/matplotlib/04_histogram.html" class="nav-item"><span class="nav-item-number">04</span>Histogram</a></li>
+            <li><a href="../visualizacion/matplotlib/05_box_plot.html" class="nav-item"><span class="nav-item-number">05</span>Box plot</a></li>
+            <li><a href="../visualizacion/matplotlib/06_violin_plot.html" class="nav-item"><span class="nav-item-number">06</span>Violin plot</a></li>
+            <li><a href="../visualizacion/matplotlib/07_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>Heatmap</a></li>
+            <li><a href="../visualizacion/matplotlib/08_pie_chart.html" class="nav-item"><span class="nav-item-number">08</span>Pie chart</a></li>
+            <li><a href="../visualizacion/matplotlib/09_subplots.html" class="nav-item"><span class="nav-item-number">09</span>Subplots</a></li>
+            <li class="nav-subsection-label">Seaborn</li>
+            <li><a href="../visualizacion/seaborn/01_sns_scatterplot.html" class="nav-item"><span class="nav-item-number">01</span>sns.scatterplot</a></li>
+            <li><a href="../visualizacion/seaborn/02_sns_lineplot.html" class="nav-item"><span class="nav-item-number">02</span>sns.lineplot</a></li>
+            <li><a href="../visualizacion/seaborn/03_sns_barplot.html" class="nav-item"><span class="nav-item-number">03</span>sns.barplot</a></li>
+            <li><a href="../visualizacion/seaborn/04_sns_boxplot.html" class="nav-item"><span class="nav-item-number">04</span>sns.boxplot</a></li>
+            <li><a href="../visualizacion/seaborn/05_sns_violinplot.html" class="nav-item"><span class="nav-item-number">05</span>sns.violinplot</a></li>
+            <li><a href="../visualizacion/seaborn/06_sns_histplot.html" class="nav-item"><span class="nav-item-number">06</span>sns.histplot</a></li>
+            <li><a href="../visualizacion/seaborn/07_sns_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>sns.heatmap</a></li>
+            <li><a href="../visualizacion/seaborn/08_sns_pairplot.html" class="nav-item"><span class="nav-item-number">08</span>sns.pairplot</a></li>
+            <li><a href="../visualizacion/seaborn/09_sns_regplot.html" class="nav-item"><span class="nav-item-number">09</span>sns.regplot</a></li>
+            <li><a href="../visualizacion/seaborn/10_sns_facetgrid.html" class="nav-item"><span class="nav-item-number">10</span>sns.FacetGrid</a></li>
+            <li class="nav-subsection-label">Plotly Express</li>
+            <li><a href="../visualizacion/plotly/01_px_scatter.html" class="nav-item"><span class="nav-item-number">01</span>px.scatter</a></li>
+            <li><a href="../visualizacion/plotly/02_px_line.html" class="nav-item"><span class="nav-item-number">02</span>px.line</a></li>
+            <li><a href="../visualizacion/plotly/03_px_bar.html" class="nav-item"><span class="nav-item-number">03</span>px.bar</a></li>
+            <li><a href="../visualizacion/plotly/04_px_histogram.html" class="nav-item"><span class="nav-item-number">04</span>px.histogram</a></li>
+            <li><a href="../visualizacion/plotly/05_px_box.html" class="nav-item"><span class="nav-item-number">05</span>px.box</a></li>
+            <li><a href="../visualizacion/plotly/06_px_violin.html" class="nav-item"><span class="nav-item-number">06</span>px.violin</a></li>
+            <li><a href="../visualizacion/plotly/07_px_pie.html" class="nav-item"><span class="nav-item-number">07</span>px.pie</a></li>
+            <li><a href="../visualizacion/plotly/08_px_sunburst.html" class="nav-item"><span class="nav-item-number">08</span>px.sunburst</a></li>
+            <li><a href="../visualizacion/plotly/09_px_treemap.html" class="nav-item"><span class="nav-item-number">09</span>px.treemap</a></li>
+            <li><a href="../visualizacion/plotly/10_px_choropleth.html" class="nav-item"><span class="nav-item-number">10</span>px.choropleth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+    <main class="main-content">
+      <article class="content-wrapper">
+
+        <header class="topic-header">
+          <div class="module-tag">Módulo 1 — Fundamentos</div>
+          <h1 class="topic-title">Bucles en Python</h1>
+          <p class="topic-description">Bucles for y while con enumerate, zip y comprensiones. El control de flujo más importante para procesar colecciones de datos.</p>
+          <div class="topic-meta">
+            <span>⏱ Lectura: ~12 min</span>
+            <span>📘 Nivel: Básico</span>
+            <span>🐍 Python 3.x</span>
+          </div>
+        </header>
+
+        <div class="tab-container" data-tab-group="bucles">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn" data-tab="for" role="tab">Bucle for</button>
+            <button class="tab-btn" data-tab="while" role="tab">Bucle while</button>
+            <button class="tab-btn" data-tab="control" role="tab">Control de flujo</button>
+            <button class="tab-btn" data-tab="comprehensions" role="tab">Comprehensions</button>
+            <button class="tab-btn" data-tab="ejercicio" role="tab">Ejercicio</button>
+          </div>
+
+          <!-- BUCLE FOR -->
+          <div class="tab-panel prose" data-panel="for">
+            <h2>Bucle for</h2>
+            <p>El bucle <code>for</code> itera sobre cualquier objeto iterable: listas, tuplas, strings, diccionarios, rangos y más. En Python no existe un índice obligatorio — la iteración es directa sobre los elementos.</p>
+
+            <h3>Iterando sobre colecciones</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># Lista
+frutas = ["mango", "pera", "uva"]
+for fruta in frutas:
+    print(fruta)
+
+# Tupla
+coordenadas = (10, 20, 30)
+for valor in coordenadas:
+    print(valor)
+
+# String — caracter a caracter
+for letra in "Python":
+    print(letra)
+
+# Diccionario — por defecto itera sobre las keys
+precios = {"mango": 500, "pera": 300, "uva": 800}
+for producto in precios:
+    print(producto)          # keys
+
+for k, v in precios.items():
+    print(f"{k}: {v}")       # key y valor juntos
+
+for v in precios.values():
+    print(v)                 # solo valores</code></pre>
+            </div>
+
+            <h3>range() — generar secuencias numéricas</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># range(stop) — de 0 hasta stop-1
+for i in range(5):
+    print(i)          # 0, 1, 2, 3, 4
+
+# range(start, stop) — de start hasta stop-1
+for i in range(1, 6):
+    print(i)          # 1, 2, 3, 4, 5
+
+# range(start, stop, step) — con paso
+for i in range(0, 20, 5):
+    print(i)          # 0, 5, 10, 15
+
+# paso negativo — cuenta regresiva
+for i in range(10, 0, -1):
+    print(i)          # 10, 9, 8, ..., 1</code></pre>
+            </div>
+
+            <h3>enumerate() — índice y valor juntos</h3>
+            <p><code>enumerate(iterable, start=0)</code> retorna pares (índice, valor). Evita usar <code>range(len(lista))</code>.</p>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">productos = ["laptop", "mouse", "teclado"]
+
+# Sin enumerate — forma no pythonica
+for i in range(len(productos)):
+    print(i, productos[i])
+
+# Con enumerate — forma pythonica
+for i, producto in enumerate(productos):
+    print(i, producto)
+
+# start=1 para numeracion humana
+for i, producto in enumerate(productos, start=1):
+    print(f"{i}. {producto}")
+# 1. laptop
+# 2. mouse
+# 3. teclado</code></pre>
+            </div>
+
+            <h3>zip() — iteración paralela</h3>
+            <p><code>zip(iter1, iter2, ...)</code> combina iterables en pares. Se detiene al llegar al más corto.</p>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">nombres = ["Ana", "Luis", "Maria"]
+ventas  = [4500, 7200, 3100]
+metas   = [4000, 6000, 5000]
+
+for nombre, venta, meta in zip(nombres, ventas, metas):
+    estado = "OK" if venta >= meta else "BAJO"
+    print(f"{nombre}: {venta} ({estado})")
+
+# zip se detiene al mas corto
+a = [1, 2, 3, 4]
+b = ["x", "y"]
+list(zip(a, b))    # [(1, 'x'), (2, 'y')]
+
+# strict=True lanza error si longitudes distintas (Python 3.10+)
+# list(zip(a, b, strict=True))  # ValueError</code></pre>
+            </div>
+
+            <h3>for...else</h3>
+            <p>El bloque <code>else</code> se ejecuta si el bucle termina sin encontrar un <code>break</code>. Útil para búsquedas.</p>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">ventas = [3200, 4100, 2800, 5500, 1900]
+objetivo = 6000
+
+for venta in ventas:
+    if venta >= objetivo:
+        print(f"Meta alcanzada: {venta}")
+        break
+else:
+    # Se ejecuta SOLO si el bucle termino sin break
+    print("Ninguna venta alcanzo el objetivo")</code></pre>
+            </div>
+
+            <h3>Bucles for anidados</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">regiones = ["Norte", "Sur"]
+trimestres = ["Q1", "Q2", "Q3"]
+
+for region in regiones:
+    for trimestre in trimestres:
+        print(f"{region} - {trimestre}")</code></pre>
+            </div>
+          </div>
+
+          <!-- BUCLE WHILE -->
+          <div class="tab-panel prose" data-panel="while">
+            <h2>Bucle while</h2>
+            <p>El bucle <code>while</code> repite un bloque de código <strong>mientras una condición sea verdadera</strong>. Se usa cuando no se conoce de antemano cuántas iteraciones se necesitan.</p>
+
+            <h3>Sintaxis básica</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">contador = 0
+while contador < 5:
+    print(f"Iteracion {contador}")
+    contador += 1    # IMPORTANTE: actualizar la condicion</code></pre>
+            </div>
+
+            <h3>Patrón contador y acumulador</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">ventas = [1200, 3400, 800, 5600, 2100, 4300]
+indice = 0
+total_acumulado = 0
+
+while indice < len(ventas):
+    total_acumulado += ventas[indice]
+    print(f"Venta {indice+1}: {ventas[indice]} | Acumulado: {total_acumulado}")
+    indice += 1
+
+print(f"Total final: {total_acumulado}")</code></pre>
+            </div>
+
+            <h3>Bucle infinito con break</h3>
+            <p>El patrón <code>while True</code> es común cuando la condición de salida está dentro del cuerpo del bucle.</p>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">intentos = 0
+max_intentos = 3
+
+while True:
+    clave = input("Ingresa la clave: ")  # simulado
+    intentos += 1
+    if clave == "python123":
+        print("Acceso concedido")
+        break
+    if intentos >= max_intentos:
+        print("Demasiados intentos fallidos")
+        break
+    print(f"Clave incorrecta. Intentos: {intentos}/{max_intentos}")</code></pre>
+            </div>
+
+            <h3>while...else</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">n = 10
+while n > 0:
+    print(n)
+    n -= 1
+else:
+    # Se ejecuta cuando la condicion se vuelve False (no cuando hay break)
+    print("Cuenta regresiva completada")</code></pre>
+            </div>
+
+            <h3>Equivalente al do-while en Python</h3>
+            <p>Python no tiene <code>do-while</code>, pero se puede simular con <code>while True</code> y <code>break</code> al final.</p>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># Patron do-while: el cuerpo se ejecuta AL MENOS una vez
+while True:
+    dato = obtener_dato()    # siempre se ejecuta primero
+    procesar(dato)
+    if condicion_salida:
+        break</code></pre>
+            </div>
+
+            <div class="info-box info-box--warning">
+              <span class="info-box-icon">⚠️</span>
+              <span><strong>Error frecuente:</strong> olvidar actualizar la variable de condición dentro del bucle, creando un bucle infinito que congela el programa.</span>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># ❌ MAL — bucle infinito: contador nunca cambia
+contador = 0
+while contador < 5:
+    print(contador)
+    # falta: contador += 1
+
+# ✅ BIEN — se actualiza la variable en cada iteracion
+contador = 0
+while contador < 5:
+    print(contador)
+    contador += 1</code></pre>
+            </div>
+          </div>
+
+          <!-- CONTROL DE FLUJO -->
+          <div class="tab-panel prose" data-panel="control">
+            <h2>Control de flujo en bucles</h2>
+            <p>Tres palabras clave permiten controlar la ejecución dentro de un bucle: <code>break</code>, <code>continue</code> y <code>pass</code>.</p>
+
+            <h3>break — salir del bucle inmediatamente</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">transacciones = [120, 450, 980, -50, 320, 770]
+
+for tx in transacciones:
+    if tx < 0:
+        print(f"Transaccion invalida encontrada: {tx}. Deteniendo proceso.")
+        break                # sale del bucle al primer negativo
+    print(f"Procesada: {tx}")</code></pre>
+            </div>
+
+            <h3>continue — saltar la iteración actual</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">datos = [100, None, 250, None, 430, 0, 180]
+
+total = 0
+for dato in datos:
+    if dato is None or dato == 0:
+        continue             # salta None y ceros, continua con el siguiente
+    total += dato
+
+print(f"Total sin nulos ni ceros: {total}")  # 960</code></pre>
+            </div>
+
+            <h3>pass — marcador de posición</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">for i in range(10):
+    pass   # pendiente de implementar — evita SyntaxError en bloques vacios
+
+# Tambien en funciones o clases en desarrollo
+def procesar_reporte():
+    pass   # TODO: implementar logica</code></pre>
+            </div>
+
+            <h3>else en bucles for y while</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># else en for: se ejecuta si el bucle NO fue interrumpido por break
+clientes = ["Ana", "Luis", "Maria", "Pedro"]
+objetivo = "Carlos"
+
+for cliente in clientes:
+    if cliente == objetivo:
+        print(f"Cliente {objetivo} encontrado")
+        break
+else:
+    print(f"Cliente {objetivo} no esta en la lista")
+
+# else en while: se ejecuta cuando la condicion se vuelve False
+n = 5
+while n > 0:
+    n -= 1
+else:
+    print("Contador llego a cero normalmente")</code></pre>
+            </div>
+
+            <div class="info-box info-box--warning">
+              <span class="info-box-icon">⚠️</span>
+              <span><strong>No modifiques una lista mientras la iteras.</strong> Esto genera comportamientos inesperados — elementos omitidos o errores de índice. Itera sobre una copia: <code>for item in lista[:]:</code> o construye una nueva lista con comprehension.</span>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">numeros = [1, 2, 3, 4, 5, 6]
+
+# ❌ MAL — modificar lista durante iteracion
+for n in numeros:
+    if n % 2 == 0:
+        numeros.remove(n)    # omite elementos, resultado incorrecto
+
+# ✅ BIEN — iterar sobre copia, modificar original
+for n in numeros[:]:
+    if n % 2 == 0:
+        numeros.remove(n)
+
+# ✅ MEJOR — usar comprehension
+numeros = [n for n in numeros if n % 2 != 0]</code></pre>
+            </div>
+          </div>
+
+          <!-- COMPREHENSIONS -->
+          <div class="tab-panel prose" data-panel="comprehensions">
+            <h2>List comprehensions y expresiones generadoras</h2>
+            <p>Las comprehensions son una forma concisa y pythonica de crear colecciones a partir de iterables. Son más legibles y generalmente más rápidas que los bucles equivalentes.</p>
+
+            <h3>List comprehension</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># Sintaxis: [expresion for variable in iterable if condicion]
+
+precios = [1200, 3400, 800, 5600, 2100, 4300]
+
+# Sin filtro — transformar todos los elementos
+precios_con_iva = [p * 1.13 for p in precios]
+
+# Con filtro — solo elementos que cumplen condicion
+precios_altos = [p for p in precios if p > 2000]
+
+# Transformar y filtrar al mismo tiempo
+precios_altos_con_iva = [p * 1.13 for p in precios if p > 2000]
+
+# Equivalente con bucle for
+precios_altos_con_iva = []
+for p in precios:
+    if p > 2000:
+        precios_altos_con_iva.append(p * 1.13)</code></pre>
+            </div>
+
+            <h3>Dict comprehension</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">productos = ["laptop", "mouse", "teclado"]
+precios   = [45000, 3500, 8900]
+
+# Crear diccionario desde dos listas
+catalogo = {prod: precio for prod, precio in zip(productos, precios)}
+# {'laptop': 45000, 'mouse': 3500, 'teclado': 8900}
+
+# Filtrar un diccionario existente
+precios_dict = {"A": 100, "B": 500, "C": 200, "D": 800}
+caros = {k: v for k, v in precios_dict.items() if v > 300}
+# {'B': 500, 'D': 800}
+
+# Invertir clave y valor
+invertido = {v: k for k, v in catalogo.items()}</code></pre>
+            </div>
+
+            <h3>Set comprehension</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">numeros = [1, 2, 2, 3, 3, 3, 4, 5, 5]
+
+# Set comprehension — elimina duplicados automaticamente
+cuadrados_unicos = {x**2 for x in numeros}
+# {1, 4, 9, 16, 25}
+
+# Obtener categorias unicas de una lista con duplicados
+pedidos = ["A", "B", "A", "C", "B", "A"]
+categorias = {pedido for pedido in pedidos}
+# {'A', 'B', 'C'}</code></pre>
+            </div>
+
+            <h3>Expresion generadora — evaluación perezosa</h3>
+            <p>Las expresiones generadoras usan paréntesis en lugar de corchetes. No crean la lista en memoria — generan un elemento a la vez. Ideales para grandes volúmenes de datos.</p>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># List comprehension — crea toda la lista en memoria
+cuadrados_lista = [x**2 for x in range(1_000_000)]
+
+# Generator expression — genera un elemento a la vez (mucho menos memoria)
+cuadrados_gen = (x**2 for x in range(1_000_000))
+
+# Se puede usar directamente en funciones que aceptan iterables
+total = sum(x**2 for x in range(1000))
+maximo = max(len(nombre) for nombre in ["Ana", "Luis", "Alejandra"])</code></pre>
+            </div>
+
+            <h3>Comprehension anidada</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># Matriz 3x3
+matriz = [[j for j in range(3)] for i in range(3)]
+# [[0, 1, 2], [0, 1, 2], [0, 1, 2]]
+
+# Aplanar una lista de listas
+datos = [[1, 2, 3], [4, 5], [6, 7, 8, 9]]
+plano = [x for sublista in datos for x in sublista]
+# [1, 2, 3, 4, 5, 6, 7, 8, 9]</code></pre>
+            </div>
+
+            <h3>Cuándo NO usar comprehensions</h3>
+            <div class="info-box info-box--tip">
+              <span class="info-box-icon">💡</span>
+              <span>Si la comprehension tiene más de dos condiciones anidadas o la lógica es compleja, un bucle <code>for</code> explícito es más legible y mantenible. La legibilidad siempre gana.</span>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># ❌ Difícil de leer — demasiada logica en una linea
+resultado = [x * factor if x > umbral else x / 2
+             for x in datos if x is not None and x != 0
+             for factor in [1.13, 1.21] if factor > 1.15]
+
+# ✅ Un bucle for normal es mas claro en este caso
+resultado = []
+for x in datos:
+    if x is None or x == 0:
+        continue
+    for factor in [1.13, 1.21]:
+        if factor > 1.15:
+            valor = x * factor if x > umbral else x / 2
+            resultado.append(valor)</code></pre>
+            </div>
+          </div>
+
+          <!-- EJERCICIO -->
+          <div class="tab-panel" data-panel="ejercicio">
+            <div class="exercise-block">
+              <div class="exercise-header">
+                <div class="exercise-icon">🧪</div>
+                <h3>Ejercicios: bucles en acción</h3>
+              </div>
+              <p>Practica los patrones más comunes con estos cuatro ejercicios.</p>
+
+              <h3>1. Tabla de multiplicar</h3>
+              <p>Imprime la tabla de multiplicar del 1 al 10 usando bucles for anidados.</p>
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+                <pre><code class="language-python"># TODO: imprime la tabla de multiplicar del 1 al 10
+# Formato esperado:
+# 1 x 1 = 1
+# 1 x 2 = 2
+# ...
+# 10 x 10 = 100
+
+for i in range(___):
+    for j in range(___):
+        print(f"{i} x {j} = {___}")</code></pre>
+              </div>
+
+              <h3>2. Total acumulado de ventas</h3>
+              <p>Calcula el total acumulado de ventas usando un bucle while. Detente cuando el acumulado supere 15,000.</p>
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+                <pre><code class="language-python">ventas = [2300, 4100, 1800, 5600, 3200, 4900, 2700]
+
+# TODO: usa un bucle while para acumular ventas
+# Detente cuando el total supere 15000
+# Imprime cuantas ventas se procesaron y el total
+
+total = 0
+indice = ___
+
+while ___ and total <= 15000:
+    total += ___
+    indice += ___
+
+print(f"Ventas procesadas: {indice} | Total: {total}")</code></pre>
+              </div>
+
+              <h3>3. enumerate + zip</h3>
+              <p>Empareja nombres de productos con precios e imprime un catálogo numerado.</p>
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+                <pre><code class="language-python">productos = ["Laptop", "Mouse", "Teclado", "Monitor", "Webcam"]
+precios   = [45000, 3500, 8900, 32000, 12500]
+
+# TODO: usa enumerate + zip para imprimir:
+# 1. Laptop .......... $45,000
+# 2. Mouse ........... $3,500
+# ...
+
+for ___, (___, ___) in enumerate(zip(___, ___), start=1):
+    print(f"{___}. {___} ... ${___:,}")</code></pre>
+              </div>
+
+              <h3>4. Filtrar y transformar con comprehension</h3>
+              <p>Crea una lista con los precios mayores a 10,000 aplicando 15% de descuento.</p>
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+                <pre><code class="language-python">precios = [45000, 3500, 8900, 32000, 12500, 6700, 28000]
+
+# TODO: crea precios_descuento con list comprehension
+# Solo incluye precios > 10000 y aplicales 15% de descuento
+precios_descuento = [___ for ___ in precios if ___]
+
+print(precios_descuento)</code></pre>
+              </div>
+
+              <details class="solution-details">
+                <summary>Ver solución</summary>
+                <div>
+                  <div class="code-block">
+                    <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Solución</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+                    <pre><code class="language-python"># 1. Tabla de multiplicar
+for i in range(1, 11):
+    for j in range(1, 11):
+        print(f"{i} x {j} = {i * j}")
+
+# 2. Total acumulado de ventas
+ventas = [2300, 4100, 1800, 5600, 3200, 4900, 2700]
+total = 0
+indice = 0
+
+while indice < len(ventas) and total <= 15000:
+    total += ventas[indice]
+    indice += 1
+
+print(f"Ventas procesadas: {indice} | Total: {total}")
+
+# 3. enumerate + zip
+productos = ["Laptop", "Mouse", "Teclado", "Monitor", "Webcam"]
+precios   = [45000, 3500, 8900, 32000, 12500]
+
+for num, (producto, precio) in enumerate(zip(productos, precios), start=1):
+    print(f"{num}. {producto} ... ${precio:,}")
+
+# 4. Filtrar y transformar con comprehension
+precios = [45000, 3500, 8900, 32000, 12500, 6700, 28000]
+precios_descuento = [p * 0.85 for p in precios if p > 10000]
+print(precios_descuento)
+# [38250.0, 27200.0, 10625.0, 23800.0]</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <nav style="display:flex;justify-content:space-between;align-items:center;padding:var(--sp-8) 0;border-top:1px solid var(--border-faint);margin-top:var(--sp-8);">
+          <a href="08_diccionarios.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            08. Diccionarios
+          </a>
+          <a href="10_condicionales.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            10. Condicionales
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </nav>
+        <footer class="page-footer"><span>Grow Up Data Analytics · Python para Ciencia de Datos</span></footer>
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/copy-code.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/tabs.js"></script>
+  <script src="../js/theme.js"></script>
+</body>
+</html>

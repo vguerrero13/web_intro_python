@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Condicionales en Python — Fundamentos · Grow Up Data Analytics</title>
+  <meta name="description" content="if, elif, else — control de flujo con operadores de comparación, lógicos, ternario y el pattern matching de Python 3.10+.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/sidebar.css">
+  <link rel="stylesheet" href="../styles/code.css">
+  <link rel="stylesheet" href="../styles/animations.css">
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="app-shell" data-page="fundamentos-condicionales">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-logo-area">
+      <a href="../index.html" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="../assets/Logo.png" alt="Grow Up Data Analytics" style="height:30px;width:auto;display:block;" onerror="this.style.display='none'">
+      </a>
+    </div>
+    <button class="header-nav-toggle" id="hamburger" aria-label="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html" class="breadcrumb-item">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Fundamentos</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">10. Condicionales</span>
+    </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del curso">
+      <div class="sidebar-mobile-header">
+        <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:var(--w-semibold);color:var(--text-primary);">Grow Up <span style="color:var(--accent);">Data Analytics</span></div>
+        <button class="sidebar-mobile-close" id="sidebarClose" aria-label="Cerrar menú">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+            <nav class="sidebar-nav">
+        <div class="nav-section" data-section="fundamentos">
+          <button class="nav-section-toggle" aria-expanded="true"><span class="nav-section-number">01</span><span>Fundamentos</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="01_comentarios.html" class="nav-item"><span class="nav-item-number">01</span>Comentarios</a></li>
+            <li><a href="02_operaciones_aritmeticas.html" class="nav-item"><span class="nav-item-number">02</span>Operaciones aritméticas</a></li>
+            <li><a href="03_variables_tipos.html" class="nav-item"><span class="nav-item-number">03</span>Variables y tipos</a></li>
+            <li><a href="04_strings_metodos.html" class="nav-item"><span class="nav-item-number">04</span>Strings — métodos</a></li>
+            <li><a href="05_listas.html" class="nav-item"><span class="nav-item-number">05</span>Listas</a></li>
+            <li><a href="06_tuplas.html" class="nav-item"><span class="nav-item-number">06</span>Tuplas</a></li>
+            <li><a href="07_sets.html" class="nav-item"><span class="nav-item-number">07</span>Sets</a></li>
+            <li><a href="08_diccionarios.html" class="nav-item"><span class="nav-item-number">08</span>Diccionarios</a></li>
+            <li><a href="09_bucles.html" class="nav-item"><span class="nav-item-number">09</span>Bucles</a></li>
+            <li><a href="10_condicionales.html" class="nav-item active"><span class="nav-item-number">10</span>Condicionales</a></li>
+            <li><a href="11_funciones.html" class="nav-item"><span class="nav-item-number">11</span>Funciones</a></li>
+            <li><a href="12_dataframes_intro.html" class="nav-item"><span class="nav-item-number">12</span>DataFrames — intro</a></li>
+            <li><a href="13_numpy_algebra.html" class="nav-item"><span class="nav-item-number">13</span>NumPy y álgebra lineal</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="manipulacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">02</span><span>Manipulación</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../manipulacion/01_importacion_csv.html" class="nav-item"><span class="nav-item-number">01</span>Importar CSV</a></li>
+            <li><a href="../manipulacion/02_importacion_excel.html" class="nav-item"><span class="nav-item-number">02</span>Importar Excel</a></li>
+            <li><a href="../manipulacion/03_importacion_sql.html" class="nav-item"><span class="nav-item-number">03</span>Importar SQL</a></li>
+            <li><a href="../manipulacion/04_importacion_json.html" class="nav-item"><span class="nav-item-number">04</span>Importar JSON</a></li>
+            <li><a href="../manipulacion/05_importacion_glob.html" class="nav-item"><span class="nav-item-number">05</span>Importar con Glob</a></li>
+            <li><a href="../manipulacion/06_importacion_web.html" class="nav-item"><span class="nav-item-number">06</span>Importar de la web</a></li>
+            <li><a href="../manipulacion/07_exploracion_carga.html" class="nav-item"><span class="nav-item-number">07</span>Exploración y carga</a></li>
+            <li><a href="../manipulacion/08_filtrado_condicional.html" class="nav-item"><span class="nav-item-number">08</span>Filtrado condicional</a></li>
+            <li><a href="../manipulacion/09_transformacion_columnas.html" class="nav-item"><span class="nav-item-number">09</span>Transformación</a></li>
+            <li><a href="../manipulacion/10_agrupaciones.html" class="nav-item"><span class="nav-item-number">10</span>Agrupaciones</a></li>
+            <li><a href="../manipulacion/11_limpieza_validacion.html" class="nav-item"><span class="nav-item-number">11</span>Limpieza y validación</a></li>
+            <li><a href="../manipulacion/12_combinacion_fechas.html" class="nav-item"><span class="nav-item-number">12</span>Combinación y fechas</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="visualizacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">03</span><span>Visualización</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li class="nav-subsection-label">Matplotlib</li>
+            <li><a href="../visualizacion/matplotlib/01_line_plot.html" class="nav-item"><span class="nav-item-number">01</span>Line plot</a></li>
+            <li><a href="../visualizacion/matplotlib/02_scatter_plot.html" class="nav-item"><span class="nav-item-number">02</span>Scatter plot</a></li>
+            <li><a href="../visualizacion/matplotlib/03_bar_chart.html" class="nav-item"><span class="nav-item-number">03</span>Bar chart</a></li>
+            <li><a href="../visualizacion/matplotlib/04_histogram.html" class="nav-item"><span class="nav-item-number">04</span>Histogram</a></li>
+            <li><a href="../visualizacion/matplotlib/05_box_plot.html" class="nav-item"><span class="nav-item-number">05</span>Box plot</a></li>
+            <li><a href="../visualizacion/matplotlib/06_violin_plot.html" class="nav-item"><span class="nav-item-number">06</span>Violin plot</a></li>
+            <li><a href="../visualizacion/matplotlib/07_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>Heatmap</a></li>
+            <li><a href="../visualizacion/matplotlib/08_pie_chart.html" class="nav-item"><span class="nav-item-number">08</span>Pie chart</a></li>
+            <li><a href="../visualizacion/matplotlib/09_subplots.html" class="nav-item"><span class="nav-item-number">09</span>Subplots</a></li>
+            <li class="nav-subsection-label">Seaborn</li>
+            <li><a href="../visualizacion/seaborn/01_sns_scatterplot.html" class="nav-item"><span class="nav-item-number">01</span>sns.scatterplot</a></li>
+            <li><a href="../visualizacion/seaborn/02_sns_lineplot.html" class="nav-item"><span class="nav-item-number">02</span>sns.lineplot</a></li>
+            <li><a href="../visualizacion/seaborn/03_sns_barplot.html" class="nav-item"><span class="nav-item-number">03</span>sns.barplot</a></li>
+            <li><a href="../visualizacion/seaborn/04_sns_boxplot.html" class="nav-item"><span class="nav-item-number">04</span>sns.boxplot</a></li>
+            <li><a href="../visualizacion/seaborn/05_sns_violinplot.html" class="nav-item"><span class="nav-item-number">05</span>sns.violinplot</a></li>
+            <li><a href="../visualizacion/seaborn/06_sns_histplot.html" class="nav-item"><span class="nav-item-number">06</span>sns.histplot</a></li>
+            <li><a href="../visualizacion/seaborn/07_sns_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>sns.heatmap</a></li>
+            <li><a href="../visualizacion/seaborn/08_sns_pairplot.html" class="nav-item"><span class="nav-item-number">08</span>sns.pairplot</a></li>
+            <li><a href="../visualizacion/seaborn/09_sns_regplot.html" class="nav-item"><span class="nav-item-number">09</span>sns.regplot</a></li>
+            <li><a href="../visualizacion/seaborn/10_sns_facetgrid.html" class="nav-item"><span class="nav-item-number">10</span>sns.FacetGrid</a></li>
+            <li class="nav-subsection-label">Plotly Express</li>
+            <li><a href="../visualizacion/plotly/01_px_scatter.html" class="nav-item"><span class="nav-item-number">01</span>px.scatter</a></li>
+            <li><a href="../visualizacion/plotly/02_px_line.html" class="nav-item"><span class="nav-item-number">02</span>px.line</a></li>
+            <li><a href="../visualizacion/plotly/03_px_bar.html" class="nav-item"><span class="nav-item-number">03</span>px.bar</a></li>
+            <li><a href="../visualizacion/plotly/04_px_histogram.html" class="nav-item"><span class="nav-item-number">04</span>px.histogram</a></li>
+            <li><a href="../visualizacion/plotly/05_px_box.html" class="nav-item"><span class="nav-item-number">05</span>px.box</a></li>
+            <li><a href="../visualizacion/plotly/06_px_violin.html" class="nav-item"><span class="nav-item-number">06</span>px.violin</a></li>
+            <li><a href="../visualizacion/plotly/07_px_pie.html" class="nav-item"><span class="nav-item-number">07</span>px.pie</a></li>
+            <li><a href="../visualizacion/plotly/08_px_sunburst.html" class="nav-item"><span class="nav-item-number">08</span>px.sunburst</a></li>
+            <li><a href="../visualizacion/plotly/09_px_treemap.html" class="nav-item"><span class="nav-item-number">09</span>px.treemap</a></li>
+            <li><a href="../visualizacion/plotly/10_px_choropleth.html" class="nav-item"><span class="nav-item-number">10</span>px.choropleth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+    <main class="main-content">
+      <article class="content-wrapper">
+
+        <header class="topic-header">
+          <div class="module-tag">Módulo 1 — Fundamentos</div>
+          <h1 class="topic-title">Condicionales en Python</h1>
+          <p class="topic-description">if, elif, else — control de flujo con operadores de comparación, lógicos, ternario y el pattern matching de Python 3.10+.</p>
+          <div class="topic-meta">
+            <span>⏱ Lectura: ~8 min</span>
+            <span>📘 Nivel: Básico</span>
+            <span>🐍 Python 3.x</span>
+          </div>
+        </header>
+
+        <div class="tab-container" data-tab-group="condicionales">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn" data-tab="ifelifelese" role="tab">if/elif/else</button>
+            <button class="tab-btn" data-tab="operadores" role="tab">Operadores</button>
+            <button class="tab-btn" data-tab="ternario" role="tab">Ternario</button>
+            <button class="tab-btn" data-tab="truthyfalsy" role="tab">Truthy/Falsy</button>
+            <button class="tab-btn" data-tab="ejercicio" role="tab">Ejercicio</button>
+          </div>
+
+          <!-- IF / ELIF / ELSE -->
+          <div class="tab-panel prose" data-panel="ifelifelese">
+            <h2>if, elif y else</h2>
+            <p>Los condicionales permiten que el programa tome decisiones y ejecute distintos bloques de código según las condiciones que se cumplan.</p>
+
+            <h3>Estructura básica</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># Solo if
+temperatura = 35
+if temperatura > 30:
+    print("Hace calor")
+
+# if / else
+saldo = 500
+if saldo >= 1000:
+    print("Saldo suficiente")
+else:
+    print("Saldo insuficiente")
+
+# if / elif / else — cadena de condiciones
+nota = 78
+if nota >= 90:
+    print("A — Excelente")
+elif nota >= 80:
+    print("B — Muy bien")
+elif nota >= 70:
+    print("C — Aceptable")
+elif nota >= 60:
+    print("D — Suficiente")
+else:
+    print("F — Reprobado")</code></pre>
+            </div>
+
+            <h3>Condicionales anidados — y cuándo evitarlos</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># Anidados: funcionan pero se vuelven difíciles de leer
+edad = 25
+tiene_cuenta = True
+
+if edad >= 18:
+    if tiene_cuenta:
+        print("Puede operar")
+    else:
+        print("Debe abrir cuenta primero")
+else:
+    print("Debe ser mayor de edad")
+
+# Mejor: usar and para aplanar la logica
+if edad >= 18 and tiene_cuenta:
+    print("Puede operar")
+elif edad >= 18:
+    print("Debe abrir cuenta primero")
+else:
+    print("Debe ser mayor de edad")</code></pre>
+            </div>
+
+            <h3>Comparaciones encadenadas — exclusivo de Python</h3>
+            <p>Python permite encadenar comparaciones de forma natural, sin necesidad de <code>and</code>.</p>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">x = 5
+
+# En otros lenguajes
+if x > 0 and x < 10:
+    print("Entre 0 y 10")
+
+# En Python — mas legible y directo
+if 0 < x < 10:
+    print("Entre 0 y 10")
+
+# Funciona con cualquier numero de comparaciones
+nota = 85
+if 80 <= nota <= 89:
+    print("Calificacion B")</code></pre>
+            </div>
+
+            <h3>Cortocircuito — and y or</h3>
+            <div class="info-box info-box--tip">
+              <span class="info-box-icon">💡</span>
+              <span><code>and</code> se detiene en el primer <code>False</code>. <code>or</code> se detiene en el primer <code>True</code>. Esto permite escribir guardas eficientes y evitar errores como división por cero.</span>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">ventas = []
+
+# Sin cortocircuito — ZeroDivisionError si ventas esta vacio
+if len(ventas) > 0 and sum(ventas) / len(ventas) > 1000:
+    print("Promedio alto")
+
+# El and evalua de izquierda a derecha:
+# si len(ventas) > 0 es False, el segundo termino no se evalua
+# por lo tanto no hay division por cero
+
+# Clasificador de notas completo
+def clasificar_nota(nota):
+    if nota < 0 or nota > 100:
+        return "Nota invalida"
+    elif nota >= 90:
+        return "A — Excelente"
+    elif nota >= 80:
+        return "B — Muy bien"
+    elif nota >= 70:
+        return "C — Aceptable"
+    elif nota >= 60:
+        return "D — Suficiente"
+    else:
+        return "F — Reprobado"
+
+# Clasificador de IMC
+def clasificar_imc(peso_kg, altura_m):
+    imc = peso_kg / (altura_m ** 2)
+    if imc < 18.5:
+        return f"IMC {imc:.1f} — Bajo peso"
+    elif imc < 25:
+        return f"IMC {imc:.1f} — Normal"
+    elif imc < 30:
+        return f"IMC {imc:.1f} — Sobrepeso"
+    else:
+        return f"IMC {imc:.1f} — Obesidad"</code></pre>
+            </div>
+          </div>
+
+          <!-- OPERADORES -->
+          <div class="tab-panel prose" data-panel="operadores">
+            <h2>Operadores en condicionales</h2>
+
+            <h3>Operadores de comparación</h3>
+            <table class="comparison-table">
+              <thead><tr><th>Operador</th><th>Significado</th><th>Ejemplo</th><th>Resultado</th></tr></thead>
+              <tbody>
+                <tr><td><code>==</code></td><td>Igual a</td><td><code>5 == 5</code></td><td><code>True</code></td></tr>
+                <tr><td><code>!=</code></td><td>Distinto de</td><td><code>5 != 3</code></td><td><code>True</code></td></tr>
+                <tr><td><code>&gt;</code></td><td>Mayor que</td><td><code>7 &gt; 3</code></td><td><code>True</code></td></tr>
+                <tr><td><code>&gt;=</code></td><td>Mayor o igual</td><td><code>5 &gt;= 5</code></td><td><code>True</code></td></tr>
+                <tr><td><code>&lt;</code></td><td>Menor que</td><td><code>2 &lt; 8</code></td><td><code>True</code></td></tr>
+                <tr><td><code>&lt;=</code></td><td>Menor o igual</td><td><code>4 &lt;= 4</code></td><td><code>True</code></td></tr>
+              </tbody>
+            </table>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">precio = 4500
+descuento = 0.10
+
+if precio >= 5000:
+    precio_final = precio * (1 - descuento)
+else:
+    precio_final = precio
+
+print(f"Precio final: {precio_final}")</code></pre>
+            </div>
+
+            <h3>Operadores lógicos</h3>
+            <table class="comparison-table">
+              <thead><tr><th>Operador</th><th>Descripción</th><th>Ejemplo</th><th>Resultado</th></tr></thead>
+              <tbody>
+                <tr><td><code>and</code></td><td>True si ambos son True</td><td><code>True and False</code></td><td><code>False</code></td></tr>
+                <tr><td><code>or</code></td><td>True si al menos uno es True</td><td><code>True or False</code></td><td><code>True</code></td></tr>
+                <tr><td><code>not</code></td><td>Invierte el valor</td><td><code>not True</code></td><td><code>False</code></td></tr>
+              </tbody>
+            </table>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">activo = True
+saldo = 2500
+limite = 5000
+
+# and — ambas deben cumplirse
+if activo and saldo > 0:
+    print("Cuenta operativa con saldo positivo")
+
+# or — al menos una debe cumplirse
+if saldo > limite or activo == False:
+    print("Requiere revision")
+
+# not — niega la condicion
+if not activo:
+    print("Cuenta inactiva")</code></pre>
+            </div>
+
+            <h3>Operadores de identidad: is, is not</h3>
+            <div class="info-box info-box--info">
+              <span class="info-box-icon">ℹ️</span>
+              <span>Usa <code>is</code> y <code>is not</code> para comparar con <code>None</code>, <code>True</code> y <code>False</code>. No los uses para comparar enteros u otros objetos — usa <code>==</code> en esos casos.</span>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">resultado = None
+
+# ✅ BIEN — comparar None con is
+if resultado is None:
+    print("Sin resultado aun")
+
+if resultado is not None:
+    print(f"Resultado: {resultado}")
+
+# ❌ MAL — no usar is para comparar enteros o strings
+x = 1000
+# if x is 1000:  # puede fallar para numeros grandes</code></pre>
+            </div>
+
+            <h3>Operadores de pertenencia: in, not in</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">regiones_validas = ["Norte", "Sur", "Este", "Oeste"]
+region = "Norte"
+
+# in — verifica pertenencia
+if region in regiones_validas:
+    print(f"{region} es una region valida")
+
+# not in — verifica ausencia
+if "Centro" not in regiones_validas:
+    print("Centro no esta en la lista")
+
+# Funciona con strings
+texto = "Python es genial"
+if "Python" in texto:
+    print("Menciona Python")
+
+# Funciona con diccionarios — busca en keys
+config = {"debug": True, "version": "2.0"}
+if "debug" in config:
+    print(f"Modo debug: {config['debug']}")</code></pre>
+            </div>
+          </div>
+
+          <!-- TERNARIO -->
+          <div class="tab-panel prose" data-panel="ternario">
+            <h2>Operador ternario</h2>
+            <p>El operador ternario permite escribir un <code>if/else</code> simple en una sola línea. Es ideal para asignaciones condicionales sencillas.</p>
+
+            <h3>Sintaxis</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># Sintaxis: valor_si_true if condicion else valor_si_false
+
+a = 8
+b = 5
+
+# Equivalente largo
+if a > b:
+    maximo = a
+else:
+    maximo = b
+
+# Con ternario — una sola linea
+maximo = a if a > b else b
+print(maximo)   # 8</code></pre>
+            </div>
+
+            <h3>Ejemplos prácticos</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">precio = 6500
+
+# Clasificar precio
+categoria = "alto" if precio > 5000 else "normal"
+
+# Verificar si una lista tiene datos
+datos = [1, 2, 3]
+estado = "con datos" if datos else "vacio"
+
+# Mensaje segun condicion
+es_par = lambda n: "par" if n % 2 == 0 else "impar"
+print(es_par(4))   # par
+print(es_par(7))   # impar
+
+# En f-strings
+ventas = 12000
+meta = 10000
+print(f"Meta {'alcanzada' if ventas >= meta else 'no alcanzada'}")</code></pre>
+            </div>
+
+            <h3>Ternario anidado — evitar</h3>
+            <div class="info-box info-box--warning">
+              <span class="info-box-icon">⚠️</span>
+              <span>El ternario anidado es técnicamente válido pero muy difícil de leer. Si necesitas más de dos ramas, usa <code>if/elif/else</code>.</span>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">nota = 75
+
+# ❌ Difícil de leer — ternario anidado
+resultado = "A" if nota >= 90 else "B" if nota >= 80 else "C" if nota >= 70 else "F"
+
+# ✅ Mucho mas claro — if/elif/else normal
+if nota >= 90:
+    resultado = "A"
+elif nota >= 80:
+    resultado = "B"
+elif nota >= 70:
+    resultado = "C"
+else:
+    resultado = "F"</code></pre>
+            </div>
+          </div>
+
+          <!-- TRUTHY / FALSY -->
+          <div class="tab-panel prose" data-panel="truthyfalsy">
+            <h2>Truthy y Falsy</h2>
+            <p>En Python, cualquier valor puede usarse en un contexto booleano. Algunos valores se evalúan como <code>False</code> (Falsy) y el resto como <code>True</code> (Truthy).</p>
+
+            <h3>Valores Falsy</h3>
+            <table class="comparison-table">
+              <thead><tr><th>Valor</th><th>Tipo</th></tr></thead>
+              <tbody>
+                <tr><td><code>False</code></td><td>bool</td></tr>
+                <tr><td><code>0</code></td><td>int</td></tr>
+                <tr><td><code>0.0</code></td><td>float</td></tr>
+                <tr><td><code>0j</code></td><td>complex</td></tr>
+                <tr><td><code>""</code></td><td>str vacío</td></tr>
+                <tr><td><code>[]</code></td><td>list vacía</td></tr>
+                <tr><td><code>{}</code></td><td>dict vacío</td></tr>
+                <tr><td><code>set()</code></td><td>set vacío</td></tr>
+                <tr><td><code>None</code></td><td>NoneType</td></tr>
+                <tr><td><code>range(0)</code></td><td>range vacío</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Modismos prácticos con Truthy/Falsy</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">lista = []
+nombre = ""
+resultado = None
+
+# ✅ Forma pythonica — aprovechar Truthy/Falsy
+if lista:
+    print("La lista tiene datos")
+
+if not nombre:
+    print("Nombre vacio o no definido")
+
+# ❌ Forma verbosa — no necesaria en Python
+if len(lista) > 0:
+    print("La lista tiene datos")
+
+if nombre == "":
+    print("Nombre vacio")
+
+# Proveer valor por defecto
+config = None
+config_final = config if config is not None else {}
+
+# Forma idiomatica con or (cuidado: reemplaza cualquier Falsy, no solo None)
+config_final = config or {}</code></pre>
+            </div>
+
+            <h3>is None vs not valor — la diferencia importa</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">valor_a = None
+valor_b = 0
+valor_c = []
+
+# not valor captura TODOS los Falsy (None, 0, [], "", ...)
+print(not valor_a)   # True
+print(not valor_b)   # True  ← puede ser incorrecto si 0 es valido
+print(not valor_c)   # True
+
+# is None captura SOLO None — mas preciso
+print(valor_a is None)   # True
+print(valor_b is None)   # False ← correcto: 0 no es None
+print(valor_c is None)   # False
+
+# Usa is None cuando 0, [] o "" son valores legitimos
+def procesar(cantidad=None):
+    if cantidad is None:
+        cantidad = 0    # valor por defecto, pero 0 explicito es valido
+    return cantidad * 2
+
+print(procesar())     # 0
+print(procesar(0))    # 0  ← ambos funcionan correctamente</code></pre>
+            </div>
+
+            <h3>match/case — pattern matching (Python 3.10+)</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python 3.10+</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># match/case — alternativa moderna a largas cadenas if/elif
+comando = "guardar"
+
+match comando:
+    case "guardar":
+        print("Guardando datos...")
+    case "cargar":
+        print("Cargando datos...")
+    case "salir":
+        print("Cerrando aplicacion")
+    case _:               # _ es el caso por defecto (como else)
+        print(f"Comando desconocido: {comando}")
+
+# Matching con valores y guardas
+codigo_estado = 404
+
+match codigo_estado:
+    case 200:
+        mensaje = "OK"
+    case 400:
+        mensaje = "Solicitud incorrecta"
+    case 401 | 403:       # multiples valores con |
+        mensaje = "Sin autorizacion"
+    case 404:
+        mensaje = "No encontrado"
+    case codigo if codigo >= 500:    # guarda con condicion
+        mensaje = f"Error del servidor: {codigo}"
+    case _:
+        mensaje = "Codigo desconocido"
+
+print(mensaje)</code></pre>
+            </div>
+          </div>
+
+          <!-- EJERCICIO -->
+          <div class="tab-panel" data-panel="ejercicio">
+            <div class="exercise-block">
+              <div class="exercise-header">
+                <div class="exercise-icon">🧪</div>
+                <h3>Ejercicios: clasificadores con condicionales</h3>
+              </div>
+              <p>Implementa dos clasificadores completos usando lo aprendido en esta lección.</p>
+
+              <h3>Ejercicio 1: Clasificador de calificaciones</h3>
+              <p>Dado un puntaje de 0 a 100, retorna la letra de calificación con una descripción.</p>
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+                <pre><code class="language-python">def clasificar_calificacion(puntaje):
+    """
+    Clasifica un puntaje numerico en letra y descripcion.
+
+    Args:
+        puntaje (float): Puntaje entre 0 y 100.
+
+    Returns:
+        str: Letra de calificacion con descripcion.
+    """
+    # TODO: validar que puntaje este entre 0 y 100
+    if ___:
+        return "Puntaje invalido"
+
+    # TODO: retornar letra segun rango
+    # A (90-100): Excelente
+    # B (80-89): Muy bien
+    # C (70-79): Aceptable
+    # D (60-69): Suficiente
+    # F (0-59): Reprobado
+    if ___:
+        return ___
+    elif ___:
+        return ___
+    # ... completar
+
+print(clasificar_calificacion(95))   # A — Excelente
+print(clasificar_calificacion(73))   # C — Aceptable
+print(clasificar_calificacion(55))   # F — Reprobado
+print(clasificar_calificacion(105))  # Puntaje invalido</code></pre>
+              </div>
+
+              <h3>Ejercicio 2: Clasificador de IMC</h3>
+              <p>Dado el peso en kg y la altura en metros, calcula el IMC y clasifica al usuario.</p>
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+                <pre><code class="language-python">def clasificar_imc(peso_kg, altura_m):
+    """
+    Calcula el IMC y retorna la clasificacion de la OMS.
+
+    Args:
+        peso_kg (float): Peso en kilogramos.
+        altura_m (float): Altura en metros.
+
+    Returns:
+        str: Clasificacion con el valor de IMC incluido.
+    """
+    # TODO: validar que los valores sean positivos
+    if ___:
+        return "Valores invalidos"
+
+    # TODO: calcular IMC = peso / altura^2
+    imc = ___
+
+    # TODO: clasificar segun rangos OMS
+    # < 18.5: Bajo peso
+    # 18.5 - 24.9: Normal
+    # 25 - 29.9: Sobrepeso
+    # >= 30: Obesidad
+    if ___:
+        clasificacion = ___
+    elif ___:
+        # ...
+
+    return f"IMC: {imc:.1f} — {clasificacion}"
+
+print(clasificar_imc(70, 1.75))   # IMC: 22.9 — Normal
+print(clasificar_imc(90, 1.70))   # IMC: 31.1 — Obesidad
+print(clasificar_imc(50, 1.80))   # IMC: 15.4 — Bajo peso</code></pre>
+              </div>
+
+              <details class="solution-details">
+                <summary>Ver solución</summary>
+                <div>
+                  <div class="code-block">
+                    <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Solución</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+                    <pre><code class="language-python"># Ejercicio 1: Clasificador de calificaciones
+def clasificar_calificacion(puntaje):
+    """Clasifica un puntaje numerico en letra y descripcion."""
+    if puntaje < 0 or puntaje > 100:
+        return "Puntaje invalido"
+    elif puntaje >= 90:
+        return "A — Excelente"
+    elif puntaje >= 80:
+        return "B — Muy bien"
+    elif puntaje >= 70:
+        return "C — Aceptable"
+    elif puntaje >= 60:
+        return "D — Suficiente"
+    else:
+        return "F — Reprobado"
+
+print(clasificar_calificacion(95))   # A — Excelente
+print(clasificar_calificacion(73))   # C — Aceptable
+print(clasificar_calificacion(55))   # F — Reprobado
+print(clasificar_calificacion(105))  # Puntaje invalido
+
+
+# Ejercicio 2: Clasificador de IMC
+def clasificar_imc(peso_kg, altura_m):
+    """Calcula el IMC y retorna la clasificacion de la OMS."""
+    if peso_kg <= 0 or altura_m <= 0:
+        return "Valores invalidos"
+
+    imc = peso_kg / (altura_m ** 2)
+
+    if imc < 18.5:
+        clasificacion = "Bajo peso"
+    elif imc < 25:
+        clasificacion = "Normal"
+    elif imc < 30:
+        clasificacion = "Sobrepeso"
+    else:
+        clasificacion = "Obesidad"
+
+    return f"IMC: {imc:.1f} — {clasificacion}"
+
+print(clasificar_imc(70, 1.75))   # IMC: 22.9 — Normal
+print(clasificar_imc(90, 1.70))   # IMC: 31.1 — Obesidad
+print(clasificar_imc(50, 1.80))   # IMC: 15.4 — Bajo peso</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <nav style="display:flex;justify-content:space-between;align-items:center;padding:var(--sp-8) 0;border-top:1px solid var(--border-faint);margin-top:var(--sp-8);">
+          <a href="09_bucles.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            09. Bucles
+          </a>
+          <a href="11_funciones.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            11. Funciones
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </nav>
+        <footer class="page-footer"><span>Grow Up Data Analytics · Python para Ciencia de Datos</span></footer>
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/copy-code.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/tabs.js"></script>
+  <script src="../js/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pie Chart — Matplotlib · Grow Up Data Analytics</title>
+  <meta name="description" content="ax.pie() para proporciones. Con 5 o menos categorías funciona bien — el donut con hole es la variante profesional más usada.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+
+  <link rel="stylesheet" href="../../styles/main.css">
+  <link rel="stylesheet" href="../../styles/sidebar.css">
+  <link rel="stylesheet" href="../../styles/code.css">
+  <link rel="stylesheet" href="../../styles/animations.css">
+  <link rel="stylesheet" href="../../styles/charts.css">
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="app-shell" data-page="matplotlib-piechart">
+
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-logo-area">
+      <a href="../../index.html" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="../../assets/Logo.png" alt="Grow Up Data Analytics"
+             style="height:30px;width:auto;display:block;"
+             onerror="this.style.display='none'">
+      </a>
+    </div>
+    <button class="header-nav-toggle" id="hamburger" aria-label="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html" class="breadcrumb-item">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Visualización</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Matplotlib</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">08. Pie chart</span>
+    </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+  </header>
+
+  <div class="app-body">
+
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del curso">
+      <div class="sidebar-mobile-header">
+        <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:var(--w-semibold);color:var(--text-primary);">Grow Up <span style="color:var(--accent);">Data Analytics</span></div>
+        <button class="sidebar-mobile-close" id="sidebarClose" aria-label="Cerrar menú">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+            <nav class="sidebar-nav">
+        <div class="nav-section collapsed" data-section="fundamentos">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">01</span><span>Fundamentos</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../../fundamentos/01_comentarios.html" class="nav-item"><span class="nav-item-number">01</span>Comentarios</a></li>
+            <li><a href="../../fundamentos/02_operaciones_aritmeticas.html" class="nav-item"><span class="nav-item-number">02</span>Operaciones aritméticas</a></li>
+            <li><a href="../../fundamentos/03_variables_tipos.html" class="nav-item"><span class="nav-item-number">03</span>Variables y tipos</a></li>
+            <li><a href="../../fundamentos/04_strings_metodos.html" class="nav-item"><span class="nav-item-number">04</span>Strings — métodos</a></li>
+            <li><a href="../../fundamentos/05_listas.html" class="nav-item"><span class="nav-item-number">05</span>Listas</a></li>
+            <li><a href="../../fundamentos/06_tuplas.html" class="nav-item"><span class="nav-item-number">06</span>Tuplas</a></li>
+            <li><a href="../../fundamentos/07_sets.html" class="nav-item"><span class="nav-item-number">07</span>Sets</a></li>
+            <li><a href="../../fundamentos/08_diccionarios.html" class="nav-item"><span class="nav-item-number">08</span>Diccionarios</a></li>
+            <li><a href="../../fundamentos/09_bucles.html" class="nav-item"><span class="nav-item-number">09</span>Bucles</a></li>
+            <li><a href="../../fundamentos/10_condicionales.html" class="nav-item"><span class="nav-item-number">10</span>Condicionales</a></li>
+            <li><a href="../../fundamentos/11_funciones.html" class="nav-item"><span class="nav-item-number">11</span>Funciones</a></li>
+            <li><a href="../../fundamentos/12_dataframes_intro.html" class="nav-item"><span class="nav-item-number">12</span>DataFrames — intro</a></li>
+            <li><a href="../../fundamentos/13_numpy_algebra.html" class="nav-item"><span class="nav-item-number">13</span>NumPy y álgebra lineal</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="manipulacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">02</span><span>Manipulación</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../../manipulacion/01_importacion_csv.html" class="nav-item"><span class="nav-item-number">01</span>Importar CSV</a></li>
+            <li><a href="../../manipulacion/02_importacion_excel.html" class="nav-item"><span class="nav-item-number">02</span>Importar Excel</a></li>
+            <li><a href="../../manipulacion/03_importacion_sql.html" class="nav-item"><span class="nav-item-number">03</span>Importar SQL</a></li>
+            <li><a href="../../manipulacion/04_importacion_json.html" class="nav-item"><span class="nav-item-number">04</span>Importar JSON</a></li>
+            <li><a href="../../manipulacion/05_importacion_glob.html" class="nav-item"><span class="nav-item-number">05</span>Importar con Glob</a></li>
+            <li><a href="../../manipulacion/06_importacion_web.html" class="nav-item"><span class="nav-item-number">06</span>Importar de la web</a></li>
+            <li><a href="../../manipulacion/07_exploracion_carga.html" class="nav-item"><span class="nav-item-number">07</span>Exploración y carga</a></li>
+            <li><a href="../../manipulacion/08_filtrado_condicional.html" class="nav-item"><span class="nav-item-number">08</span>Filtrado condicional</a></li>
+            <li><a href="../../manipulacion/09_transformacion_columnas.html" class="nav-item"><span class="nav-item-number">09</span>Transformación</a></li>
+            <li><a href="../../manipulacion/10_agrupaciones.html" class="nav-item"><span class="nav-item-number">10</span>Agrupaciones</a></li>
+            <li><a href="../../manipulacion/11_limpieza_validacion.html" class="nav-item"><span class="nav-item-number">11</span>Limpieza y validación</a></li>
+            <li><a href="../../manipulacion/12_combinacion_fechas.html" class="nav-item"><span class="nav-item-number">12</span>Combinación y fechas</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section" data-section="visualizacion">
+          <button class="nav-section-toggle" aria-expanded="true"><span class="nav-section-number">03</span><span>Visualización</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li class="nav-subsection-label">Matplotlib</li>
+            <li><a href="01_line_plot.html" class="nav-item"><span class="nav-item-number">01</span>Line plot</a></li>
+            <li><a href="02_scatter_plot.html" class="nav-item"><span class="nav-item-number">02</span>Scatter plot</a></li>
+            <li><a href="03_bar_chart.html" class="nav-item"><span class="nav-item-number">03</span>Bar chart</a></li>
+            <li><a href="04_histogram.html" class="nav-item"><span class="nav-item-number">04</span>Histogram</a></li>
+            <li><a href="05_box_plot.html" class="nav-item"><span class="nav-item-number">05</span>Box plot</a></li>
+            <li><a href="06_violin_plot.html" class="nav-item"><span class="nav-item-number">06</span>Violin plot</a></li>
+            <li><a href="07_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>Heatmap</a></li>
+            <li><a href="08_pie_chart.html" class="nav-item active"><span class="nav-item-number">08</span>Pie chart</a></li>
+            <li><a href="09_subplots.html" class="nav-item"><span class="nav-item-number">09</span>Subplots</a></li>
+            <li class="nav-subsection-label">Seaborn</li>
+            <li><a href="../seaborn/01_sns_scatterplot.html" class="nav-item"><span class="nav-item-number">01</span>sns.scatterplot</a></li>
+            <li><a href="../seaborn/02_sns_lineplot.html" class="nav-item"><span class="nav-item-number">02</span>sns.lineplot</a></li>
+            <li><a href="../seaborn/03_sns_barplot.html" class="nav-item"><span class="nav-item-number">03</span>sns.barplot</a></li>
+            <li><a href="../seaborn/04_sns_boxplot.html" class="nav-item"><span class="nav-item-number">04</span>sns.boxplot</a></li>
+            <li><a href="../seaborn/05_sns_violinplot.html" class="nav-item"><span class="nav-item-number">05</span>sns.violinplot</a></li>
+            <li><a href="../seaborn/06_sns_histplot.html" class="nav-item"><span class="nav-item-number">06</span>sns.histplot</a></li>
+            <li><a href="../seaborn/07_sns_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>sns.heatmap</a></li>
+            <li><a href="../seaborn/08_sns_pairplot.html" class="nav-item"><span class="nav-item-number">08</span>sns.pairplot</a></li>
+            <li><a href="../seaborn/09_sns_regplot.html" class="nav-item"><span class="nav-item-number">09</span>sns.regplot</a></li>
+            <li><a href="../seaborn/10_sns_facetgrid.html" class="nav-item"><span class="nav-item-number">10</span>sns.FacetGrid</a></li>
+            <li class="nav-subsection-label">Plotly Express</li>
+            <li><a href="../plotly/01_px_scatter.html" class="nav-item"><span class="nav-item-number">01</span>px.scatter</a></li>
+            <li><a href="../plotly/02_px_line.html" class="nav-item"><span class="nav-item-number">02</span>px.line</a></li>
+            <li><a href="../plotly/03_px_bar.html" class="nav-item"><span class="nav-item-number">03</span>px.bar</a></li>
+            <li><a href="../plotly/04_px_histogram.html" class="nav-item"><span class="nav-item-number">04</span>px.histogram</a></li>
+            <li><a href="../plotly/05_px_box.html" class="nav-item"><span class="nav-item-number">05</span>px.box</a></li>
+            <li><a href="../plotly/06_px_violin.html" class="nav-item"><span class="nav-item-number">06</span>px.violin</a></li>
+            <li><a href="../plotly/07_px_pie.html" class="nav-item"><span class="nav-item-number">07</span>px.pie</a></li>
+            <li><a href="../plotly/08_px_sunburst.html" class="nav-item"><span class="nav-item-number">08</span>px.sunburst</a></li>
+            <li><a href="../plotly/09_px_treemap.html" class="nav-item"><span class="nav-item-number">09</span>px.treemap</a></li>
+            <li><a href="../plotly/10_px_choropleth.html" class="nav-item"><span class="nav-item-number">10</span>px.choropleth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+    <main class="main-content">
+      <article class="content-wrapper">
+
+        <header class="topic-header">
+          <div class="module-tag">Módulo 3 — Visualización · Matplotlib</div>
+          <h1 class="topic-title">Pie Chart — Gráfico Circular y Donut</h1>
+          <p class="topic-description">
+            <code>ax.pie()</code> para proporciones. Con 5 o menos categorías funciona bien —
+            el donut con <code>wedgeprops={"width": ...}</code> es la variante profesional más usada.
+          </p>
+          <div class="topic-meta">
+            <span>⏱ Lectura: ~8 min</span>
+            <span>📊 Nivel: Básico–Intermedio</span>
+            <span>📉 Matplotlib 3.x</span>
+          </div>
+        </header>
+
+        <div class="tab-container" data-tab-group="piechart">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn" data-tab="concepto" role="tab">¿Cuándo usarlo?</button>
+            <button class="tab-btn" data-tab="parametros" role="tab">Parámetros</button>
+            <button class="tab-btn" data-tab="ejemplos" role="tab">Ejemplos</button>
+            <button class="tab-btn" data-tab="variantes" role="tab">Variantes</button>
+            <button class="tab-btn" data-tab="ejercicio" role="tab">Ejercicio</button>
+          </div>
+
+          <!-- ── TAB: CUÁNDO USARLO ── -->
+          <div class="tab-panel prose" data-panel="concepto">
+            <h2>¿Cuándo usar un Pie Chart?</h2>
+            <p>
+              El gráfico circular muestra proporciones de un todo. Cada sector representa
+              qué fracción del total ocupa una categoría. Es uno de los gráficos más usados
+              en presentaciones de negocio — pero también uno de los más <em>mal usados</em>.
+            </p>
+
+            <div class="info-box info-box--warning">
+              <span class="info-box-icon">⚠️</span>
+              <span><strong>Úsalo con precaución:</strong> los humanos somos malos comparando ángulos. Si necesitas comparar magnitudes, un <strong>bar chart ordenado</strong> es casi siempre más claro. Usa pie chart únicamente cuando las proporciones del todo importan y tienes 6 o menos categorías.</span>
+            </div>
+
+            <h3>¿Cuándo SÍ y cuándo NO usar pie chart?</h3>
+            <table class="comparison-table">
+              <thead><tr><th>Situación</th><th>Pie chart</th><th>Alternativa mejor</th></tr></thead>
+              <tbody>
+                <tr><td>3-5 categorías, proporciones del total</td><td><span class="check">✓ Válido</span></td><td>—</td></tr>
+                <tr><td>Mostrar que algo domina claramente (~50%+)</td><td><span class="check">✓ Impactante</span></td><td>—</td></tr>
+                <tr><td>Más de 6 categorías</td><td><span class="cross">✗ Evitar</span></td><td>Bar chart horizontal</td></tr>
+                <tr><td>Comparar magnitudes entre categorías</td><td><span class="cross">✗ Difícil visualmente</span></td><td>Bar chart ordenado</td></tr>
+                <tr><td>Evolución temporal de proporciones</td><td><span class="cross">✗ Estático</span></td><td>Stacked area chart</td></tr>
+                <tr><td>Mostrar participación de mercado</td><td><span class="check">✓ Convencional</span></td><td>Donut chart</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- ── TAB: PARÁMETROS ── -->
+          <div class="tab-panel" data-panel="parametros">
+            <div class="prose" style="margin-bottom:var(--sp-6);">
+              <h2>Parámetros de ax.pie(x, ...)</h2>
+            </div>
+            <div class="method-grid">
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">x</code><span class="method-badge">array-like · requerido</span></div>
+                <p class="method-desc">Valores numéricos de cada sector. No necesitan sumar 100 — Matplotlib normaliza automáticamente al total.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">ax.pie([35, 25, 18, 15, 7])
+# suma = 100, pero también funciona con cualquier valor:</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">labels / colors</code><span class="method-badge">list · default=None</span></div>
+                <p class="method-desc">Etiquetas y colores para cada sector, en el mismo orden que <code>x</code>.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">ax.pie(valores,
+       labels = ["A", "B", "C"],
+       colors = ["#00c8c0", "#215895", "#f9b62d"])</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">explode</code><span class="method-badge">list of float · default=None</span></div>
+                <p class="method-desc">Desplazamiento de cada sector desde el centro. <code>0.05</code> = separar un 5% del radio. Sirve para destacar una categoría.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">explode = [0.08, 0, 0, 0]  # solo el primer sector
+ax.pie(valores, explode=explode)</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">autopct</code><span class="method-badge">str | callable · default=None</span></div>
+                <p class="method-desc">Formato del porcentaje mostrado dentro de cada sector. Usa <code>"%1.1f%%"</code> para un decimal. Pasa una función para formato personalizado.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">ax.pie(valores, autopct="%1.1f%%")
+# Función personalizada:
+ax.pie(valores, autopct=lambda p: f"{p:.0f}%" if p > 5 else "")</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">wedgeprops</code><span class="method-badge">dict · default=None</span></div>
+                <p class="method-desc">Propiedades del sector (wedge). La clave <code>"width"</code> controla el grosor del anillo para hacer un donut. <code>1.0</code> = círculo completo, <code>0.5</code> = donut.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python"># Donut chart
+ax.pie(valores, wedgeprops={
+    "width": 0.55,
+    "edgecolor": "#0d1117",
+    "linewidth": 2
+})</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">startangle / pctdistance / labeldistance</code><span class="method-badge">float · varios</span></div>
+                <p class="method-desc"><code>startangle</code>: ángulo de inicio del primer sector (default 0). <code>pctdistance</code>: distancia del texto de % al centro (default 0.6). <code>labeldistance</code>: distancia de las etiquetas (default 1.1).</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">ax.pie(valores,
+       startangle   = 90,    # empieza en las 12h
+       pctdistance  = 0.75,  # % dentro del donut
+       labeldistance = 1.15) # etiquetas más afuera</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">counterclock</code><span class="method-badge">bool · default=True</span></div>
+                <p class="method-desc">Si es <code>True</code>, los sectores se dibujan en sentido antihorario. <code>False</code> para sentido horario (más habitual en dashboards).</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">ax.pie(valores, counterclock=False, startangle=90)</code></pre></div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ── TAB: EJEMPLOS ── -->
+          <div class="tab-panel prose" data-panel="ejemplos">
+
+            <!-- CHART: generado con generate_charts.py -->
+            <div class="chart-img-block">
+              <img src="../../assets/charts/matplotlib/08_pie_chart.png"
+                   alt="Gráfico generado con Matplotlib · Python"
+                   loading="lazy">
+              <div class="chart-img-caption">Generado con Matplotlib · Python</div>
+            </div>
+
+            <h2>Ejemplo completo: Donut chart con texto central</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+categorias = ["Electronicos", "Ropa", "Hogar", "Alimentos", "Deportes"]
+valores    = [35, 25, 18, 15, 7]
+colores    = ["#00c8c0", "#056d80", "#215895", "#f9b62d", "#6b7280"]
+explode    = [0.05, 0, 0, 0, 0]
+
+fig, ax = plt.subplots(figsize=(7, 7))
+fig.patch.set_facecolor("#0d1117")
+ax.set_facecolor("#0d1117")
+
+wedges, texts, autotexts = ax.pie(
+    valores,
+    labels      = categorias,
+    colors      = colores,
+    explode     = explode,
+    autopct     = "%1.1f%%",
+    pctdistance = 0.75,
+    startangle  = 90,
+    counterclock = False,
+    wedgeprops  = {"width": 0.55, "edgecolor": "#0d1117", "linewidth": 2}
+)
+
+for text in texts:
+    text.set_color("#c4c3c2")
+for autotext in autotexts:
+    autotext.set_color("white")
+    autotext.set_fontweight("bold")
+
+ax.text(0, 0, f"{sum(valores)}%\nTotal",
+        ha="center", va="center",
+        fontsize=12, fontweight="bold", color="white")
+
+ax.set_title("Distribucion de ventas por categoria",
+             fontsize=13, fontweight="bold", color="white", pad=20)
+plt.tight_layout()
+plt.show()</code></pre>
+            </div>
+
+            <h2>Pie chart clásico con leyenda lateral</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import matplotlib.pyplot as plt
+
+mercados   = ["America del Norte", "Europa", "Asia", "Otros"]
+cuotas     = [42, 31, 20, 7]
+colores    = ["#00c8c0", "#215895", "#f9b62d", "#6b7280"]
+
+fig, ax = plt.subplots(figsize=(8, 6))
+fig.patch.set_facecolor("#0d1117")
+ax.set_facecolor("#0d1117")
+
+wedges, texts, autotexts = ax.pie(
+    cuotas,
+    colors     = colores,
+    autopct    = "%1.0f%%",
+    startangle = 140,
+    pctdistance = 0.82,
+    wedgeprops = {"edgecolor": "#1e2232", "linewidth": 1.5}
+)
+
+for autotext in autotexts:
+    autotext.set_color("white")
+    autotext.set_fontsize(10)
+
+ax.legend(wedges, mercados,
+          loc="center left",
+          bbox_to_anchor=(1, 0, 0.5, 1),
+          facecolor="#1e2232",
+          edgecolor="#313b52",
+          labelcolor="white",
+          fontsize=10)
+
+ax.set_title("Cuota de mercado por region",
+             fontsize=13, fontweight="bold", color="white", pad=15)
+plt.tight_layout()
+plt.show()</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: VARIANTES ── -->
+          <div class="tab-panel prose" data-panel="variantes">
+            <h2>Variantes del Pie Chart</h2>
+
+            <h3>Barra de porcentaje como alternativa al pie</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+categorias = ["Electronicos", "Ropa", "Hogar", "Alimentos", "Deportes"]
+valores    = np.array([35, 25, 18, 15, 7])
+pcts       = valores / valores.sum() * 100
+colores    = ["#00c8c0", "#056d80", "#215895", "#f9b62d", "#6b7280"]
+
+fig, ax = plt.subplots(figsize=(9, 2))
+fig.patch.set_facecolor("#0d1117")
+ax.set_facecolor("#0d1117")
+
+# Barras horizontales apiladas (100%)
+left = 0
+for val, cat, color in zip(pcts, categorias, colores):
+    ax.barh(0, val, left=left, height=0.6,
+            color=color, edgecolor="#0d1117", linewidth=1.5)
+    if val > 6:
+        ax.text(left + val/2, 0, f"{val:.0f}%",
+                ha="center", va="center",
+                color="white", fontweight="bold", fontsize=10)
+    left += val
+
+ax.set_xlim(0, 100)
+ax.axis("off")
+ax.set_title("Distribucion de ventas — barra de porcentaje",
+             fontsize=12, fontweight="bold", color="white", pad=10)
+
+from matplotlib.patches import Patch
+handles = [Patch(color=c, label=l)
+           for c, l in zip(colores, categorias)]
+ax.legend(handles=handles, loc="lower center",
+          bbox_to_anchor=(0.5, -1.2), ncol=5,
+          facecolor="#1e2232", edgecolor="#313b52",
+          labelcolor="white", fontsize=9)
+plt.tight_layout()
+plt.show()</code></pre>
+            </div>
+
+            <h3>Donut anidado (inner + outer)</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import matplotlib.pyplot as plt
+
+# Exterior: categorías principales
+outer_vals   = [45, 35, 20]
+outer_labels = ["Digital", "Fisico", "Servicios"]
+outer_colors = ["#00c8c0", "#215895", "#f9b62d"]
+
+# Interior: subcategorías (suman igual que externas)
+inner_vals   = [25, 20, 18, 17, 10, 10]
+inner_colors = ["#007a76", "#00c8c0", "#163a6e", "#215895",
+                "#b38000", "#f9b62d"]
+
+fig, ax = plt.subplots(figsize=(7, 7))
+fig.patch.set_facecolor("#0d1117")
+ax.set_facecolor("#0d1117")
+
+ax.pie(outer_vals, labels=outer_labels, colors=outer_colors,
+       radius=1.0, startangle=90,
+       wedgeprops={"width": 0.35, "edgecolor": "#0d1117", "linewidth": 2},
+       labeldistance=1.12, textprops={"color": "#c4c3c2"})
+
+ax.pie(inner_vals, colors=inner_colors,
+       radius=0.65, startangle=90,
+       wedgeprops={"width": 0.35, "edgecolor": "#0d1117", "linewidth": 2})
+
+ax.text(0, 0, "Ventas\n2024", ha="center", va="center",
+        fontsize=12, fontweight="bold", color="white")
+
+ax.set_title("Canal de ventas — desglose por subcategoria",
+             fontsize=12, fontweight="bold", color="white", pad=15)
+plt.tight_layout()
+plt.show()</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: EJERCICIO ── -->
+          <div class="tab-panel" data-panel="ejercicio">
+            <div class="exercise-block">
+              <div class="exercise-header">
+                <div class="exercise-icon">🧪</div>
+                <h3>Ejercicio: donut de cuota de mercado con total en el centro</h3>
+              </div>
+              <p>Crea un donut chart que muestre la cuota de mercado de 5 empresas competidoras. Destaca el segmento líder separándolo del resto.</p>
+
+              <ul>
+                <li>Usa <code>wedgeprops={"width": 0.5}</code> para hacer un donut</li>
+                <li>Añade el texto "Lider" + porcentaje en el centro del anillo</li>
+                <li>Separa el segmento de mayor cuota con <code>explode=0.08</code></li>
+                <li>Agrega leyenda fuera del gráfico con <code>bbox_to_anchor</code></li>
+              </ul>
+
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span></div><button class="copy-btn"></button></div>
+                <pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+empresas = ["TechCorp", "InnoSoft", "DataPro", "CloudSys", "OtrosSME"]
+cuotas   = [38, 24, 18, 12, 8]  # porcentajes de mercado
+colores  = ["#00c8c0", "#056d80", "#215895", "#f9b62d", "#6b7280"]
+
+fig, ax = plt.subplots(figsize=(8, 7))
+fig.patch.set_facecolor("#0d1117")
+ax.set_facecolor("#0d1117")
+
+# TODO 1: Crear donut chart (wedgeprops width=0.5)
+# TODO 2: Separar el segmento mayor con explode=0.08
+# TODO 3: Añadir texto central "Lider\n38%"
+# TODO 4: Añadir leyenda con bbox_to_anchor lateral
+# TODO 5: Aplicar estilo oscuro completo</code></pre>
+              </div>
+
+              <details class="solution-details">
+                <summary>Ver solución</summary>
+                <div>
+                  <div class="code-block">
+                    <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Solución</span></div><button class="copy-btn"></button></div>
+                    <pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+empresas = ["TechCorp", "InnoSoft", "DataPro", "CloudSys", "OtrosSME"]
+cuotas   = [38, 24, 18, 12, 8]
+colores  = ["#00c8c0", "#056d80", "#215895", "#f9b62d", "#6b7280"]
+
+# Explode para el segmento líder (índice 0)
+explode = [0.08, 0, 0, 0, 0]
+
+fig, ax = plt.subplots(figsize=(8, 7))
+fig.patch.set_facecolor("#0d1117")
+ax.set_facecolor("#0d1117")
+
+# 1 & 2. Donut con segmento separado
+wedges, texts, autotexts = ax.pie(
+    cuotas,
+    colors      = colores,
+    explode     = explode,
+    autopct     = "%1.0f%%",
+    pctdistance = 0.75,
+    startangle  = 90,
+    counterclock = False,
+    wedgeprops  = {"width": 0.5, "edgecolor": "#0d1117", "linewidth": 2}
+)
+
+for autotext in autotexts:
+    autotext.set_color("white")
+    autotext.set_fontweight("bold")
+    autotext.set_fontsize(11)
+
+# 3. Texto central
+idx_max = np.argmax(cuotas)
+ax.text(0, 0,
+        f"Lider\n{cuotas[idx_max]}%\n{empresas[idx_max]}",
+        ha="center", va="center",
+        fontsize=11, fontweight="bold", color="white",
+        linespacing=1.6)
+
+# 4. Leyenda lateral
+ax.legend(wedges, empresas,
+          loc="center left",
+          bbox_to_anchor=(1.02, 0.5),
+          facecolor="#1e2232",
+          edgecolor="#313b52",
+          labelcolor="white",
+          fontsize=10,
+          title="Empresa",
+          title_fontsize=10)
+ax.get_legend().get_title().set_color("white")
+
+ax.set_title("Cuota de mercado — sector tecnologico 2024",
+             fontsize=13, fontweight="bold", color="white", pad=20)
+plt.tight_layout()
+plt.show()</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+        </div><!-- /tab-container -->
+
+        <nav style="display:flex;justify-content:space-between;align-items:center;padding:var(--sp-8) 0;border-top:1px solid var(--border-faint);margin-top:var(--sp-8);">
+          <a href="07_heatmap.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            07. Heatmap
+          </a>
+          <a href="09_subplots.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            09. Subplots
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </nav>
+
+        <footer class="page-footer">
+          <span>Grow Up Data Analytics · Python para Ciencia de Datos</span>
+        </footer>
+
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../../js/progress.js"></script>
+  <script src="../../js/copy-code.js"></script>
+  <script src="../../js/navigation.js"></script>
+  <script src="../../js/tabs.js"></script>
+  <script src="../../js/theme.js"></script>
+</body>
+</html>

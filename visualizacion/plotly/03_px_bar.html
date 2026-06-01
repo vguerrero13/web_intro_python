@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>px.bar() — Barras Interactivas · Grow Up Data Analytics</title>
+  <meta name="description" content="Guia completa de px.bar() en Plotly Express: barras agrupadas, apiladas, etiquetas automaticas y parametros avanzados.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+
+  <link rel="stylesheet" href="../../styles/main.css">
+  <link rel="stylesheet" href="../../styles/sidebar.css">
+  <link rel="stylesheet" href="../../styles/code.css">
+  <link rel="stylesheet" href="../../styles/animations.css">
+  <link rel="stylesheet" href="../../styles/charts.css">
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="app-shell" data-page="px-bar">
+
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-logo-area">
+      <a href="../../index.html" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="../../assets/Logo.png" alt="Grow Up Data Analytics"
+             style="height:30px;width:auto;display:block;"
+             onerror="this.style.display='none'">
+      </a>
+    </div>
+    <button class="header-nav-toggle" id="hamburger" aria-label="Abrir menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html" class="breadcrumb-item">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Visualizacion</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Plotly Express</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">03. px.bar</span>
+    </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+  </header>
+
+  <div class="app-body">
+
+    <aside class="sidebar" id="sidebar" aria-label="Navegacion del curso">
+      <div class="sidebar-mobile-header">
+        <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:var(--w-semibold);color:var(--text-primary);">Grow Up <span style="color:var(--accent);">Data Analytics</span></div>
+        <button class="sidebar-mobile-close" id="sidebarClose" aria-label="Cerrar menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+            <nav class="sidebar-nav">
+        <div class="nav-section collapsed" data-section="fundamentos">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">01</span><span>Fundamentos</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../../fundamentos/01_comentarios.html" class="nav-item"><span class="nav-item-number">01</span>Comentarios</a></li>
+            <li><a href="../../fundamentos/02_operaciones_aritmeticas.html" class="nav-item"><span class="nav-item-number">02</span>Operaciones aritméticas</a></li>
+            <li><a href="../../fundamentos/03_variables_tipos.html" class="nav-item"><span class="nav-item-number">03</span>Variables y tipos</a></li>
+            <li><a href="../../fundamentos/04_strings_metodos.html" class="nav-item"><span class="nav-item-number">04</span>Strings — métodos</a></li>
+            <li><a href="../../fundamentos/05_listas.html" class="nav-item"><span class="nav-item-number">05</span>Listas</a></li>
+            <li><a href="../../fundamentos/06_tuplas.html" class="nav-item"><span class="nav-item-number">06</span>Tuplas</a></li>
+            <li><a href="../../fundamentos/07_sets.html" class="nav-item"><span class="nav-item-number">07</span>Sets</a></li>
+            <li><a href="../../fundamentos/08_diccionarios.html" class="nav-item"><span class="nav-item-number">08</span>Diccionarios</a></li>
+            <li><a href="../../fundamentos/09_bucles.html" class="nav-item"><span class="nav-item-number">09</span>Bucles</a></li>
+            <li><a href="../../fundamentos/10_condicionales.html" class="nav-item"><span class="nav-item-number">10</span>Condicionales</a></li>
+            <li><a href="../../fundamentos/11_funciones.html" class="nav-item"><span class="nav-item-number">11</span>Funciones</a></li>
+            <li><a href="../../fundamentos/12_dataframes_intro.html" class="nav-item"><span class="nav-item-number">12</span>DataFrames — intro</a></li>
+            <li><a href="../../fundamentos/13_numpy_algebra.html" class="nav-item"><span class="nav-item-number">13</span>NumPy y álgebra lineal</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="manipulacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">02</span><span>Manipulación</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../../manipulacion/01_importacion_csv.html" class="nav-item"><span class="nav-item-number">01</span>Importar CSV</a></li>
+            <li><a href="../../manipulacion/02_importacion_excel.html" class="nav-item"><span class="nav-item-number">02</span>Importar Excel</a></li>
+            <li><a href="../../manipulacion/03_importacion_sql.html" class="nav-item"><span class="nav-item-number">03</span>Importar SQL</a></li>
+            <li><a href="../../manipulacion/04_importacion_json.html" class="nav-item"><span class="nav-item-number">04</span>Importar JSON</a></li>
+            <li><a href="../../manipulacion/05_importacion_glob.html" class="nav-item"><span class="nav-item-number">05</span>Importar con Glob</a></li>
+            <li><a href="../../manipulacion/06_importacion_web.html" class="nav-item"><span class="nav-item-number">06</span>Importar de la web</a></li>
+            <li><a href="../../manipulacion/07_exploracion_carga.html" class="nav-item"><span class="nav-item-number">07</span>Exploración y carga</a></li>
+            <li><a href="../../manipulacion/08_filtrado_condicional.html" class="nav-item"><span class="nav-item-number">08</span>Filtrado condicional</a></li>
+            <li><a href="../../manipulacion/09_transformacion_columnas.html" class="nav-item"><span class="nav-item-number">09</span>Transformación</a></li>
+            <li><a href="../../manipulacion/10_agrupaciones.html" class="nav-item"><span class="nav-item-number">10</span>Agrupaciones</a></li>
+            <li><a href="../../manipulacion/11_limpieza_validacion.html" class="nav-item"><span class="nav-item-number">11</span>Limpieza y validación</a></li>
+            <li><a href="../../manipulacion/12_combinacion_fechas.html" class="nav-item"><span class="nav-item-number">12</span>Combinación y fechas</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section" data-section="visualizacion">
+          <button class="nav-section-toggle" aria-expanded="true"><span class="nav-section-number">03</span><span>Visualización</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li class="nav-subsection-label">Matplotlib</li>
+            <li><a href="../matplotlib/01_line_plot.html" class="nav-item"><span class="nav-item-number">01</span>Line plot</a></li>
+            <li><a href="../matplotlib/02_scatter_plot.html" class="nav-item"><span class="nav-item-number">02</span>Scatter plot</a></li>
+            <li><a href="../matplotlib/03_bar_chart.html" class="nav-item"><span class="nav-item-number">03</span>Bar chart</a></li>
+            <li><a href="../matplotlib/04_histogram.html" class="nav-item"><span class="nav-item-number">04</span>Histogram</a></li>
+            <li><a href="../matplotlib/05_box_plot.html" class="nav-item"><span class="nav-item-number">05</span>Box plot</a></li>
+            <li><a href="../matplotlib/06_violin_plot.html" class="nav-item"><span class="nav-item-number">06</span>Violin plot</a></li>
+            <li><a href="../matplotlib/07_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>Heatmap</a></li>
+            <li><a href="../matplotlib/08_pie_chart.html" class="nav-item"><span class="nav-item-number">08</span>Pie chart</a></li>
+            <li><a href="../matplotlib/09_subplots.html" class="nav-item"><span class="nav-item-number">09</span>Subplots</a></li>
+            <li class="nav-subsection-label">Seaborn</li>
+            <li><a href="../seaborn/01_sns_scatterplot.html" class="nav-item"><span class="nav-item-number">01</span>sns.scatterplot</a></li>
+            <li><a href="../seaborn/02_sns_lineplot.html" class="nav-item"><span class="nav-item-number">02</span>sns.lineplot</a></li>
+            <li><a href="../seaborn/03_sns_barplot.html" class="nav-item"><span class="nav-item-number">03</span>sns.barplot</a></li>
+            <li><a href="../seaborn/04_sns_boxplot.html" class="nav-item"><span class="nav-item-number">04</span>sns.boxplot</a></li>
+            <li><a href="../seaborn/05_sns_violinplot.html" class="nav-item"><span class="nav-item-number">05</span>sns.violinplot</a></li>
+            <li><a href="../seaborn/06_sns_histplot.html" class="nav-item"><span class="nav-item-number">06</span>sns.histplot</a></li>
+            <li><a href="../seaborn/07_sns_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>sns.heatmap</a></li>
+            <li><a href="../seaborn/08_sns_pairplot.html" class="nav-item"><span class="nav-item-number">08</span>sns.pairplot</a></li>
+            <li><a href="../seaborn/09_sns_regplot.html" class="nav-item"><span class="nav-item-number">09</span>sns.regplot</a></li>
+            <li><a href="../seaborn/10_sns_facetgrid.html" class="nav-item"><span class="nav-item-number">10</span>sns.FacetGrid</a></li>
+            <li class="nav-subsection-label">Plotly Express</li>
+            <li><a href="01_px_scatter.html" class="nav-item"><span class="nav-item-number">01</span>px.scatter</a></li>
+            <li><a href="02_px_line.html" class="nav-item"><span class="nav-item-number">02</span>px.line</a></li>
+            <li><a href="03_px_bar.html" class="nav-item active"><span class="nav-item-number">03</span>px.bar</a></li>
+            <li><a href="04_px_histogram.html" class="nav-item"><span class="nav-item-number">04</span>px.histogram</a></li>
+            <li><a href="05_px_box.html" class="nav-item"><span class="nav-item-number">05</span>px.box</a></li>
+            <li><a href="06_px_violin.html" class="nav-item"><span class="nav-item-number">06</span>px.violin</a></li>
+            <li><a href="07_px_pie.html" class="nav-item"><span class="nav-item-number">07</span>px.pie</a></li>
+            <li><a href="08_px_sunburst.html" class="nav-item"><span class="nav-item-number">08</span>px.sunburst</a></li>
+            <li><a href="09_px_treemap.html" class="nav-item"><span class="nav-item-number">09</span>px.treemap</a></li>
+            <li><a href="10_px_choropleth.html" class="nav-item"><span class="nav-item-number">10</span>px.choropleth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+    <main class="main-content">
+      <article class="content-wrapper">
+
+        <header class="topic-header">
+          <div class="module-tag">Modulo 3 — Visualizacion · Plotly Express</div>
+          <h1 class="topic-title">px.bar() — Barras Interactivas</h1>
+          <p class="topic-description">
+            Barras con agrupacion, apilado y text automatico. <code>barmode</code> controla el layout de los grupos. Ideal para comparar categorias con etiquetas de datos integradas.
+          </p>
+          <div class="topic-meta">
+            <span>&#x23F1; Lectura: ~8 min</span>
+            <span>&#x1F4CA; Nivel: Intermedio</span>
+            <span>&#x1F4C8; Plotly 5.x</span>
+          </div>
+        </header>
+
+        <div class="tab-container" data-tab-group="px-bar">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn" data-tab="concepto" role="tab">&#xBF;Cuando usarlo?</button>
+            <button class="tab-btn" data-tab="parametros" role="tab">Parametros</button>
+            <button class="tab-btn" data-tab="ejemplos" role="tab">Ejemplos</button>
+            <button class="tab-btn" data-tab="update" role="tab">fig.update()</button>
+            <button class="tab-btn" data-tab="ejercicio" role="tab">Ejercicio</button>
+          </div>
+
+          <!-- TAB: CUANDO USARLO -->
+          <div class="tab-panel prose" data-panel="concepto">
+            <h2>&#xBF;Cuando usar px.bar()?</h2>
+            <p>
+              <code>px.bar()</code> genera graficos de barras completamente interactivos. A diferencia de Matplotlib, las etiquetas de datos,
+              la agrupacion y el apilado son parametros directos, no post-procesamiento.
+              El hover muestra el valor exacto de cada barra al instante.
+            </p>
+
+            <h3>Modos barmode</h3>
+            <table class="comparison-table">
+              <thead><tr><th>barmode</th><th>Descripcion</th><th>Cuando usarlo</th></tr></thead>
+              <tbody>
+                <tr><td><code>'group'</code></td><td>Barras lado a lado</td><td>Comparar valores absolutos entre grupos</td></tr>
+                <tr><td><code>'stack'</code></td><td>Barras apiladas</td><td>Ver totales y composicion simultaneamente</td></tr>
+                <tr><td><code>'overlay'</code></td><td>Barras superpuestas</td><td>Comparar distribuciones similares</td></tr>
+                <tr><td><code>'relative'</code></td><td>Apilado con negativos</td><td>Datos con valores positivos y negativos</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Estructura basica</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import plotly.express as px
+import pandas as pd
+
+df = pd.DataFrame({
+    "trimestre": ["Q1", "Q2", "Q3", "Q4"],
+    "ventas": [120, 145, 98, 210]
+})
+
+fig = px.bar(
+    df,
+    x="trimestre",
+    y="ventas",
+    text_auto=True,
+    title="Ventas por trimestre",
+    template="plotly_dark"
+)
+
+fig.show()</code></pre>
+            </div>
+
+            <div class="info-box info-box--info">
+              <span class="info-box-icon">&#x2139;&#xFE0F;</span>
+              <span><strong>text_auto=True</strong> agrega automaticamente las etiquetas de valor sobre cada barra. Usa <code>'.2f'</code>, <code>'.0%'</code> para formatear el texto.</span>
+            </div>
+          </div>
+
+          <!-- TAB: PARAMETROS -->
+          <div class="tab-panel" data-panel="parametros">
+            <div class="prose" style="margin-bottom:var(--sp-6);">
+              <h2>Parametros de px.bar(data_frame, ...)</h2>
+            </div>
+            <div class="method-grid">
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">barmode</code><span class="method-badge">str · default='relative'</span></div>
+                <p class="method-desc">Controla como se muestran multiples series. <code>'group'</code>: lado a lado. <code>'stack'</code>: apiladas. <code>'overlay'</code>: superpuestas. <code>'relative'</code>: apilado con negativos.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.bar(df, x="mes", y="ventas", color="region",
+       barmode="group")   # agrupadas
+px.bar(df, x="mes", y="ventas", color="region",
+       barmode="stack")   # apiladas</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">text_auto</code><span class="method-badge">bool | str · default=False</span></div>
+                <p class="method-desc">Agrega etiquetas de valor en cada barra. <code>True</code> usa el valor bruto. Una cadena de formato (ej. <code>'.2f'</code>, <code>'.0%'</code>) aplica ese formato.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.bar(df, x="cat", y="val", text_auto=True)
+px.bar(df, x="cat", y="val", text_auto=".1f")</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">orientation</code><span class="method-badge">str · default='v'</span></div>
+                <p class="method-desc">Orientacion de las barras. <code>'v'</code> (vertical, default) o <code>'h'</code> (horizontal). Para barras horizontales intercambia x e y.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.bar(df, x="ventas", y="categoria",
+       orientation="h")  # horizontal</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">color</code><span class="method-badge">str · default=None</span></div>
+                <p class="method-desc">Columna para colorear. Si es categorica aplica paleta discreta; si es numerica aplica escala continua. Combinado con <code>barmode</code> crea grupos o apilados.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.bar(df, x="mes", y="ventas",
+       color="departamento", barmode="stack")</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">pattern_shape</code><span class="method-badge">str · default=None</span></div>
+                <p class="method-desc">Columna para aplicar patrones de relleno a las barras (rayas, puntos). Util para accesibilidad sin color o para distinguir grupos en blanco y negro.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.bar(df, x="cat", y="val",
+       color="grupo", pattern_shape="grupo")</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">error_y / error_x</code><span class="method-badge">str · default=None</span></div>
+                <p class="method-desc">Columna con los valores del margen de error para mostrar barras de error sobre cada barra. Acepta <code>error_y_minus</code> para error asimetrico.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.bar(df, x="categoria", y="media",
+       error_y="desv_std")</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">base</code><span class="method-badge">str | int · default=None</span></div>
+                <p class="method-desc">Valor base desde el cual se dibuja la barra. Util para waterfall charts o barras que parten de un valor distinto de 0.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.bar(df, x="cat", y="delta", base="inicio")</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">facet_col / facet_row</code><span class="method-badge">str · default=None</span></div>
+                <p class="method-desc">Divide en subplots por categoria. Muy util para comparar el mismo grafico de barras en distintos segmentos.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.bar(df, x="producto", y="ventas",
+       color="trimestre", facet_col="region")</code></pre></div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- TAB: EJEMPLOS -->
+          <div class="tab-panel prose" data-panel="ejemplos">
+
+            <!-- CHART INTERACTIVO: generado con generate_charts.py -->
+            <div class="chart-plotly-block">
+              <div class="chart-plotly-header">
+                <span class="chart-plotly-badge">Plotly — Interactivo</span>
+                <span class="chart-plotly-hint">Hover · Zoom · Pan · Exportar PNG</span>
+              </div>
+              <div id="chart-03-px-bar"></div>
+            </div>
+            <script>
+            (function(){
+              var el = document.getElementById('chart-03-px-bar');
+              if(!el) return;
+              fetch('../../assets/charts/plotly/03_px_bar.html')
+                .then(function(r){return r.text();})
+                .then(function(html){
+                  var d = document.createElement('div');
+                  d.innerHTML = html;
+                  d.querySelectorAll('script').forEach(function(s){
+                    var ns = document.createElement('script');
+                    if(s.src){ns.src=s.src; ns.async=false;}
+                    else{ns.textContent=s.textContent;}
+                    document.head.appendChild(ns);
+                  });
+                  d.querySelectorAll('script').forEach(function(s){s.remove();});
+                  el.appendChild(d);
+                })
+                .catch(function(){
+                  el.innerHTML='<p style="padding:1rem;color:#8a94a6;">Ejecuta generate_charts.py para ver este gráfico.</p>';
+                });
+            })();
+            </script>
+
+            <h2>Ejemplo 1: Barras agrupadas con etiquetas</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import plotly.express as px
+import pandas as pd
+
+df = pd.DataFrame({
+    "region": ["Norte", "Norte", "Sur", "Sur", "Este", "Este"],
+    "trimestre": ["Q1", "Q2", "Q1", "Q2", "Q1", "Q2"],
+    "ventas": [120, 145, 98, 112, 200, 185]
+})
+
+fig = px.bar(
+    df,
+    x="region",
+    y="ventas",
+    color="trimestre",
+    barmode="group",
+    text_auto=True,
+    labels={"ventas": "Ventas ($K)", "region": "Region"},
+    title="Ventas por region y trimestre — Agrupadas",
+    template="plotly_dark",
+    color_discrete_sequence=["#a3e635", "#60a5fa"]
+)
+
+fig.update_traces(textposition="outside")
+fig.show()</code></pre>
+            </div>
+
+            <h2>Ejemplo 2: Barras apiladas 100%</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import plotly.express as px
+import pandas as pd
+
+df = pd.DataFrame({
+    "mes": ["Ene", "Feb", "Mar", "Abr"] * 3,
+    "canal": ["Online"] * 4 + ["Tienda"] * 4 + ["Mayorista"] * 4,
+    "ventas": [30, 35, 28, 45, 50, 48, 55, 42, 20, 17, 22, 13]
+})
+
+fig = px.bar(
+    df,
+    x="mes",
+    y="ventas",
+    color="canal",
+    barmode="stack",
+    text_auto=".0f",
+    title="Composicion de ventas por canal (apiladas)",
+    template="plotly_dark",
+    color_discrete_sequence=["#a3e635", "#60a5fa", "#fb923c"]
+)
+
+fig.update_traces(textposition="inside", insidetextanchor="middle")
+fig.show()</code></pre>
+            </div>
+
+            <h2>Ejemplo 3: Barras horizontales ordenadas</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import plotly.express as px
+import pandas as pd
+
+df = pd.DataFrame({
+    "producto": ["A", "B", "C", "D", "E", "F"],
+    "ventas": [320, 280, 250, 195, 160, 90]
+}).sort_values("ventas")
+
+fig = px.bar(
+    df,
+    x="ventas",
+    y="producto",
+    orientation="h",
+    text_auto=True,
+    color="ventas",
+    color_continuous_scale="YlGn",
+    labels={"ventas": "Ventas ($K)", "producto": "Producto"},
+    title="Ranking de productos por ventas",
+    template="plotly_dark"
+)
+
+fig.update_traces(textposition="outside")
+fig.update_layout(coloraxis_showscale=False)
+fig.show()</code></pre>
+            </div>
+          </div>
+
+          <!-- TAB: FIG.UPDATE -->
+          <div class="tab-panel prose" data-panel="update">
+            <h2>fig.update_traces() y fig.update_layout()</h2>
+
+            <h3>update_traces() — personalizar barras</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import plotly.express as px
+import pandas as pd
+
+df = pd.DataFrame({"cat": ["A","B","C","D"], "val": [10,25,18,30]})
+fig = px.bar(df, x="cat", y="val", template="plotly_dark")
+
+# Borde y posicion del texto
+fig.update_traces(
+    textposition="outside",
+    marker_color="#a3e635",
+    marker_line=dict(width=1.5, color="#0d0f14"),
+    width=0.6   # ancho de barra (0 a 1)
+)</code></pre>
+            </div>
+
+            <h3>update_layout() — titulo, ejes y leyenda</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">fig.update_layout(
+    title=dict(text="Ventas por categoria", x=0.5,
+               font=dict(size=18)),
+    xaxis_title="Categoria",
+    yaxis_title="Ventas ($K)",
+    xaxis=dict(categoryorder="total descending"),  # ordenar barras
+    bargap=0.2,       # separacion entre barras
+    bargroupgap=0.05, # separacion entre grupos
+    uniformtext_minsize=8,
+    uniformtext_mode="hide",
+    paper_bgcolor="#0d0f14",
+    plot_bgcolor="#13161e"
+)
+
+fig.show()</code></pre>
+            </div>
+          </div>
+
+          <!-- TAB: EJERCICIO -->
+          <div class="tab-panel" data-panel="ejercicio">
+            <div class="exercise-block">
+              <div class="exercise-header">
+                <div class="exercise-icon">&#x1F9EA;</div>
+                <h3>Ejercicio: ventas por region — agrupadas y apiladas</h3>
+              </div>
+              <p>Crea dos graficos de barras del mismo dataset: uno agrupado para comparar valores absolutos y otro apilado para ver la composicion. Incluye etiquetas de datos automaticas.</p>
+
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Codigo inicial</span></div><button class="copy-btn"></button></div>
+                <pre><code class="language-python">import plotly.express as px
+import pandas as pd
+import numpy as np
+
+np.random.seed(42)
+regiones = ["Norte", "Sur", "Este", "Oeste"]
+trimestres = ["Q1", "Q2", "Q3", "Q4"]
+
+filas = []
+for r in regiones:
+    for t in trimestres:
+        filas.append({
+            "region": r,
+            "trimestre": t,
+            "ventas": np.random.randint(80, 200)
+        })
+df = pd.DataFrame(filas)
+
+# TODO 1: Crear px.bar agrupado (barmode="group") con text_auto=True
+# TODO 2: Crear px.bar apilado (barmode="stack") con text_auto=".0f"
+# TODO 3: En el agrupado, textposition="outside"
+# TODO 4: En el apilado, textposition="inside"
+# TODO 5: Ambos con template="plotly_dark" y titulos descriptivos
+fig1 = None  # grafico agrupado
+fig2 = None  # grafico apilado
+# fig1.show()
+# fig2.show()</code></pre>
+              </div>
+
+              <details class="solution-details">
+                <summary>Ver solucion</summary>
+                <div>
+                  <div class="code-block">
+                    <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Solucion</span></div><button class="copy-btn"></button></div>
+                    <pre><code class="language-python">import plotly.express as px
+import pandas as pd
+import numpy as np
+
+np.random.seed(42)
+regiones = ["Norte", "Sur", "Este", "Oeste"]
+trimestres = ["Q1", "Q2", "Q3", "Q4"]
+
+filas = []
+for r in regiones:
+    for t in trimestres:
+        filas.append({
+            "region": r,
+            "trimestre": t,
+            "ventas": np.random.randint(80, 200)
+        })
+df = pd.DataFrame(filas)
+
+paleta = ["#a3e635", "#60a5fa", "#fb923c", "#f472b6"]
+
+# Grafico 1: Agrupado
+fig1 = px.bar(
+    df, x="region", y="ventas", color="trimestre",
+    barmode="group",
+    text_auto=True,
+    labels={"ventas": "Ventas ($K)", "region": "Region"},
+    title="Ventas por region — Comparativa trimestral (agrupadas)",
+    template="plotly_dark",
+    color_discrete_sequence=paleta
+)
+fig1.update_traces(textposition="outside")
+fig1.update_layout(
+    title=dict(x=0.5),
+    bargap=0.15, bargroupgap=0.05,
+    paper_bgcolor="#0d0f14", plot_bgcolor="#13161e"
+)
+fig1.show()
+
+# Grafico 2: Apilado
+fig2 = px.bar(
+    df, x="region", y="ventas", color="trimestre",
+    barmode="stack",
+    text_auto=".0f",
+    labels={"ventas": "Ventas ($K)", "region": "Region"},
+    title="Ventas por region — Composicion trimestral (apiladas)",
+    template="plotly_dark",
+    color_discrete_sequence=paleta
+)
+fig2.update_traces(textposition="inside", insidetextanchor="middle")
+fig2.update_layout(
+    title=dict(x=0.5),
+    paper_bgcolor="#0d0f14", plot_bgcolor="#13161e"
+)
+fig2.show()</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+        </div><!-- /tab-container -->
+
+        <nav style="display:flex;justify-content:space-between;align-items:center;padding:var(--sp-8) 0;border-top:1px solid var(--border-faint);margin-top:var(--sp-8);">
+          <a href="02_px_line.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            02. px.line
+          </a>
+          <a href="04_px_histogram.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            04. px.histogram
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </nav>
+
+        <footer class="page-footer">
+          <span>Grow Up Data Analytics · Python para Ciencia de Datos</span>
+        </footer>
+
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../../js/progress.js"></script>
+  <script src="../../js/copy-code.js"></script>
+  <script src="../../js/navigation.js"></script>
+  <script src="../../js/tabs.js"></script>
+  <script src="../../js/theme.js"></script>
+</body>
+</html>

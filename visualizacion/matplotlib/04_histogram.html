@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Histograma — Matplotlib · Grow Up Data Analytics</title>
+  <meta name="description" content="Guía completa de ax.hist() en Matplotlib: distribuciones de frecuencia, bins, KDE overlay, histogramas superpuestos y análisis de forma.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+
+  <link rel="stylesheet" href="../../styles/main.css">
+  <link rel="stylesheet" href="../../styles/sidebar.css">
+  <link rel="stylesheet" href="../../styles/code.css">
+  <link rel="stylesheet" href="../../styles/animations.css">
+  <link rel="stylesheet" href="../../styles/charts.css">
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="app-shell" data-page="matplotlib-histogram">
+
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-logo-area">
+      <a href="../../index.html" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="../../assets/Logo.png" alt="Grow Up Data Analytics"
+             style="height:30px;width:auto;display:block;"
+             onerror="this.style.display='none'">
+      </a>
+    </div>
+    <button class="header-nav-toggle" id="hamburger" aria-label="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html" class="breadcrumb-item">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Visualización</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Matplotlib</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">04. Histograma</span>
+    </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+  </header>
+
+  <div class="app-body">
+
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del curso">
+      <div class="sidebar-mobile-header">
+        <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:var(--w-semibold);color:var(--text-primary);">Grow Up <span style="color:var(--accent);">Data Analytics</span></div>
+        <button class="sidebar-mobile-close" id="sidebarClose" aria-label="Cerrar menú">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+            <nav class="sidebar-nav">
+        <div class="nav-section collapsed" data-section="fundamentos">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">01</span><span>Fundamentos</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../../fundamentos/01_comentarios.html" class="nav-item"><span class="nav-item-number">01</span>Comentarios</a></li>
+            <li><a href="../../fundamentos/02_operaciones_aritmeticas.html" class="nav-item"><span class="nav-item-number">02</span>Operaciones aritméticas</a></li>
+            <li><a href="../../fundamentos/03_variables_tipos.html" class="nav-item"><span class="nav-item-number">03</span>Variables y tipos</a></li>
+            <li><a href="../../fundamentos/04_strings_metodos.html" class="nav-item"><span class="nav-item-number">04</span>Strings — métodos</a></li>
+            <li><a href="../../fundamentos/05_listas.html" class="nav-item"><span class="nav-item-number">05</span>Listas</a></li>
+            <li><a href="../../fundamentos/06_tuplas.html" class="nav-item"><span class="nav-item-number">06</span>Tuplas</a></li>
+            <li><a href="../../fundamentos/07_sets.html" class="nav-item"><span class="nav-item-number">07</span>Sets</a></li>
+            <li><a href="../../fundamentos/08_diccionarios.html" class="nav-item"><span class="nav-item-number">08</span>Diccionarios</a></li>
+            <li><a href="../../fundamentos/09_bucles.html" class="nav-item"><span class="nav-item-number">09</span>Bucles</a></li>
+            <li><a href="../../fundamentos/10_condicionales.html" class="nav-item"><span class="nav-item-number">10</span>Condicionales</a></li>
+            <li><a href="../../fundamentos/11_funciones.html" class="nav-item"><span class="nav-item-number">11</span>Funciones</a></li>
+            <li><a href="../../fundamentos/12_dataframes_intro.html" class="nav-item"><span class="nav-item-number">12</span>DataFrames — intro</a></li>
+            <li><a href="../../fundamentos/13_numpy_algebra.html" class="nav-item"><span class="nav-item-number">13</span>NumPy y álgebra lineal</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="manipulacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">02</span><span>Manipulación</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../../manipulacion/01_importacion_csv.html" class="nav-item"><span class="nav-item-number">01</span>Importar CSV</a></li>
+            <li><a href="../../manipulacion/02_importacion_excel.html" class="nav-item"><span class="nav-item-number">02</span>Importar Excel</a></li>
+            <li><a href="../../manipulacion/03_importacion_sql.html" class="nav-item"><span class="nav-item-number">03</span>Importar SQL</a></li>
+            <li><a href="../../manipulacion/04_importacion_json.html" class="nav-item"><span class="nav-item-number">04</span>Importar JSON</a></li>
+            <li><a href="../../manipulacion/05_importacion_glob.html" class="nav-item"><span class="nav-item-number">05</span>Importar con Glob</a></li>
+            <li><a href="../../manipulacion/06_importacion_web.html" class="nav-item"><span class="nav-item-number">06</span>Importar de la web</a></li>
+            <li><a href="../../manipulacion/07_exploracion_carga.html" class="nav-item"><span class="nav-item-number">07</span>Exploración y carga</a></li>
+            <li><a href="../../manipulacion/08_filtrado_condicional.html" class="nav-item"><span class="nav-item-number">08</span>Filtrado condicional</a></li>
+            <li><a href="../../manipulacion/09_transformacion_columnas.html" class="nav-item"><span class="nav-item-number">09</span>Transformación</a></li>
+            <li><a href="../../manipulacion/10_agrupaciones.html" class="nav-item"><span class="nav-item-number">10</span>Agrupaciones</a></li>
+            <li><a href="../../manipulacion/11_limpieza_validacion.html" class="nav-item"><span class="nav-item-number">11</span>Limpieza y validación</a></li>
+            <li><a href="../../manipulacion/12_combinacion_fechas.html" class="nav-item"><span class="nav-item-number">12</span>Combinación y fechas</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section" data-section="visualizacion">
+          <button class="nav-section-toggle" aria-expanded="true"><span class="nav-section-number">03</span><span>Visualización</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li class="nav-subsection-label">Matplotlib</li>
+            <li><a href="01_line_plot.html" class="nav-item"><span class="nav-item-number">01</span>Line plot</a></li>
+            <li><a href="02_scatter_plot.html" class="nav-item"><span class="nav-item-number">02</span>Scatter plot</a></li>
+            <li><a href="03_bar_chart.html" class="nav-item"><span class="nav-item-number">03</span>Bar chart</a></li>
+            <li><a href="04_histogram.html" class="nav-item active"><span class="nav-item-number">04</span>Histogram</a></li>
+            <li><a href="05_box_plot.html" class="nav-item"><span class="nav-item-number">05</span>Box plot</a></li>
+            <li><a href="06_violin_plot.html" class="nav-item"><span class="nav-item-number">06</span>Violin plot</a></li>
+            <li><a href="07_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>Heatmap</a></li>
+            <li><a href="08_pie_chart.html" class="nav-item"><span class="nav-item-number">08</span>Pie chart</a></li>
+            <li><a href="09_subplots.html" class="nav-item"><span class="nav-item-number">09</span>Subplots</a></li>
+            <li class="nav-subsection-label">Seaborn</li>
+            <li><a href="../seaborn/01_sns_scatterplot.html" class="nav-item"><span class="nav-item-number">01</span>sns.scatterplot</a></li>
+            <li><a href="../seaborn/02_sns_lineplot.html" class="nav-item"><span class="nav-item-number">02</span>sns.lineplot</a></li>
+            <li><a href="../seaborn/03_sns_barplot.html" class="nav-item"><span class="nav-item-number">03</span>sns.barplot</a></li>
+            <li><a href="../seaborn/04_sns_boxplot.html" class="nav-item"><span class="nav-item-number">04</span>sns.boxplot</a></li>
+            <li><a href="../seaborn/05_sns_violinplot.html" class="nav-item"><span class="nav-item-number">05</span>sns.violinplot</a></li>
+            <li><a href="../seaborn/06_sns_histplot.html" class="nav-item"><span class="nav-item-number">06</span>sns.histplot</a></li>
+            <li><a href="../seaborn/07_sns_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>sns.heatmap</a></li>
+            <li><a href="../seaborn/08_sns_pairplot.html" class="nav-item"><span class="nav-item-number">08</span>sns.pairplot</a></li>
+            <li><a href="../seaborn/09_sns_regplot.html" class="nav-item"><span class="nav-item-number">09</span>sns.regplot</a></li>
+            <li><a href="../seaborn/10_sns_facetgrid.html" class="nav-item"><span class="nav-item-number">10</span>sns.FacetGrid</a></li>
+            <li class="nav-subsection-label">Plotly Express</li>
+            <li><a href="../plotly/01_px_scatter.html" class="nav-item"><span class="nav-item-number">01</span>px.scatter</a></li>
+            <li><a href="../plotly/02_px_line.html" class="nav-item"><span class="nav-item-number">02</span>px.line</a></li>
+            <li><a href="../plotly/03_px_bar.html" class="nav-item"><span class="nav-item-number">03</span>px.bar</a></li>
+            <li><a href="../plotly/04_px_histogram.html" class="nav-item"><span class="nav-item-number">04</span>px.histogram</a></li>
+            <li><a href="../plotly/05_px_box.html" class="nav-item"><span class="nav-item-number">05</span>px.box</a></li>
+            <li><a href="../plotly/06_px_violin.html" class="nav-item"><span class="nav-item-number">06</span>px.violin</a></li>
+            <li><a href="../plotly/07_px_pie.html" class="nav-item"><span class="nav-item-number">07</span>px.pie</a></li>
+            <li><a href="../plotly/08_px_sunburst.html" class="nav-item"><span class="nav-item-number">08</span>px.sunburst</a></li>
+            <li><a href="../plotly/09_px_treemap.html" class="nav-item"><span class="nav-item-number">09</span>px.treemap</a></li>
+            <li><a href="../plotly/10_px_choropleth.html" class="nav-item"><span class="nav-item-number">10</span>px.choropleth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+    <main class="main-content">
+      <article class="content-wrapper">
+
+        <header class="topic-header">
+          <div class="module-tag">Módulo 3 — Visualización · Matplotlib</div>
+          <h1 class="topic-title">Histograma</h1>
+          <p class="topic-description">
+            <code>ax.hist()</code> para distribuciones de frecuencia. Entiende la forma de tus datos:
+            normal, sesgada, bimodal. El primer paso del análisis exploratorio.
+          </p>
+          <div class="topic-meta">
+            <span>⏱ Lectura: ~9 min</span>
+            <span>📊 Nivel: Básico–Intermedio</span>
+            <span>📉 Matplotlib 3.x</span>
+          </div>
+        </header>
+
+        <div class="tab-container" data-tab-group="histogram">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn" data-tab="concepto" role="tab">¿Cuándo usarlo?</button>
+            <button class="tab-btn" data-tab="parametros" role="tab">Parámetros</button>
+            <button class="tab-btn" data-tab="ejemplos" role="tab">Ejemplos</button>
+            <button class="tab-btn" data-tab="variantes" role="tab">Variantes</button>
+            <button class="tab-btn" data-tab="ejercicio" role="tab">Ejercicio</button>
+          </div>
+
+          <!-- ── TAB: CUÁNDO USARLO ── -->
+          <div class="tab-panel prose" data-panel="concepto">
+            <h2>¿Cuándo usar un Histograma?</h2>
+            <p>
+              El histograma divide el rango de valores en intervalos iguales (<em>bins</em>) y
+              cuenta cuántas observaciones caen en cada uno. Es la herramienta principal para
+              entender la distribución de una variable continua.
+            </p>
+
+            <h3>Formas de distribución que detecta</h3>
+            <table class="comparison-table">
+              <thead><tr><th>Forma</th><th>Descripción</th><th>Ejemplo típico</th></tr></thead>
+              <tbody>
+                <tr><td>Normal / Campana</td><td>Simétrica, un solo pico central</td><td>Alturas, errores de medición</td></tr>
+                <tr><td>Sesgada derecha</td><td>Cola larga hacia valores altos</td><td>Ingresos, tiempos de respuesta</td></tr>
+                <tr><td>Sesgada izquierda</td><td>Cola larga hacia valores bajos</td><td>Notas en exámenes fáciles</td></tr>
+                <tr><td>Bimodal</td><td>Dos picos distintos</td><td>Mezcla de dos poblaciones</td></tr>
+                <tr><td>Uniforme</td><td>Frecuencia constante</td><td>Números aleatorios, dados</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Estructura básica</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+np.random.seed(42)
+datos = np.random.normal(loc=500, scale=80, size=1000)
+
+fig, ax = plt.subplots(figsize=(9, 5))
+
+ax.hist(datos, bins=30, color="#a3e635",
+        edgecolor="#0d1117", linewidth=0.5, alpha=0.85)
+
+ax.set_title("Distribucion de ventas diarias", fontsize=14)
+ax.set_xlabel("Ventas ($)")
+ax.set_ylabel("Frecuencia")
+ax.grid(True, axis="y", alpha=0.2, linestyle="--")
+
+plt.tight_layout()
+plt.show()</code></pre>
+            </div>
+
+            <div class="info-box info-box--info">
+              <span class="info-box-icon">ℹ️</span>
+              <span><strong>Regla de Sturges:</strong> como punto de partida usa <code>bins=int(np.ceil(np.log2(n) + 1))</code> donde <code>n</code> es el número de observaciones. Matplotlib también acepta <code>bins="auto"</code>, <code>"fd"</code> (Freedman-Diaconis) y <code>"scott"</code>.</span>
+            </div>
+          </div>
+
+          <!-- ── TAB: PARÁMETROS ── -->
+          <div class="tab-panel" data-panel="parametros">
+            <div class="prose" style="margin-bottom:var(--sp-6);">
+              <h2>Parámetros de ax.hist(x, ...)</h2>
+            </div>
+            <div class="method-grid">
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">bins</code><span class="method-badge">int | array | str · default=10</span></div>
+                <p class="method-desc">Número de intervalos o sus bordes exactos. También acepta strings: <code>"auto"</code>, <code>"fd"</code>, <code>"scott"</code>, <code>"rice"</code>, <code>"sturges"</code>.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">ax.hist(x, bins=20)          # 20 bins iguales
+ax.hist(x, bins="auto")      # optimo automatico
+ax.hist(x, bins=[0,100,200,500]) # bordes custom</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">density</code><span class="method-badge">bool · default=False</span></div>
+                <p class="method-desc">Si <code>True</code>, normaliza el histograma para que el área total sea 1 (densidad de probabilidad). Permite comparar distribuciones de diferente tamaño.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">ax.hist(x, bins=30, density=True)
+# eje y ahora es densidad, no conteo</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">cumulative</code><span class="method-badge">bool · default=False</span></div>
+                <p class="method-desc">Histograma acumulativo: cada bin muestra la frecuencia acumulada hasta ese punto. Con <code>density=True</code> produce la CDF empírica.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">ax.hist(x, bins=30,
+        cumulative=True,
+        density=True,
+        histtype="step",
+        color="#a3e635")</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">histtype</code><span class="method-badge">str · default="bar"</span></div>
+                <p class="method-desc">Estilo de dibujo: <code>"bar"</code> (barras rellenas), <code>"step"</code> (solo contorno), <code>"stepfilled"</code> (contorno + relleno). <code>"step"</code> es ideal para superponer distribuciones.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">ax.hist(x, histtype="bar")        # barras
+ax.hist(x, histtype="step")       # solo borde
+ax.hist(x, histtype="stepfilled") # borde+relleno</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">orientation</code><span class="method-badge">str · default="vertical"</span></div>
+                <p class="method-desc">Orientación de las barras. <code>"horizontal"</code> rota el histograma 90°. Útil para marginal plots junto a un scatter.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">ax.hist(x, orientation="vertical")   # default
+ax.hist(x, orientation="horizontal") # rotado 90</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">range</code><span class="method-badge">tuple · default=(min, max)</span></div>
+                <p class="method-desc">Limita el rango de datos incluidos. Valores fuera del rango son ignorados. Útil para excluir outliers extremos del histograma.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">ax.hist(ventas, bins=30,
+        range=(0, 1000))  # excluye outliers > 1000</code></pre></div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ── TAB: EJEMPLOS ── -->
+          <div class="tab-panel prose" data-panel="ejemplos">
+
+            <!-- CHART: generado con generate_charts.py -->
+            <div class="chart-img-block">
+              <img src="../../assets/charts/matplotlib/04_histogram.png"
+                   alt="Gráfico generado con Matplotlib · Python"
+                   loading="lazy">
+              <div class="chart-img-caption">Generado con Matplotlib · Python</div>
+            </div>
+
+            <h2>Ejemplo 1: histograma básico con estadísticas</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+np.random.seed(42)
+ventas = np.random.normal(500, 80, 500)
+
+media   = ventas.mean()
+mediana = np.median(ventas)
+std     = ventas.std()
+
+fig, ax = plt.subplots(figsize=(10, 5))
+fig.patch.set_facecolor("#0d1117")
+ax.set_facecolor("#13161e")
+
+ax.hist(ventas, bins=35,
+        color="#60a5fa", alpha=0.8,
+        edgecolor="#0d1117", linewidth=0.5)
+
+ax.axvline(media,   color="#a3e635", linewidth=2,
+           linestyle="-",  label=f"Media: {media:.0f}")
+ax.axvline(mediana, color="#fb923c", linewidth=2,
+           linestyle="--", label=f"Mediana: {mediana:.0f}")
+ax.axvline(media - std, color="white", linewidth=1,
+           linestyle=":", alpha=0.5,
+           label=f"±1σ ({std:.0f})")
+ax.axvline(media + std, color="white", linewidth=1,
+           linestyle=":", alpha=0.5)
+
+ax.set_title("Distribucion de ventas diarias",
+             fontsize=14, fontweight="bold",
+             color="white", pad=14)
+ax.set_xlabel("Ventas ($)", color="#8a94a6")
+ax.set_ylabel("Frecuencia", color="#8a94a6")
+ax.tick_params(colors="#8a94a6")
+for spine in ax.spines.values():
+    spine.set_edgecolor("#1e2232")
+ax.grid(True, axis="y", alpha=0.1, linestyle="--", color="white")
+ax.legend(facecolor="#1e2232", edgecolor="#313b52",
+          labelcolor="white", fontsize=10)
+
+plt.tight_layout()
+plt.show()</code></pre>
+            </div>
+
+            <h2>Ejemplo 2: dos distribuciones superpuestas</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+np.random.seed(7)
+semana  = np.random.normal(480, 70, 400)
+finde   = np.random.normal(620, 90, 200)
+
+fig, ax = plt.subplots(figsize=(10, 5))
+fig.patch.set_facecolor("#0d1117")
+ax.set_facecolor("#13161e")
+
+bins = np.linspace(200, 900, 40)
+
+ax.hist(semana, bins=bins,
+        color="#60a5fa", alpha=0.6,
+        edgecolor="#0d1117", linewidth=0.4,
+        label=f"Semana (n={len(semana)})")
+
+ax.hist(finde, bins=bins,
+        color="#a3e635", alpha=0.6,
+        edgecolor="#0d1117", linewidth=0.4,
+        label=f"Fin de semana (n={len(finde)})")
+
+ax.set_title("Ventas: dias de semana vs. fin de semana",
+             fontsize=13, fontweight="bold",
+             color="white", pad=14)
+ax.set_xlabel("Ventas ($)", color="#8a94a6")
+ax.set_ylabel("Frecuencia", color="#8a94a6")
+ax.tick_params(colors="#8a94a6")
+for spine in ax.spines.values():
+    spine.set_edgecolor("#1e2232")
+ax.grid(True, axis="y", alpha=0.1, linestyle="--", color="white")
+ax.legend(facecolor="#1e2232", edgecolor="#313b52",
+          labelcolor="white", fontsize=10)
+
+plt.tight_layout()
+plt.show()</code></pre>
+            </div>
+
+            <h2>Ejemplo 3: histograma acumulativo (CDF)</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+np.random.seed(3)
+tiempos = np.random.exponential(scale=30, size=500)
+
+fig, ax = plt.subplots(figsize=(9, 5))
+fig.patch.set_facecolor("#0d1117")
+ax.set_facecolor("#13161e")
+
+ax.hist(tiempos, bins=40,
+        cumulative=True, density=True,
+        histtype="stepfilled",
+        color="#a3e635", alpha=0.4, linewidth=0)
+ax.hist(tiempos, bins=40,
+        cumulative=True, density=True,
+        histtype="step",
+        color="#a3e635", linewidth=2)
+
+# Lineas de referencia en percentiles
+for pct, val in [(0.5, "P50"), (0.9, "P90"), (0.95, "P95")]:
+    ax.axhline(pct, color="white", linewidth=0.8,
+               linestyle="--", alpha=0.4)
+    ax.text(tiempos.max() * 0.95, pct + 0.01,
+            val, color="#8a94a6", fontsize=8, ha="right")
+
+ax.set_title("Tiempo de entrega — distribucion acumulada (CDF)",
+             fontsize=13, fontweight="bold",
+             color="white", pad=14)
+ax.set_xlabel("Tiempo (minutos)", color="#8a94a6")
+ax.set_ylabel("Proporcion acumulada", color="#8a94a6")
+ax.set_ylim(0, 1.05)
+ax.tick_params(colors="#8a94a6")
+for spine in ax.spines.values():
+    spine.set_edgecolor("#1e2232")
+ax.grid(True, alpha=0.08, linestyle="--", color="white")
+
+plt.tight_layout()
+plt.show()</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: VARIANTES ── -->
+          <div class="tab-panel prose" data-panel="variantes">
+            <h2>Variantes avanzadas</h2>
+
+            <h3>KDE overlay con scipy</h3>
+            <p>Superponer una curva KDE (Kernel Density Estimation) suaviza la distribución y facilita comparar con distribuciones teóricas.</p>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+from scipy.stats import gaussian_kde
+
+np.random.seed(42)
+datos = np.concatenate([
+    np.random.normal(300, 50, 300),
+    np.random.normal(600, 60, 200)
+])  # distribucion bimodal
+
+fig, ax = plt.subplots(figsize=(10, 5))
+fig.patch.set_facecolor("#0d1117")
+ax.set_facecolor("#13161e")
+
+# Histograma normalizado a densidad
+ax.hist(datos, bins=40, density=True,
+        color="#60a5fa", alpha=0.5,
+        edgecolor="#0d1117", linewidth=0.5,
+        label="Histograma")
+
+# Curva KDE
+kde = gaussian_kde(datos, bw_method="scott")
+x_kde = np.linspace(datos.min(), datos.max(), 300)
+ax.plot(x_kde, kde(x_kde),
+        color="#a3e635", linewidth=2.5,
+        label="KDE (Scott)")
+
+ax.set_title("Distribucion bimodal con KDE",
+             fontsize=13, fontweight="bold",
+             color="white", pad=14)
+ax.set_xlabel("Valor", color="#8a94a6")
+ax.set_ylabel("Densidad", color="#8a94a6")
+ax.tick_params(colors="#8a94a6")
+for spine in ax.spines.values():
+    spine.set_edgecolor("#1e2232")
+ax.grid(True, axis="y", alpha=0.1, linestyle="--", color="white")
+ax.legend(facecolor="#1e2232", edgecolor="#313b52",
+          labelcolor="white", fontsize=10)
+
+plt.tight_layout()
+plt.show()</code></pre>
+            </div>
+
+            <h3>Histograma con bins custom por percentiles</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+np.random.seed(1)
+ventas = np.random.lognormal(6, 0.5, 500)
+
+# Bins en percentiles para distribuciones sesgadas
+bins_pct = np.percentile(ventas, np.linspace(0, 100, 25))
+
+fig, ax = plt.subplots(figsize=(10, 5))
+fig.patch.set_facecolor("#0d1117")
+ax.set_facecolor("#13161e")
+
+ax.hist(ventas, bins=bins_pct,
+        color="#fb923c", alpha=0.75,
+        edgecolor="#0d1117", linewidth=0.5,
+        density=True, label="Bins por percentil")
+
+ax.set_title("Distribucion sesgada — bins por percentil",
+             fontsize=13, fontweight="bold",
+             color="white", pad=14)
+ax.set_xlabel("Ventas ($)", color="#8a94a6")
+ax.set_ylabel("Densidad", color="#8a94a6")
+ax.tick_params(colors="#8a94a6")
+for spine in ax.spines.values():
+    spine.set_edgecolor("#1e2232")
+ax.grid(True, axis="y", alpha=0.1, linestyle="--", color="white")
+ax.legend(facecolor="#1e2232", edgecolor="#313b52",
+          labelcolor="white")
+
+plt.tight_layout()
+plt.show()</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: EJERCICIO ── -->
+          <div class="tab-panel" data-panel="ejercicio">
+            <div class="exercise-block">
+              <div class="exercise-header">
+                <div class="exercise-icon">🧪</div>
+                <h3>Ejercicio: análisis de distribución de ventas</h3>
+              </div>
+              <p>Analiza la distribución de ventas diarias, identifica outliers y compara la distribución entre días de semana y fin de semana.</p>
+
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span></div><button class="copy-btn"></button></div>
+                <pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+np.random.seed(2024)
+semana = np.random.normal(450, 85, 500)
+finde  = np.random.normal(680, 120, 200)
+
+# Agregar outliers simulados
+semana = np.append(semana, [1200, 1350, 1500])
+
+# TODO 1: Crear histogramas superpuestos (semana y finde)
+#          con bins compartidos (np.linspace)
+# TODO 2: Agregar lineas verticales de media y mediana
+#          para cada distribucion
+# TODO 3: Colorear de rojo las barras que corresponden
+#          a los outliers (> media + 3*std)
+# TODO 4: Agregar texto con estadisticas (n, media, std)
+# TODO 5: Estilo oscuro profesional</code></pre>
+              </div>
+
+              <details class="solution-details">
+                <summary>Ver solución</summary>
+                <div>
+                  <div class="code-block">
+                    <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Solución</span></div><button class="copy-btn"></button></div>
+                    <pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+np.random.seed(2024)
+semana = np.append(np.random.normal(450, 85, 500),
+                   [1200, 1350, 1500])
+finde  = np.random.normal(680, 120, 200)
+
+bins = np.linspace(150, 1600, 45)
+
+fig, ax = plt.subplots(figsize=(11, 6))
+fig.patch.set_facecolor("#0d1117")
+ax.set_facecolor("#13161e")
+
+# 1. Histogramas superpuestos
+ax.hist(semana, bins=bins,
+        color="#60a5fa", alpha=0.55,
+        edgecolor="#0d1117", linewidth=0.4,
+        label=f"Semana (n={len(semana)})")
+ax.hist(finde, bins=bins,
+        color="#a3e635", alpha=0.55,
+        edgecolor="#0d1117", linewidth=0.4,
+        label=f"Fin de semana (n={len(finde)})")
+
+# 2. Lineas estadisticas
+for datos, color, ls in [(semana, "#60a5fa", "-"),
+                          (finde,  "#a3e635", "--")]:
+    ax.axvline(datos.mean(),   color=color, lw=1.8,
+               linestyle=ls, alpha=0.9)
+    ax.axvline(np.median(datos), color=color, lw=1.2,
+               linestyle=":", alpha=0.7)
+
+# 3. Zona de outliers
+umbral = semana.mean() + 3 * semana.std()
+ax.axvspan(umbral, 1600, color="#f87171", alpha=0.08)
+ax.axvline(umbral, color="#f87171", linewidth=1.5,
+           linestyle="--", label=f"Umbral outlier ({umbral:.0f})")
+
+# 4. Estadisticas en texto
+info = (f"Semana:  media={semana.mean():.0f}  "
+        f"std={semana.std():.0f}\n"
+        f"Finde:   media={finde.mean():.0f}  "
+        f"std={finde.std():.0f}")
+ax.text(0.98, 0.95, info,
+        transform=ax.transAxes,
+        va="top", ha="right",
+        color="white", fontsize=9,
+        fontfamily="monospace",
+        bbox=dict(facecolor="#1e2232",
+                  edgecolor="#313b52",
+                  boxstyle="round,pad=0.5"))
+
+# 5. Estilo
+ax.set_title("Distribucion de ventas — semana vs. fin de semana",
+             fontsize=13, fontweight="bold",
+             color="white", pad=14)
+ax.set_xlabel("Ventas diarias ($)", color="#8a94a6")
+ax.set_ylabel("Frecuencia", color="#8a94a6")
+ax.tick_params(colors="#8a94a6")
+for spine in ax.spines.values():
+    spine.set_edgecolor("#1e2232")
+ax.grid(True, axis="y", alpha=0.1, linestyle="--", color="white")
+ax.legend(facecolor="#1e2232", edgecolor="#313b52",
+          labelcolor="white", fontsize=9)
+
+plt.tight_layout()
+plt.savefig("histograma_ventas.png", dpi=150, facecolor="#0d1117")
+plt.show()</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+        </div><!-- /tab-container -->
+
+        <nav style="display:flex;justify-content:space-between;align-items:center;padding:var(--sp-8) 0;border-top:1px solid var(--border-faint);margin-top:var(--sp-8);">
+          <a href="03_bar_chart.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            03. Bar chart
+          </a>
+          <a href="05_box_plot.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            05. Box plot
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </nav>
+
+        <footer class="page-footer">
+          <span>Grow Up Data Analytics · Python para Ciencia de Datos</span>
+        </footer>
+
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../../js/progress.js"></script>
+  <script src="../../js/copy-code.js"></script>
+  <script src="../../js/navigation.js"></script>
+  <script src="../../js/tabs.js"></script>
+  <script src="../../js/theme.js"></script>
+</body>
+</html>

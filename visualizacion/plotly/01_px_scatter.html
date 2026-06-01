@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>px.scatter() — Scatter Interactivo · Grow Up Data Analytics</title>
+  <meta name="description" content="Guia completa de px.scatter() en Plotly Express: trendline, marginal plots, animaciones y parametros interactivos.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+
+  <link rel="stylesheet" href="../../styles/main.css">
+  <link rel="stylesheet" href="../../styles/sidebar.css">
+  <link rel="stylesheet" href="../../styles/code.css">
+  <link rel="stylesheet" href="../../styles/animations.css">
+  <link rel="stylesheet" href="../../styles/charts.css">
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="app-shell" data-page="px-scatter">
+
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-logo-area">
+      <a href="../../index.html" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="../../assets/Logo.png" alt="Grow Up Data Analytics"
+             style="height:30px;width:auto;display:block;"
+             onerror="this.style.display='none'">
+      </a>
+    </div>
+    <button class="header-nav-toggle" id="hamburger" aria-label="Abrir menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html" class="breadcrumb-item">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Visualizacion</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Plotly Express</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">01. px.scatter</span>
+    </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+  </header>
+
+  <div class="app-body">
+
+    <aside class="sidebar" id="sidebar" aria-label="Navegacion del curso">
+      <div class="sidebar-mobile-header">
+        <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:var(--w-semibold);color:var(--text-primary);">Grow Up <span style="color:var(--accent);">Data Analytics</span></div>
+        <button class="sidebar-mobile-close" id="sidebarClose" aria-label="Cerrar menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+            <nav class="sidebar-nav">
+        <div class="nav-section collapsed" data-section="fundamentos">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">01</span><span>Fundamentos</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../../fundamentos/01_comentarios.html" class="nav-item"><span class="nav-item-number">01</span>Comentarios</a></li>
+            <li><a href="../../fundamentos/02_operaciones_aritmeticas.html" class="nav-item"><span class="nav-item-number">02</span>Operaciones aritméticas</a></li>
+            <li><a href="../../fundamentos/03_variables_tipos.html" class="nav-item"><span class="nav-item-number">03</span>Variables y tipos</a></li>
+            <li><a href="../../fundamentos/04_strings_metodos.html" class="nav-item"><span class="nav-item-number">04</span>Strings — métodos</a></li>
+            <li><a href="../../fundamentos/05_listas.html" class="nav-item"><span class="nav-item-number">05</span>Listas</a></li>
+            <li><a href="../../fundamentos/06_tuplas.html" class="nav-item"><span class="nav-item-number">06</span>Tuplas</a></li>
+            <li><a href="../../fundamentos/07_sets.html" class="nav-item"><span class="nav-item-number">07</span>Sets</a></li>
+            <li><a href="../../fundamentos/08_diccionarios.html" class="nav-item"><span class="nav-item-number">08</span>Diccionarios</a></li>
+            <li><a href="../../fundamentos/09_bucles.html" class="nav-item"><span class="nav-item-number">09</span>Bucles</a></li>
+            <li><a href="../../fundamentos/10_condicionales.html" class="nav-item"><span class="nav-item-number">10</span>Condicionales</a></li>
+            <li><a href="../../fundamentos/11_funciones.html" class="nav-item"><span class="nav-item-number">11</span>Funciones</a></li>
+            <li><a href="../../fundamentos/12_dataframes_intro.html" class="nav-item"><span class="nav-item-number">12</span>DataFrames — intro</a></li>
+            <li><a href="../../fundamentos/13_numpy_algebra.html" class="nav-item"><span class="nav-item-number">13</span>NumPy y álgebra lineal</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="manipulacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">02</span><span>Manipulación</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../../manipulacion/01_importacion_csv.html" class="nav-item"><span class="nav-item-number">01</span>Importar CSV</a></li>
+            <li><a href="../../manipulacion/02_importacion_excel.html" class="nav-item"><span class="nav-item-number">02</span>Importar Excel</a></li>
+            <li><a href="../../manipulacion/03_importacion_sql.html" class="nav-item"><span class="nav-item-number">03</span>Importar SQL</a></li>
+            <li><a href="../../manipulacion/04_importacion_json.html" class="nav-item"><span class="nav-item-number">04</span>Importar JSON</a></li>
+            <li><a href="../../manipulacion/05_importacion_glob.html" class="nav-item"><span class="nav-item-number">05</span>Importar con Glob</a></li>
+            <li><a href="../../manipulacion/06_importacion_web.html" class="nav-item"><span class="nav-item-number">06</span>Importar de la web</a></li>
+            <li><a href="../../manipulacion/07_exploracion_carga.html" class="nav-item"><span class="nav-item-number">07</span>Exploración y carga</a></li>
+            <li><a href="../../manipulacion/08_filtrado_condicional.html" class="nav-item"><span class="nav-item-number">08</span>Filtrado condicional</a></li>
+            <li><a href="../../manipulacion/09_transformacion_columnas.html" class="nav-item"><span class="nav-item-number">09</span>Transformación</a></li>
+            <li><a href="../../manipulacion/10_agrupaciones.html" class="nav-item"><span class="nav-item-number">10</span>Agrupaciones</a></li>
+            <li><a href="../../manipulacion/11_limpieza_validacion.html" class="nav-item"><span class="nav-item-number">11</span>Limpieza y validación</a></li>
+            <li><a href="../../manipulacion/12_combinacion_fechas.html" class="nav-item"><span class="nav-item-number">12</span>Combinación y fechas</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section" data-section="visualizacion">
+          <button class="nav-section-toggle" aria-expanded="true"><span class="nav-section-number">03</span><span>Visualización</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li class="nav-subsection-label">Matplotlib</li>
+            <li><a href="../matplotlib/01_line_plot.html" class="nav-item"><span class="nav-item-number">01</span>Line plot</a></li>
+            <li><a href="../matplotlib/02_scatter_plot.html" class="nav-item"><span class="nav-item-number">02</span>Scatter plot</a></li>
+            <li><a href="../matplotlib/03_bar_chart.html" class="nav-item"><span class="nav-item-number">03</span>Bar chart</a></li>
+            <li><a href="../matplotlib/04_histogram.html" class="nav-item"><span class="nav-item-number">04</span>Histogram</a></li>
+            <li><a href="../matplotlib/05_box_plot.html" class="nav-item"><span class="nav-item-number">05</span>Box plot</a></li>
+            <li><a href="../matplotlib/06_violin_plot.html" class="nav-item"><span class="nav-item-number">06</span>Violin plot</a></li>
+            <li><a href="../matplotlib/07_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>Heatmap</a></li>
+            <li><a href="../matplotlib/08_pie_chart.html" class="nav-item"><span class="nav-item-number">08</span>Pie chart</a></li>
+            <li><a href="../matplotlib/09_subplots.html" class="nav-item"><span class="nav-item-number">09</span>Subplots</a></li>
+            <li class="nav-subsection-label">Seaborn</li>
+            <li><a href="../seaborn/01_sns_scatterplot.html" class="nav-item"><span class="nav-item-number">01</span>sns.scatterplot</a></li>
+            <li><a href="../seaborn/02_sns_lineplot.html" class="nav-item"><span class="nav-item-number">02</span>sns.lineplot</a></li>
+            <li><a href="../seaborn/03_sns_barplot.html" class="nav-item"><span class="nav-item-number">03</span>sns.barplot</a></li>
+            <li><a href="../seaborn/04_sns_boxplot.html" class="nav-item"><span class="nav-item-number">04</span>sns.boxplot</a></li>
+            <li><a href="../seaborn/05_sns_violinplot.html" class="nav-item"><span class="nav-item-number">05</span>sns.violinplot</a></li>
+            <li><a href="../seaborn/06_sns_histplot.html" class="nav-item"><span class="nav-item-number">06</span>sns.histplot</a></li>
+            <li><a href="../seaborn/07_sns_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>sns.heatmap</a></li>
+            <li><a href="../seaborn/08_sns_pairplot.html" class="nav-item"><span class="nav-item-number">08</span>sns.pairplot</a></li>
+            <li><a href="../seaborn/09_sns_regplot.html" class="nav-item"><span class="nav-item-number">09</span>sns.regplot</a></li>
+            <li><a href="../seaborn/10_sns_facetgrid.html" class="nav-item"><span class="nav-item-number">10</span>sns.FacetGrid</a></li>
+            <li class="nav-subsection-label">Plotly Express</li>
+            <li><a href="01_px_scatter.html" class="nav-item active"><span class="nav-item-number">01</span>px.scatter</a></li>
+            <li><a href="02_px_line.html" class="nav-item"><span class="nav-item-number">02</span>px.line</a></li>
+            <li><a href="03_px_bar.html" class="nav-item"><span class="nav-item-number">03</span>px.bar</a></li>
+            <li><a href="04_px_histogram.html" class="nav-item"><span class="nav-item-number">04</span>px.histogram</a></li>
+            <li><a href="05_px_box.html" class="nav-item"><span class="nav-item-number">05</span>px.box</a></li>
+            <li><a href="06_px_violin.html" class="nav-item"><span class="nav-item-number">06</span>px.violin</a></li>
+            <li><a href="07_px_pie.html" class="nav-item"><span class="nav-item-number">07</span>px.pie</a></li>
+            <li><a href="08_px_sunburst.html" class="nav-item"><span class="nav-item-number">08</span>px.sunburst</a></li>
+            <li><a href="09_px_treemap.html" class="nav-item"><span class="nav-item-number">09</span>px.treemap</a></li>
+            <li><a href="10_px_choropleth.html" class="nav-item"><span class="nav-item-number">10</span>px.choropleth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+    <main class="main-content">
+      <article class="content-wrapper">
+
+        <header class="topic-header">
+          <div class="module-tag">Modulo 3 — Visualizacion · Plotly Express</div>
+          <h1 class="topic-title">px.scatter() — Scatter Interactivo</h1>
+          <p class="topic-description">
+            La version interactiva del scatter plot. Zoom, hover, animaciones por frame y lineas de tendencia integradas con un parametro.
+          </p>
+          <div class="topic-meta">
+            <span>&#x23F1; Lectura: ~8 min</span>
+            <span>&#x1F4CA; Nivel: Intermedio</span>
+            <span>&#x1F4C8; Plotly 5.x</span>
+          </div>
+        </header>
+
+        <div class="tab-container" data-tab-group="px-scatter">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn" data-tab="concepto" role="tab">&#xBF;Cuando usarlo?</button>
+            <button class="tab-btn" data-tab="parametros" role="tab">Parametros</button>
+            <button class="tab-btn" data-tab="ejemplos" role="tab">Ejemplos</button>
+            <button class="tab-btn" data-tab="update" role="tab">fig.update()</button>
+            <button class="tab-btn" data-tab="ejercicio" role="tab">Ejercicio</button>
+          </div>
+
+          <!-- TAB: CUANDO USARLO -->
+          <div class="tab-panel prose" data-panel="concepto">
+            <h2>&#xBF;Cuando usar px.scatter()?</h2>
+            <p>
+              <code>px.scatter()</code> genera un scatter plot completamente interactivo: los usuarios pueden hacer zoom,
+              desplazarse, activar/desactivar series desde la leyenda y ver informacion detallada al pasar el cursor sobre cada punto.
+              Es la evolucion natural del scatter estatico cuando se necesita explorar datos o presentar resultados.
+            </p>
+
+            <h3>Casos de uso ideales</h3>
+            <table class="comparison-table">
+              <thead><tr><th>Objetivo</th><th>&#xBF;px.scatter()?</th><th>Alternativa</th></tr></thead>
+              <tbody>
+                <tr><td>Explorar correlacion entre 2 variables</td><td><span class="check">&#x2713; Ideal</span></td><td>—</td></tr>
+                <tr><td>Presentar datos con hover informativo</td><td><span class="check">&#x2713; Ideal</span></td><td>—</td></tr>
+                <tr><td>Animacion a lo largo del tiempo</td><td><span class="check">&#x2713; animation_frame</span></td><td>—</td></tr>
+                <tr><td>Trendline automatica (OLS/LOWESS)</td><td><span class="check">&#x2713; trendline=</span></td><td>—</td></tr>
+                <tr><td>Bubble chart interactivo</td><td><span class="check">&#x2713; size=</span></td><td>—</td></tr>
+                <tr><td>Publicacion en papel/PDF estatico</td><td><span class="cross">&#x2717; No ideal</span></td><td>Matplotlib</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Estructura basica</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import plotly.express as px
+import pandas as pd
+
+df = px.data.gapminder().query("year == 2007")
+
+fig = px.scatter(
+    df,
+    x="gdpPercap",
+    y="lifeExp",
+    color="continent",
+    size="pop",
+    hover_name="country",
+    title="PIB per capita vs Esperanza de vida (2007)",
+    template="plotly_dark"
+)
+
+fig.show()</code></pre>
+            </div>
+
+            <div class="info-box info-box--info">
+              <span class="info-box-icon">&#x2139;&#xFE0F;</span>
+              <span><strong>Datasets incluidos:</strong> Plotly Express incluye datasets de practica accesibles con <code>px.data.gapminder()</code>, <code>px.data.iris()</code>, <code>px.data.tips()</code> y otros. Perfectos para aprender.</span>
+            </div>
+          </div>
+
+          <!-- TAB: PARAMETROS -->
+          <div class="tab-panel" data-panel="parametros">
+            <div class="prose" style="margin-bottom:var(--sp-6);">
+              <h2>Parametros de px.scatter(data_frame, ...)</h2>
+            </div>
+            <div class="method-grid">
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">x / y</code><span class="method-badge">str | Series · requerido</span></div>
+                <p class="method-desc">Nombres de columna del DataFrame para los ejes horizontal y vertical. Aceptan tambien arrays directos.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">fig = px.scatter(df, x="precio", y="ventas")</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">color</code><span class="method-badge">str · default=None</span></div>
+                <p class="method-desc">Columna para colorear puntos. Si es categorica genera paleta discreta; si es numerica genera escala continua.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.scatter(df, x="x", y="y", color="categoria")
+px.scatter(df, x="x", y="y", color="ingreso")  # continuo</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">size</code><span class="method-badge">str · default=None</span></div>
+                <p class="method-desc">Columna numerica para escalar el tamano de cada punto (bubble chart). Usar <code>size_max</code> para limitar el tamano maximo.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.scatter(df, x="x", y="y",
+           size="poblacion", size_max=60)</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">trendline</code><span class="method-badge">str · default=None</span></div>
+                <p class="method-desc">Agrega una linea de tendencia automatica. Opciones: <code>'ols'</code> (regresion lineal), <code>'lowess'</code> (suavizado local), <code>'expanding'</code>, <code>'rolling'</code>.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.scatter(df, x="x", y="y",
+           trendline="ols")      # regresion OLS
+px.scatter(df, x="x", y="y",
+           trendline="lowess")   # suavizado local</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">marginal_x / marginal_y</code><span class="method-badge">str · default=None</span></div>
+                <p class="method-desc">Agrega una grafica marginal en el eje indicado. Opciones: <code>'histogram'</code>, <code>'box'</code>, <code>'violin'</code>, <code>'rug'</code>.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.scatter(df, x="x", y="y",
+           marginal_x="histogram",
+           marginal_y="box")</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">symbol</code><span class="method-badge">str · default=None</span></div>
+                <p class="method-desc">Columna categorica para asignar distintos simbolos de marcador a cada grupo. Combina bien con <code>color</code> para doble codificacion visual.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.scatter(df, x="x", y="y",
+           color="grupo", symbol="grupo")</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">animation_frame</code><span class="method-badge">str · default=None</span></div>
+                <p class="method-desc">Columna para animar el grafico frame a frame (ej. ano). Genera un slider y botones de reproduccion automaticamente.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.scatter(df, x="gdpPercap", y="lifeExp",
+           animation_frame="year",
+           animation_group="country")</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">hover_data / hover_name</code><span class="method-badge">list | str · default=None</span></div>
+                <p class="method-desc"><code>hover_name</code> es el titulo en negrita del tooltip. <code>hover_data</code> lista columnas adicionales que se muestran al pasar el cursor.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.scatter(df, x="x", y="y",
+           hover_name="pais",
+           hover_data=["region", "ingreso"])</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">facet_col / facet_row</code><span class="method-badge">str · default=None</span></div>
+                <p class="method-desc">Divide el grafico en subplots por los valores de la columna indicada. <code>facet_col_wrap</code> limita columnas por fila.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.scatter(df, x="x", y="y",
+           facet_col="region",
+           facet_col_wrap=3)</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">log_x / log_y</code><span class="method-badge">bool · default=False</span></div>
+                <p class="method-desc">Transforma el eje a escala logaritmica. Util cuando los datos tienen varios ordenes de magnitud (ej. PIB per capita).</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.scatter(df, x="gdpPercap", y="lifeExp",
+           log_x=True)  # eje x en log10</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">template</code><span class="method-badge">str · default='plotly'</span></div>
+                <p class="method-desc">Tema visual del grafico. Opciones: <code>'plotly'</code>, <code>'plotly_dark'</code>, <code>'plotly_white'</code>, <code>'seaborn'</code>, <code>'ggplot2'</code>, <code>'simple_white'</code>.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.scatter(df, x="x", y="y",
+           template="plotly_dark")</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">color_discrete_sequence</code><span class="method-badge">list · default=None</span></div>
+                <p class="method-desc">Lista de colores hex para series categoricas. Reemplaza la paleta por defecto. Para datos continuos usar <code>color_continuous_scale</code>.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.scatter(df, x="x", y="y", color="cat",
+           color_discrete_sequence=["#a3e635","#60a5fa","#fb923c"])</code></pre></div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- TAB: EJEMPLOS -->
+          <div class="tab-panel prose" data-panel="ejemplos">
+
+            <!-- CHART INTERACTIVO: generado con generate_charts.py -->
+            <div class="chart-plotly-block">
+              <div class="chart-plotly-header">
+                <span class="chart-plotly-badge">Plotly — Interactivo</span>
+                <span class="chart-plotly-hint">Hover · Zoom · Pan · Exportar PNG</span>
+              </div>
+              <div id="chart-01-px-scatter"></div>
+            </div>
+            <script>
+            (function(){
+              var el = document.getElementById('chart-01-px-scatter');
+              if(!el) return;
+              fetch('../../assets/charts/plotly/01_px_scatter.html')
+                .then(function(r){return r.text();})
+                .then(function(html){
+                  var d = document.createElement('div');
+                  d.innerHTML = html;
+                  d.querySelectorAll('script').forEach(function(s){
+                    var ns = document.createElement('script');
+                    if(s.src){ns.src=s.src; ns.async=false;}
+                    else{ns.textContent=s.textContent;}
+                    document.head.appendChild(ns);
+                  });
+                  d.querySelectorAll('script').forEach(function(s){s.remove();});
+                  el.appendChild(d);
+                })
+                .catch(function(){
+                  el.innerHTML='<p style="padding:1rem;color:#8a94a6;">Ejecuta generate_charts.py para ver este gráfico.</p>';
+                });
+            })();
+            </script>
+
+            <h2>Resultado interactivo</h2>
+            <p>El gráfico siguiente es 100% interactivo — hover para ver valores exactos, scroll para zoom, arrastrar para pan, y el botón de cámara exporta PNG.</p>
+            <div class="chart-plotly-block">
+              <div class="chart-plotly-header">
+                <span class="chart-plotly-badge">Plotly — Interactivo</span>
+                <span class="chart-plotly-hint">Hover · Zoom · Pan · Exportar PNG</span>
+              </div>
+              <div id="chart-px-scatter-01"></div>
+            </div>
+            <script>
+              // Carga el fragmento HTML generado por generate_charts.py
+              (function() {
+                var target = document.getElementById('chart-px-scatter-01');
+                if (!target) return;
+                fetch('../../assets/charts/plotly/01_px_scatter.html')
+                  .then(function(r){ return r.text(); })
+                  .then(function(html){
+                    var tmp = document.createElement('div');
+                    tmp.innerHTML = html;
+                    // Ejecutar scripts dentro del fragmento
+                    tmp.querySelectorAll('script').forEach(function(s){
+                      var ns = document.createElement('script');
+                      if(s.src){ ns.src = s.src; ns.async = false; }
+                      else { ns.textContent = s.textContent; }
+                      document.head.appendChild(ns);
+                    });
+                    // Insertar solo el div del gráfico (no los script tags ya ejecutados)
+                    tmp.querySelectorAll('script').forEach(function(s){ s.remove(); });
+                    target.appendChild(tmp);
+                  })
+                  .catch(function(){ target.innerHTML = '<p style="padding:1rem;color:#8a94a6;">Ejecuta generate_charts.py para generar el gráfico.</p>'; });
+              })();
+            </script>
+
+            <h2>Código que genera el gráfico</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import plotly.express as px
+
+df = px.data.gapminder().query("year == 2007")
+
+fig = px.scatter(
+    df,
+    x="gdpPercap",
+    y="lifeExp",
+    color="continent",
+    size="pop",
+    size_max=60,
+    hover_name="country",
+    hover_data={"pop": True, "gdpPercap": ":.0f"},
+    trendline="ols",
+    log_x=True,
+    labels={"gdpPercap": "PIB per capita (USD)", "lifeExp": "Esperanza de vida"},
+    title="PIB per capita vs Esperanza de vida — 2007",
+    template="plotly_dark",
+    width=900,
+    height=550
+)
+
+fig.show()</code></pre>
+            </div>
+
+            <h2>Ejemplo 2: Scatter con marginal plots</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import plotly.express as px
+
+df = px.data.tips()
+
+fig = px.scatter(
+    df,
+    x="total_bill",
+    y="tip",
+    color="sex",
+    symbol="smoker",
+    marginal_x="histogram",
+    marginal_y="box",
+    trendline="ols",
+    hover_data=["day", "time", "size"],
+    labels={"total_bill": "Cuenta total ($)", "tip": "Propina ($)"},
+    title="Cuenta vs Propina con distribuciones marginales",
+    template="plotly_white",
+    color_discrete_sequence=["#a3e635", "#60a5fa"]
+)
+
+fig.show()</code></pre>
+            </div>
+
+            <h2>Ejemplo 3: Animacion por ano</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import plotly.express as px
+
+df = px.data.gapminder()
+
+fig = px.scatter(
+    df,
+    x="gdpPercap",
+    y="lifeExp",
+    animation_frame="year",
+    animation_group="country",
+    color="continent",
+    size="pop",
+    size_max=55,
+    hover_name="country",
+    log_x=True,
+    range_x=[100, 100000],
+    range_y=[25, 90],
+    title="Evolucion mundial: PIB vs Esperanza de vida (1952-2007)",
+    template="plotly_dark"
+)
+
+fig.layout.updatemenus[0].buttons[0].args[1]["frame"]["duration"] = 500
+fig.show()</code></pre>
+            </div>
+          </div>
+
+          <!-- TAB: FIG.UPDATE -->
+          <div class="tab-panel prose" data-panel="update">
+            <h2>fig.update_traces() y fig.update_layout()</h2>
+            <p>Despues de crear el grafico con <code>px.scatter()</code>, puedes personalizar cualquier aspecto visual con los metodos <code>update_traces()</code> y <code>update_layout()</code>.</p>
+
+            <h3>update_traces() — personalizar los puntos</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import plotly.express as px
+
+df = px.data.iris()
+fig = px.scatter(df, x="sepal_width", y="sepal_length",
+                 color="species", template="plotly_dark")
+
+# Personalizar marcadores
+fig.update_traces(
+    marker=dict(
+        size=10,
+        opacity=0.8,
+        line=dict(width=1, color="white")
+    ),
+    selector=dict(mode="markers")
+)
+
+fig.show()</code></pre>
+            </div>
+
+            <h3>update_layout() — titulo, ejes, leyenda</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">fig.update_layout(
+    title=dict(
+        text="Relacion entre dimensiones del Iris",
+        font=dict(size=18),
+        x=0.5
+    ),
+    xaxis=dict(title="Ancho del sepalo (cm)", showgrid=True, gridcolor="#333"),
+    yaxis=dict(title="Largo del sepalo (cm)", showgrid=True, gridcolor="#333"),
+    legend=dict(
+        title="Especie",
+        orientation="v",
+        x=1.02,
+        y=1
+    ),
+    paper_bgcolor="#0d0f14",
+    plot_bgcolor="#13161e",
+    hovermode="closest",
+    width=800,
+    height=500
+)
+
+fig.show()</code></pre>
+            </div>
+
+            <h3>Patrones comunes para scatter</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python"># Cambiar hovertemplate personalizado
+fig.update_traces(
+    hovertemplate="<b>%{hovertext}</b><br>X: %{x:.2f}<br>Y: %{y:.2f}<extra></extra>"
+)
+
+# Agregar linea de referencia horizontal
+fig.add_hline(y=70, line_dash="dot", line_color="#fb923c",
+              annotation_text="Umbral critico")
+
+# Agregar linea de referencia vertical
+fig.add_vline(x=10000, line_dash="dash", line_color="#60a5fa",
+              annotation_text="Umbral PIB")
+
+# Cambiar color de fondo del area de ploteo
+fig.update_layout(plot_bgcolor="rgba(0,0,0,0)")</code></pre>
+            </div>
+          </div>
+
+          <!-- TAB: EJERCICIO -->
+          <div class="tab-panel" data-panel="ejercicio">
+            <div class="exercise-block">
+              <div class="exercise-header">
+                <div class="exercise-icon">&#x1F9EA;</div>
+                <h3>Ejercicio: scatter interactivo con trendline y marginales</h3>
+              </div>
+              <p>Crea un scatter plot interactivo que analice la relacion entre el precio y las ventas de productos, con una linea de tendencia OLS y distribuciones marginales en ambos ejes.</p>
+
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Codigo inicial</span></div><button class="copy-btn"></button></div>
+                <pre><code class="language-python">import plotly.express as px
+import pandas as pd
+import numpy as np
+
+np.random.seed(42)
+n = 200
+df = pd.DataFrame({
+    "precio": np.random.uniform(10, 500, n),
+    "ventas": None,  # calcula: 1000/precio + ruido
+    "categoria": np.random.choice(["A", "B", "C"], n),
+    "region": np.random.choice(["Norte", "Sur", "Este"], n),
+    "ingreso": None   # calcula: precio * ventas
+})
+df["ventas"] = 1000 / df["precio"] + np.random.randn(n) * 2
+df["ingreso"] = df["precio"] * df["ventas"]
+
+# TODO 1: Crear px.scatter con:
+#          x="precio", y="ventas", color="categoria"
+#          size="ingreso", size_max=30
+#          trendline="ols"
+# TODO 2: Agregar marginal_x="histogram" y marginal_y="box"
+# TODO 3: Agregar hover_name="region" y hover_data con ingreso
+# TODO 4: Usar template="plotly_dark"
+# TODO 5: Con update_layout: titulo centrado, ejes etiquetados
+fig = None  # reemplaza con tu codigo
+# fig.show()</code></pre>
+              </div>
+
+              <details class="solution-details">
+                <summary>Ver solucion</summary>
+                <div>
+                  <div class="code-block">
+                    <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Solucion</span></div><button class="copy-btn"></button></div>
+                    <pre><code class="language-python">import plotly.express as px
+import pandas as pd
+import numpy as np
+
+np.random.seed(42)
+n = 200
+df = pd.DataFrame({
+    "precio": np.random.uniform(10, 500, n),
+    "categoria": np.random.choice(["A", "B", "C"], n),
+    "region": np.random.choice(["Norte", "Sur", "Este"], n),
+})
+df["ventas"] = 1000 / df["precio"] + np.random.randn(n) * 2
+df["ingreso"] = df["precio"] * df["ventas"]
+
+fig = px.scatter(
+    df,
+    x="precio",
+    y="ventas",
+    color="categoria",
+    size="ingreso",
+    size_max=30,
+    trendline="ols",
+    marginal_x="histogram",
+    marginal_y="box",
+    hover_name="region",
+    hover_data={"ingreso": ":.2f", "categoria": True},
+    labels={"precio": "Precio ($)", "ventas": "Unidades vendidas"},
+    color_discrete_sequence=["#a3e635", "#60a5fa", "#fb923c"],
+    template="plotly_dark",
+    title="Precio vs Ventas por categoria",
+    width=900,
+    height=600
+)
+
+fig.update_layout(
+    title=dict(x=0.5, font=dict(size=18)),
+    legend=dict(title="Categoria", x=1.05),
+    hovermode="closest"
+)
+
+fig.update_traces(
+    marker=dict(opacity=0.75, line=dict(width=0.5, color="white")),
+    selector=dict(mode="markers")
+)
+
+fig.show()</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+        </div><!-- /tab-container -->
+
+        <nav style="display:flex;justify-content:space-between;align-items:center;padding:var(--sp-8) 0;border-top:1px solid var(--border-faint);margin-top:var(--sp-8);">
+          <a href="../../visualizacion/seaborn/10_sns_facetgrid.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            10. FacetGrid
+          </a>
+          <a href="02_px_line.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            02. px.line
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </nav>
+
+        <footer class="page-footer">
+          <span>Grow Up Data Analytics · Python para Ciencia de Datos</span>
+        </footer>
+
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../../js/progress.js"></script>
+  <script src="../../js/copy-code.js"></script>
+  <script src="../../js/navigation.js"></script>
+  <script src="../../js/tabs.js"></script>
+  <script src="../../js/theme.js"></script>
+</body>
+</html>

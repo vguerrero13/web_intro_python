@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comentarios en Python — Fundamentos · Grow Up Data Analytics</title>
+  <meta name="description" content="Aprende a documentar tu código Python con comentarios de línea, multilínea y docstrings siguiendo las buenas prácticas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/sidebar.css">
+  <link rel="stylesheet" href="../styles/code.css">
+  <link rel="stylesheet" href="../styles/animations.css">
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="app-shell" data-page="fundamentos-comentarios">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-logo-area">
+      <a href="../index.html" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="../assets/Logo.png" alt="Grow Up Data Analytics" style="height:30px;width:auto;display:block;" onerror="this.style.display='none'">
+      </a>
+    </div>
+    <button class="header-nav-toggle" id="hamburger" aria-label="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html" class="breadcrumb-item">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Fundamentos</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">01. Comentarios</span>
+    </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del curso">
+      <div class="sidebar-mobile-header">
+        <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:var(--w-semibold);color:var(--text-primary);">Grow Up <span style="color:var(--accent);">Data Analytics</span></div>
+        <button class="sidebar-mobile-close" id="sidebarClose" aria-label="Cerrar menú">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+            <nav class="sidebar-nav">
+        <div class="nav-section" data-section="fundamentos">
+          <button class="nav-section-toggle" aria-expanded="true"><span class="nav-section-number">01</span><span>Fundamentos</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="01_comentarios.html" class="nav-item active"><span class="nav-item-number">01</span>Comentarios</a></li>
+            <li><a href="02_operaciones_aritmeticas.html" class="nav-item"><span class="nav-item-number">02</span>Operaciones aritméticas</a></li>
+            <li><a href="03_variables_tipos.html" class="nav-item"><span class="nav-item-number">03</span>Variables y tipos</a></li>
+            <li><a href="04_strings_metodos.html" class="nav-item"><span class="nav-item-number">04</span>Strings — métodos</a></li>
+            <li><a href="05_listas.html" class="nav-item"><span class="nav-item-number">05</span>Listas</a></li>
+            <li><a href="06_tuplas.html" class="nav-item"><span class="nav-item-number">06</span>Tuplas</a></li>
+            <li><a href="07_sets.html" class="nav-item"><span class="nav-item-number">07</span>Sets</a></li>
+            <li><a href="08_diccionarios.html" class="nav-item"><span class="nav-item-number">08</span>Diccionarios</a></li>
+            <li><a href="09_bucles.html" class="nav-item"><span class="nav-item-number">09</span>Bucles</a></li>
+            <li><a href="10_condicionales.html" class="nav-item"><span class="nav-item-number">10</span>Condicionales</a></li>
+            <li><a href="11_funciones.html" class="nav-item"><span class="nav-item-number">11</span>Funciones</a></li>
+            <li><a href="12_dataframes_intro.html" class="nav-item"><span class="nav-item-number">12</span>DataFrames — intro</a></li>
+            <li><a href="13_numpy_algebra.html" class="nav-item"><span class="nav-item-number">13</span>NumPy y álgebra lineal</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="manipulacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">02</span><span>Manipulación</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../manipulacion/01_importacion_csv.html" class="nav-item"><span class="nav-item-number">01</span>Importar CSV</a></li>
+            <li><a href="../manipulacion/02_importacion_excel.html" class="nav-item"><span class="nav-item-number">02</span>Importar Excel</a></li>
+            <li><a href="../manipulacion/03_importacion_sql.html" class="nav-item"><span class="nav-item-number">03</span>Importar SQL</a></li>
+            <li><a href="../manipulacion/04_importacion_json.html" class="nav-item"><span class="nav-item-number">04</span>Importar JSON</a></li>
+            <li><a href="../manipulacion/05_importacion_glob.html" class="nav-item"><span class="nav-item-number">05</span>Importar con Glob</a></li>
+            <li><a href="../manipulacion/06_importacion_web.html" class="nav-item"><span class="nav-item-number">06</span>Importar de la web</a></li>
+            <li><a href="../manipulacion/07_exploracion_carga.html" class="nav-item"><span class="nav-item-number">07</span>Exploración y carga</a></li>
+            <li><a href="../manipulacion/08_filtrado_condicional.html" class="nav-item"><span class="nav-item-number">08</span>Filtrado condicional</a></li>
+            <li><a href="../manipulacion/09_transformacion_columnas.html" class="nav-item"><span class="nav-item-number">09</span>Transformación</a></li>
+            <li><a href="../manipulacion/10_agrupaciones.html" class="nav-item"><span class="nav-item-number">10</span>Agrupaciones</a></li>
+            <li><a href="../manipulacion/11_limpieza_validacion.html" class="nav-item"><span class="nav-item-number">11</span>Limpieza y validación</a></li>
+            <li><a href="../manipulacion/12_combinacion_fechas.html" class="nav-item"><span class="nav-item-number">12</span>Combinación y fechas</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="visualizacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">03</span><span>Visualización</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li class="nav-subsection-label">Matplotlib</li>
+            <li><a href="../visualizacion/matplotlib/01_line_plot.html" class="nav-item"><span class="nav-item-number">01</span>Line plot</a></li>
+            <li><a href="../visualizacion/matplotlib/02_scatter_plot.html" class="nav-item"><span class="nav-item-number">02</span>Scatter plot</a></li>
+            <li><a href="../visualizacion/matplotlib/03_bar_chart.html" class="nav-item"><span class="nav-item-number">03</span>Bar chart</a></li>
+            <li><a href="../visualizacion/matplotlib/04_histogram.html" class="nav-item"><span class="nav-item-number">04</span>Histogram</a></li>
+            <li><a href="../visualizacion/matplotlib/05_box_plot.html" class="nav-item"><span class="nav-item-number">05</span>Box plot</a></li>
+            <li><a href="../visualizacion/matplotlib/06_violin_plot.html" class="nav-item"><span class="nav-item-number">06</span>Violin plot</a></li>
+            <li><a href="../visualizacion/matplotlib/07_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>Heatmap</a></li>
+            <li><a href="../visualizacion/matplotlib/08_pie_chart.html" class="nav-item"><span class="nav-item-number">08</span>Pie chart</a></li>
+            <li><a href="../visualizacion/matplotlib/09_subplots.html" class="nav-item"><span class="nav-item-number">09</span>Subplots</a></li>
+            <li class="nav-subsection-label">Seaborn</li>
+            <li><a href="../visualizacion/seaborn/01_sns_scatterplot.html" class="nav-item"><span class="nav-item-number">01</span>sns.scatterplot</a></li>
+            <li><a href="../visualizacion/seaborn/02_sns_lineplot.html" class="nav-item"><span class="nav-item-number">02</span>sns.lineplot</a></li>
+            <li><a href="../visualizacion/seaborn/03_sns_barplot.html" class="nav-item"><span class="nav-item-number">03</span>sns.barplot</a></li>
+            <li><a href="../visualizacion/seaborn/04_sns_boxplot.html" class="nav-item"><span class="nav-item-number">04</span>sns.boxplot</a></li>
+            <li><a href="../visualizacion/seaborn/05_sns_violinplot.html" class="nav-item"><span class="nav-item-number">05</span>sns.violinplot</a></li>
+            <li><a href="../visualizacion/seaborn/06_sns_histplot.html" class="nav-item"><span class="nav-item-number">06</span>sns.histplot</a></li>
+            <li><a href="../visualizacion/seaborn/07_sns_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>sns.heatmap</a></li>
+            <li><a href="../visualizacion/seaborn/08_sns_pairplot.html" class="nav-item"><span class="nav-item-number">08</span>sns.pairplot</a></li>
+            <li><a href="../visualizacion/seaborn/09_sns_regplot.html" class="nav-item"><span class="nav-item-number">09</span>sns.regplot</a></li>
+            <li><a href="../visualizacion/seaborn/10_sns_facetgrid.html" class="nav-item"><span class="nav-item-number">10</span>sns.FacetGrid</a></li>
+            <li class="nav-subsection-label">Plotly Express</li>
+            <li><a href="../visualizacion/plotly/01_px_scatter.html" class="nav-item"><span class="nav-item-number">01</span>px.scatter</a></li>
+            <li><a href="../visualizacion/plotly/02_px_line.html" class="nav-item"><span class="nav-item-number">02</span>px.line</a></li>
+            <li><a href="../visualizacion/plotly/03_px_bar.html" class="nav-item"><span class="nav-item-number">03</span>px.bar</a></li>
+            <li><a href="../visualizacion/plotly/04_px_histogram.html" class="nav-item"><span class="nav-item-number">04</span>px.histogram</a></li>
+            <li><a href="../visualizacion/plotly/05_px_box.html" class="nav-item"><span class="nav-item-number">05</span>px.box</a></li>
+            <li><a href="../visualizacion/plotly/06_px_violin.html" class="nav-item"><span class="nav-item-number">06</span>px.violin</a></li>
+            <li><a href="../visualizacion/plotly/07_px_pie.html" class="nav-item"><span class="nav-item-number">07</span>px.pie</a></li>
+            <li><a href="../visualizacion/plotly/08_px_sunburst.html" class="nav-item"><span class="nav-item-number">08</span>px.sunburst</a></li>
+            <li><a href="../visualizacion/plotly/09_px_treemap.html" class="nav-item"><span class="nav-item-number">09</span>px.treemap</a></li>
+            <li><a href="../visualizacion/plotly/10_px_choropleth.html" class="nav-item"><span class="nav-item-number">10</span>px.choropleth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+    <main class="main-content">
+      <article class="content-wrapper">
+
+        <header class="topic-header">
+          <div class="module-tag">Módulo 1 — Fundamentos</div>
+          <h1 class="topic-title">Comentarios en Python</h1>
+          <p class="topic-description">Documenta tu código con claridad. Los comentarios mejoran la legibilidad y el mantenimiento — escribir buen código es también escribir buenos comentarios.</p>
+          <div class="topic-meta">
+            <span>⏱ Lectura: ~6 min</span>
+            <span>📘 Nivel: Básico</span>
+            <span>🐍 Python 3.x</span>
+          </div>
+        </header>
+
+        <div class="tab-container" data-tab-group="comentarios">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn" data-tab="concepto" role="tab">¿Qué es?</button>
+            <button class="tab-btn" data-tab="sintaxis" role="tab">Sintaxis</button>
+            <button class="tab-btn" data-tab="buenas" role="tab">Buenas prácticas</button>
+            <button class="tab-btn" data-tab="docstrings" role="tab">Docstrings</button>
+            <button class="tab-btn" data-tab="ejercicio" role="tab">Ejercicio</button>
+          </div>
+
+          <!-- ¿QUÉ ES? -->
+          <div class="tab-panel prose" data-panel="concepto">
+            <h2>¿Qué es un comentario?</h2>
+            <p>Un comentario es texto que Python <strong>ignora completamente</strong> al ejecutar el código. Sirve para explicar el razonamiento detrás de las decisiones, no lo que el código hace (eso ya lo dice el código mismo).</p>
+            <div class="info-box info-box--tip">
+              <span class="info-box-icon">💡</span>
+              <span>Los comentarios son para los programadores, no para Python. Escríbelos pensando en quien leerá el código mañana — probablemente tú mismo.</span>
+            </div>
+            <h3>Tipos de comentarios en Python</h3>
+            <table class="comparison-table">
+              <thead><tr><th>Tipo</th><th>Sintaxis</th><th>Uso típico</th></tr></thead>
+              <tbody>
+                <tr><td>Línea única</td><td><code># texto</code></td><td>La mayoría de comentarios</td></tr>
+                <tr><td>Inline</td><td><code>código  # nota</code></td><td>Aclarar una línea específica</td></tr>
+                <tr><td>Bloque</td><td><code># línea 1<br># línea 2</code></td><td>Explicar lógica compleja</td></tr>
+                <tr><td>Docstring</td><td><code>"""..."""</code> al inicio</td><td>Documentación formal de funciones/clases</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SINTAXIS -->
+          <div class="tab-panel prose" data-panel="sintaxis">
+            <h2>Comentarios de una línea</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># Esto es un comentario de una sola linea
+precio_unitario = 1500  # precio en colones
+
+# Varias lineas seguidas para un bloque de logica
+# El siguiente bloque filtra solo ventas activas
+# y calcula el total del mes en curso
+ventas_activas = [v for v in ventas if v["activo"]]</code></pre>
+            </div>
+
+            <h2>Comentarios multilínea (con #)</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># Esta funcion recibe una lista de ventas y:
+# 1. Filtra valores negativos o nulos
+# 2. Aplica el descuento por volumen (>10 unidades)
+# 3. Retorna el total acumulado con IVA
+def calcular_total_ventas(ventas, descuento=0.05):
+    ventas_validas = [v for v in ventas if v and v > 0]
+    subtotal = sum(ventas_validas)
+    if len(ventas_validas) > 10:
+        subtotal *= (1 - descuento)
+    return subtotal * 1.13</code></pre>
+            </div>
+
+            <h2>Triple comillas — string sin asignar</h2>
+            <div class="info-box info-box--info">
+              <span class="info-box-icon">ℹ️</span>
+              <span>Las triple comillas <code>"""..."""</code> no son comentarios reales — Python crea el string y lo descarta. Para documentación formal dentro de funciones, sí son los <strong>docstrings</strong> oficiales.</span>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">"""
+Modulo de analisis de ventas — v2.1
+Autor: equipo de data
+Requiere: pandas >= 2.0
+"""
+# Nota: este string al inicio del archivo es el docstring del modulo
+
+# Las triple comillas dentro de funciones SI son docstrings formales
+def mi_funcion():
+    """Descripcion breve de la funcion."""
+    pass</code></pre>
+            </div>
+          </div>
+
+          <!-- BUENAS PRÁCTICAS -->
+          <div class="tab-panel prose" data-panel="buenas">
+            <h2>Qué comentar y qué NO comentar</h2>
+            <div class="info-box info-box--warning">
+              <span class="info-box-icon">⚠️</span>
+              <span>El peor comentario es el que miente. Un comentario desactualizado es más dañino que no tener ninguno — da información falsa sobre el código.</span>
+            </div>
+
+            <h3>✅ Comenta el POR QUÉ, no el QUÉ</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># ❌ MAL — el codigo ya dice lo que hace
+x = x + 1  # suma 1 a x
+precio = precio * 1.13  # multiplica por 1.13
+
+# ✅ BIEN — explica el razon detrás
+x += 1  # ajuste por indice 0: el rango empieza en 1
+precio *= 1.13  # aplica IVA del 13% segun ley vigente 2024
+
+# ❌ MAL — ruido visual, no aporta nada
+# inicio del programa
+import pandas as pd  # importar pandas
+df = pd.read_csv("datos.csv")  # leer el csv
+
+# ✅ BIEN — solo cuando agrega contexto real
+# Usamos latin-1 porque el sistema legado genera archivos con esta codificacion
+df = pd.read_csv("ventas.csv", encoding="latin-1")</code></pre>
+            </div>
+
+            <h3>Código bien comentado vs mal comentado</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># ════ MAL ════════════════════════════════
+def f(l):
+    t = sum(l)      # suma
+    p = t / len(l)  # divide
+    return p        # retorna
+
+# ════ BIEN ═══════════════════════════════
+def calcular_promedio_ventas(ventas_mensuales):
+    """Calcula el promedio mensual de ventas del periodo."""
+    # Prevenimos division por cero si llega una lista vacia
+    if not ventas_mensuales:
+        return 0.0
+    total = sum(ventas_mensuales)
+    return total / len(ventas_mensuales)</code></pre>
+            </div>
+          </div>
+
+          <!-- DOCSTRINGS -->
+          <div class="tab-panel prose" data-panel="docstrings">
+            <h2>Docstrings — documentación formal</h2>
+            <p>Un docstring es un string literal al inicio de un módulo, función, clase o método. Es accesible con <code>.__doc__</code> y con <code>help()</code>, y es la base de herramientas de documentación como Sphinx.</p>
+
+            <h3>Formato Google Style (recomendado)</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">def calcular_precio_final(precio_neto, tasa_iva=0.13):
+    """
+    Calcula el precio final aplicando IVA al precio neto.
+
+    Args:
+        precio_neto (float): Precio antes de impuestos. Debe ser >= 0.
+        tasa_iva (float): Tasa del IVA como decimal. Por defecto 0.13 (13%).
+
+    Returns:
+        float: Precio final con IVA incluido.
+
+    Raises:
+        ValueError: Si precio_neto es negativo.
+
+    Example:
+        >>> calcular_precio_final(1000)
+        1130.0
+        >>> calcular_precio_final(1000, tasa_iva=0.15)
+        1150.0
+    """
+    if precio_neto < 0:
+        raise ValueError(f"precio_neto debe ser >= 0, recibido: {precio_neto}")
+    return precio_neto * (1 + tasa_iva)
+
+# Acceder al docstring
+print(calcular_precio_final.__doc__)
+help(calcular_precio_final)</code></pre>
+            </div>
+
+            <h3>Docstring de una línea (funciones simples)</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">def es_par(n):
+    """Retorna True si n es par, False si es impar."""
+    return n % 2 == 0
+
+def nombre_completo(nombre, apellido):
+    """Concatena nombre y apellido con un espacio entre ellos."""
+    return f"{nombre} {apellido}"</code></pre>
+            </div>
+          </div>
+
+          <!-- EJERCICIO -->
+          <div class="tab-panel" data-panel="ejercicio">
+            <div class="exercise-block">
+              <div class="exercise-header">
+                <div class="exercise-icon">🧪</div>
+                <h3>Ejercicio: documenta una función de análisis de ventas</h3>
+              </div>
+              <p>La siguiente función calcula estadísticas de ventas pero no tiene comentarios ni docstring. Agrega documentación apropiada siguiendo las buenas prácticas.</p>
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+                <pre><code class="language-python">def analizar_ventas(ventas, umbral_alto=5000):
+    total = sum(ventas)
+    promedio = total / len(ventas)
+    altas = [v for v in ventas if v > umbral_alto]
+    return {
+        "total": total,
+        "promedio": round(promedio, 2),
+        "ventas_altas": len(altas),
+        "porcentaje_alto": round(len(altas) / len(ventas) * 100, 1)
+    }</code></pre>
+              </div>
+              <details class="solution-details">
+                <summary>Ver solución</summary>
+                <div>
+                  <div class="code-block">
+                    <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Solución</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+                    <pre><code class="language-python">def analizar_ventas(ventas, umbral_alto=5000):
+    """
+    Analiza una lista de ventas y retorna estadisticas clave.
+
+    Args:
+        ventas (list[float]): Lista de montos de ventas individuales.
+        umbral_alto (float): Monto a partir del cual se considera "alta".
+                             Por defecto: 5000.
+
+    Returns:
+        dict: Diccionario con keys: total, promedio, ventas_altas, porcentaje_alto.
+
+    Example:
+        >>> analizar_ventas([3000, 6000, 4500, 7200, 2800])
+        {'total': 23500, 'promedio': 4700.0, 'ventas_altas': 2, 'porcentaje_alto': 40.0}
+    """
+    # Acumulamos el total usando sum() — O(n), eficiente para listas grandes
+    total = sum(ventas)
+
+    # Promedio simple: total dividido entre cantidad de registros
+    promedio = total / len(ventas)
+
+    # Filtramos ventas que superan el umbral usando list comprehension
+    altas = [v for v in ventas if v > umbral_alto]
+
+    return {
+        "total": total,
+        "promedio": round(promedio, 2),
+        "ventas_altas": len(altas),
+        # Porcentaje redondeado a 1 decimal para reportes ejecutivos
+        "porcentaje_alto": round(len(altas) / len(ventas) * 100, 1)
+    }</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <nav style="display:flex;justify-content:flex-end;align-items:center;padding:var(--sp-8) 0;border-top:1px solid var(--border-faint);margin-top:var(--sp-8);">
+          <a href="02_operaciones_aritmeticas.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            02. Operaciones aritméticas
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </nav>
+        <footer class="page-footer"><span>Grow Up Data Analytics · Python para Ciencia de Datos</span></footer>
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/copy-code.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/tabs.js"></script>
+  <script src="../js/theme.js"></script>
+</body>
+</html>

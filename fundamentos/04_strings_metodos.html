@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strings — Indexing, Slicing y Métodos · Fundamentos · Grow Up Data Analytics</title>
+  <meta name="description" content="Todo sobre cadenas de texto: indexing, slicing, inmutabilidad, raw strings, f-strings avanzados y todos los métodos de la clase str.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/sidebar.css">
+  <link rel="stylesheet" href="../styles/code.css">
+  <link rel="stylesheet" href="../styles/animations.css">
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="app-shell" data-page="fundamentos-strings">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-logo-area">
+      <a href="../index.html" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="../assets/Logo.png" alt="Grow Up Data Analytics" style="height:30px;width:auto;display:block;" onerror="this.style.display='none'">
+      </a>
+    </div>
+    <button class="header-nav-toggle" id="hamburger" aria-label="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html" class="breadcrumb-item">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Fundamentos</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">04. Strings — métodos</span>
+    </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del curso">
+      <div class="sidebar-mobile-header">
+        <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:var(--w-semibold);color:var(--text-primary);">Grow Up <span style="color:var(--accent);">Data Analytics</span></div>
+        <button class="sidebar-mobile-close" id="sidebarClose" aria-label="Cerrar menú">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+            <nav class="sidebar-nav">
+        <div class="nav-section" data-section="fundamentos">
+          <button class="nav-section-toggle" aria-expanded="true"><span class="nav-section-number">01</span><span>Fundamentos</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="01_comentarios.html" class="nav-item"><span class="nav-item-number">01</span>Comentarios</a></li>
+            <li><a href="02_operaciones_aritmeticas.html" class="nav-item"><span class="nav-item-number">02</span>Operaciones aritméticas</a></li>
+            <li><a href="03_variables_tipos.html" class="nav-item"><span class="nav-item-number">03</span>Variables y tipos</a></li>
+            <li><a href="04_strings_metodos.html" class="nav-item active"><span class="nav-item-number">04</span>Strings — métodos</a></li>
+            <li><a href="05_listas.html" class="nav-item"><span class="nav-item-number">05</span>Listas</a></li>
+            <li><a href="06_tuplas.html" class="nav-item"><span class="nav-item-number">06</span>Tuplas</a></li>
+            <li><a href="07_sets.html" class="nav-item"><span class="nav-item-number">07</span>Sets</a></li>
+            <li><a href="08_diccionarios.html" class="nav-item"><span class="nav-item-number">08</span>Diccionarios</a></li>
+            <li><a href="09_bucles.html" class="nav-item"><span class="nav-item-number">09</span>Bucles</a></li>
+            <li><a href="10_condicionales.html" class="nav-item"><span class="nav-item-number">10</span>Condicionales</a></li>
+            <li><a href="11_funciones.html" class="nav-item"><span class="nav-item-number">11</span>Funciones</a></li>
+            <li><a href="12_dataframes_intro.html" class="nav-item"><span class="nav-item-number">12</span>DataFrames — intro</a></li>
+            <li><a href="13_numpy_algebra.html" class="nav-item"><span class="nav-item-number">13</span>NumPy y álgebra lineal</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="manipulacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">02</span><span>Manipulación</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../manipulacion/01_importacion_csv.html" class="nav-item"><span class="nav-item-number">01</span>Importar CSV</a></li>
+            <li><a href="../manipulacion/02_importacion_excel.html" class="nav-item"><span class="nav-item-number">02</span>Importar Excel</a></li>
+            <li><a href="../manipulacion/03_importacion_sql.html" class="nav-item"><span class="nav-item-number">03</span>Importar SQL</a></li>
+            <li><a href="../manipulacion/04_importacion_json.html" class="nav-item"><span class="nav-item-number">04</span>Importar JSON</a></li>
+            <li><a href="../manipulacion/05_importacion_glob.html" class="nav-item"><span class="nav-item-number">05</span>Importar con Glob</a></li>
+            <li><a href="../manipulacion/06_importacion_web.html" class="nav-item"><span class="nav-item-number">06</span>Importar de la web</a></li>
+            <li><a href="../manipulacion/07_exploracion_carga.html" class="nav-item"><span class="nav-item-number">07</span>Exploración y carga</a></li>
+            <li><a href="../manipulacion/08_filtrado_condicional.html" class="nav-item"><span class="nav-item-number">08</span>Filtrado condicional</a></li>
+            <li><a href="../manipulacion/09_transformacion_columnas.html" class="nav-item"><span class="nav-item-number">09</span>Transformación</a></li>
+            <li><a href="../manipulacion/10_agrupaciones.html" class="nav-item"><span class="nav-item-number">10</span>Agrupaciones</a></li>
+            <li><a href="../manipulacion/11_limpieza_validacion.html" class="nav-item"><span class="nav-item-number">11</span>Limpieza y validación</a></li>
+            <li><a href="../manipulacion/12_combinacion_fechas.html" class="nav-item"><span class="nav-item-number">12</span>Combinación y fechas</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="visualizacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">03</span><span>Visualización</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li class="nav-subsection-label">Matplotlib</li>
+            <li><a href="../visualizacion/matplotlib/01_line_plot.html" class="nav-item"><span class="nav-item-number">01</span>Line plot</a></li>
+            <li><a href="../visualizacion/matplotlib/02_scatter_plot.html" class="nav-item"><span class="nav-item-number">02</span>Scatter plot</a></li>
+            <li><a href="../visualizacion/matplotlib/03_bar_chart.html" class="nav-item"><span class="nav-item-number">03</span>Bar chart</a></li>
+            <li><a href="../visualizacion/matplotlib/04_histogram.html" class="nav-item"><span class="nav-item-number">04</span>Histogram</a></li>
+            <li><a href="../visualizacion/matplotlib/05_box_plot.html" class="nav-item"><span class="nav-item-number">05</span>Box plot</a></li>
+            <li><a href="../visualizacion/matplotlib/06_violin_plot.html" class="nav-item"><span class="nav-item-number">06</span>Violin plot</a></li>
+            <li><a href="../visualizacion/matplotlib/07_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>Heatmap</a></li>
+            <li><a href="../visualizacion/matplotlib/08_pie_chart.html" class="nav-item"><span class="nav-item-number">08</span>Pie chart</a></li>
+            <li><a href="../visualizacion/matplotlib/09_subplots.html" class="nav-item"><span class="nav-item-number">09</span>Subplots</a></li>
+            <li class="nav-subsection-label">Seaborn</li>
+            <li><a href="../visualizacion/seaborn/01_sns_scatterplot.html" class="nav-item"><span class="nav-item-number">01</span>sns.scatterplot</a></li>
+            <li><a href="../visualizacion/seaborn/02_sns_lineplot.html" class="nav-item"><span class="nav-item-number">02</span>sns.lineplot</a></li>
+            <li><a href="../visualizacion/seaborn/03_sns_barplot.html" class="nav-item"><span class="nav-item-number">03</span>sns.barplot</a></li>
+            <li><a href="../visualizacion/seaborn/04_sns_boxplot.html" class="nav-item"><span class="nav-item-number">04</span>sns.boxplot</a></li>
+            <li><a href="../visualizacion/seaborn/05_sns_violinplot.html" class="nav-item"><span class="nav-item-number">05</span>sns.violinplot</a></li>
+            <li><a href="../visualizacion/seaborn/06_sns_histplot.html" class="nav-item"><span class="nav-item-number">06</span>sns.histplot</a></li>
+            <li><a href="../visualizacion/seaborn/07_sns_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>sns.heatmap</a></li>
+            <li><a href="../visualizacion/seaborn/08_sns_pairplot.html" class="nav-item"><span class="nav-item-number">08</span>sns.pairplot</a></li>
+            <li><a href="../visualizacion/seaborn/09_sns_regplot.html" class="nav-item"><span class="nav-item-number">09</span>sns.regplot</a></li>
+            <li><a href="../visualizacion/seaborn/10_sns_facetgrid.html" class="nav-item"><span class="nav-item-number">10</span>sns.FacetGrid</a></li>
+            <li class="nav-subsection-label">Plotly Express</li>
+            <li><a href="../visualizacion/plotly/01_px_scatter.html" class="nav-item"><span class="nav-item-number">01</span>px.scatter</a></li>
+            <li><a href="../visualizacion/plotly/02_px_line.html" class="nav-item"><span class="nav-item-number">02</span>px.line</a></li>
+            <li><a href="../visualizacion/plotly/03_px_bar.html" class="nav-item"><span class="nav-item-number">03</span>px.bar</a></li>
+            <li><a href="../visualizacion/plotly/04_px_histogram.html" class="nav-item"><span class="nav-item-number">04</span>px.histogram</a></li>
+            <li><a href="../visualizacion/plotly/05_px_box.html" class="nav-item"><span class="nav-item-number">05</span>px.box</a></li>
+            <li><a href="../visualizacion/plotly/06_px_violin.html" class="nav-item"><span class="nav-item-number">06</span>px.violin</a></li>
+            <li><a href="../visualizacion/plotly/07_px_pie.html" class="nav-item"><span class="nav-item-number">07</span>px.pie</a></li>
+            <li><a href="../visualizacion/plotly/08_px_sunburst.html" class="nav-item"><span class="nav-item-number">08</span>px.sunburst</a></li>
+            <li><a href="../visualizacion/plotly/09_px_treemap.html" class="nav-item"><span class="nav-item-number">09</span>px.treemap</a></li>
+            <li><a href="../visualizacion/plotly/10_px_choropleth.html" class="nav-item"><span class="nav-item-number">10</span>px.choropleth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+    <main class="main-content">
+      <article class="content-wrapper">
+
+        <header class="topic-header">
+          <div class="module-tag">Módulo 1 — Fundamentos</div>
+          <h1 class="topic-title">Strings — Indexing, Slicing y Métodos</h1>
+          <p class="topic-description">Todo sobre cadenas de texto: indexing, slicing, inmutabilidad, raw strings, f-strings avanzados y todos los métodos de la clase str.</p>
+          <div class="topic-meta">
+            <span>⏱ Lectura: ~14 min</span>
+            <span>📘 Nivel: Básico</span>
+            <span>🐍 Python 3.x</span>
+          </div>
+        </header>
+
+        <div class="tab-container" data-tab-group="strings">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn" data-tab="concepto" role="tab">Concepto</button>
+            <button class="tab-btn" data-tab="indexing" role="tab">Indexing/Slicing</button>
+            <button class="tab-btn" data-tab="metodos" role="tab">Métodos</button>
+            <button class="tab-btn" data-tab="formateo" role="tab">Formateo</button>
+            <button class="tab-btn" data-tab="ejercicio" role="tab">Ejercicio</button>
+          </div>
+
+          <!-- CONCEPTO -->
+          <div class="tab-panel prose" data-panel="concepto">
+            <h2>¿Qué es un string?</h2>
+            <p>Un string es una <strong>secuencia inmutable de caracteres Unicode</strong>. En Python todo texto es un objeto de tipo <code>str</code> y cada carácter ocupa una posición indexada.</p>
+
+            <div class="info-box info-box--tip">
+              <span class="info-box-icon">💡</span>
+              <span><strong>Inmutable</strong> significa que no puedes modificar un carácter en su lugar — cualquier operación que "modifique" un string devuelve un <em>nuevo</em> objeto string.</span>
+            </div>
+
+            <h3>Formas de crear un string</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># Comillas simples o dobles — equivalentes
+nombre = 'Ana'
+ciudad = "San Jose"
+
+# Triple comillas — permiten saltos de linea
+mensaje = """Hola,
+este es un texto
+multilinea."""
+
+# Raw string — ignora secuencias de escape
+ruta = r"C:\Users\datos\archivo.csv"
+
+# Bytes — para datos binarios (no es str)
+datos = b"bytes"
+
+print(type(nombre))   # &lt;class 'str'&gt;
+print(type(ruta))     # &lt;class 'str'&gt;
+print(type(datos))    # &lt;class 'bytes'&gt;</code></pre>
+            </div>
+
+            <h3>Inmutabilidad en acción</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">nombre = "Maria"
+
+# ❌ Esto lanza TypeError — los strings son inmutables
+nombre[0] = "J"
+# TypeError: 'str' object does not support item assignment
+
+# ✅ En su lugar, crea un nuevo string
+nombre = "J" + nombre[1:]
+print(nombre)  # "Jaria"</code></pre>
+            </div>
+
+            <h3>Secuencias de escape</h3>
+            <table class="comparison-table">
+              <thead><tr><th>Escape</th><th>Significado</th><th>Ejemplo</th></tr></thead>
+              <tbody>
+                <tr><td><code>\n</code></td><td>Salto de línea</td><td><code>"linea1\nlinea2"</code></td></tr>
+                <tr><td><code>\t</code></td><td>Tabulación</td><td><code>"col1\tcol2"</code></td></tr>
+                <tr><td><code>\\</code></td><td>Barra invertida literal</td><td><code>"C:\\ruta"</code></td></tr>
+                <tr><td><code>\"</code></td><td>Comilla doble</td><td><code>"dijo \"hola\""</code></td></tr>
+                <tr><td><code>\'</code></td><td>Comilla simple</td><td><code>'it\'s ok'</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- INDEXING / SLICING -->
+          <div class="tab-panel prose" data-panel="indexing">
+            <h2>Indexación</h2>
+            <p>Cada carácter en un string tiene un índice positivo (de izquierda a derecha, empezando en <code>0</code>) y uno negativo (de derecha a izquierda, empezando en <code>-1</code>).</p>
+
+            <table class="comparison-table">
+              <thead>
+                <tr><th>Carácter</th><th>P</th><th>y</th><th>t</th><th>h</th><th>o</th><th>n</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Índice +</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+                <tr><td>Índice −</td><td>-6</td><td>-5</td><td>-4</td><td>-3</td><td>-2</td><td>-1</td></tr>
+              </tbody>
+            </table>
+
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">cadena = "Python"
+
+# Acceso por indice
+print(cadena[0])   # 'P'
+print(cadena[3])   # 'h'
+print(cadena[-1])  # 'n'  (ultimo)
+print(cadena[-2])  # 'o'  (penultimo)</code></pre>
+            </div>
+
+            <h2>Slicing</h2>
+            <p>El slicing extrae una sub-cadena usando la sintaxis <code>cadena[inicio:fin:paso]</code>. El índice <code>fin</code> es <strong>exclusivo</strong>.</p>
+
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">texto = "Python es genial"
+
+# [inicio:fin]  — fin es EXCLUSIVO
+print(texto[0:4])   # 'Pyth'
+print(texto[5:])    # 's es genial'  — hasta el final
+print(texto[:4])    # 'Pyth'         — desde el inicio
+print(texto[-7:])   # 'genial'       — negativos
+print(texto[::2])   # 'Pto sgna'     — cada 2 caracteres
+print(texto[::-1])  # invertir el string completo</code></pre>
+            </div>
+
+            <h3>Caso práctico: parseo de un código de producto</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">codigo = "PRD-2024-001"
+#          012345678901
+#          0         1
+
+# Extraer partes usando slicing
+categoria = codigo[:3]    # 'PRD'
+anio      = codigo[4:8]   # '2024'
+secuencia = codigo[9:]    # '001'
+
+print(f"Categoria: {categoria}")
+print(f"Anio:      {anio}")
+print(f"Secuencia: {secuencia}")</code></pre>
+            </div>
+
+            <div class="info-box info-box--info">
+              <span class="info-box-icon">ℹ️</span>
+              <span>Si omites <code>inicio</code>, Python usa <code>0</code>. Si omites <code>fin</code>, usa <code>len(cadena)</code>. Si omites <code>paso</code>, usa <code>1</code>.</span>
+            </div>
+          </div>
+
+          <!-- MÉTODOS -->
+          <div class="tab-panel prose" data-panel="metodos">
+            <h2>Métodos de la clase str</h2>
+            <p>Python incluye más de 40 métodos en la clase <code>str</code>. Aquí están los más usados, agrupados por función.</p>
+
+            <!-- Grupo 1: Transformación -->
+            <h3>Transformación de texto</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">texto = "  hola Mundo  "
+
+# Cambio de mayusculas/minusculas
+print(texto.upper())       # '  HOLA MUNDO  '
+print(texto.lower())       # '  hola mundo  '
+print(texto.title())       # '  Hola Mundo  '
+print(texto.capitalize())  # '  hola mundo  ' (solo 1er char)
+
+# Eliminar espacios / caracteres
+print(texto.strip())       # 'hola Mundo'  (ambos lados)
+print(texto.lstrip())      # 'hola Mundo  ' (izquierda)
+print(texto.rstrip())      # '  hola Mundo' (derecha)
+
+# Reemplazar subcadenas
+frase = "el gato y el gato"
+print(frase.replace("gato", "perro"))       # reemplaza todos
+print(frase.replace("gato", "perro", 1))    # solo el primero</code></pre>
+            </div>
+
+            <!-- Grupo 2: Búsqueda -->
+            <h3>Búsqueda y verificación</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">correo = "usuario@empresa.com"
+
+# .find() — retorna -1 si no encuentra (seguro)
+print(correo.find("@"))         # 7
+print(correo.find("xyz"))       # -1
+
+# .index() — lanza ValueError si no encuentra
+print(correo.index("@"))        # 7
+# correo.index("xyz")           # ValueError!
+
+# Contar ocurrencias
+print(correo.count("."))        # 1
+
+# Verificar inicio / fin
+print(correo.startswith("usuario"))  # True
+print(correo.endswith(".com"))       # True
+
+# Operador 'in'
+print("@" in correo)                 # True
+print("gmail" in correo)             # False</code></pre>
+            </div>
+
+            <!-- Grupo 3: Split/Join -->
+            <h3>División y unión</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># .split(sep, maxsplit) — divide en lista
+csv = "Ana,Luis,Maria,Pedro"
+print(csv.split(","))          # ['Ana', 'Luis', 'Maria', 'Pedro']
+print(csv.split(",", 2))       # ['Ana', 'Luis', 'Maria,Pedro']
+
+# .join(iterable) — une con separador
+nombres = ["Ana", "Luis", "Maria"]
+print(", ".join(nombres))      # 'Ana, Luis, Maria'
+print(" | ".join(nombres))     # 'Ana | Luis | Maria'
+
+# .partition(sep) — divide en exactamente 3 partes
+resultado = "usuario@empresa.com".partition("@")
+print(resultado)  # ('usuario', '@', 'empresa.com')</code></pre>
+            </div>
+
+            <!-- Grupo 4: Validación -->
+            <h3>Validación del contenido</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># Verifican el contenido — retornan bool
+print("Python".isalpha())    # True  — solo letras
+print("12345".isdigit())     # True  — solo digitos
+print("123".isnumeric())     # True  — numeros (incluye fracciones unicode)
+print("Python3".isalnum())   # True  — letras o digitos
+print("   ".isspace())       # True  — solo espacios
+
+print("HOLA".isupper())      # True
+print("hola".islower())      # True
+print("Hola Mundo".istitle()) # True — cada palabra empieza en mayuscula</code></pre>
+            </div>
+
+            <!-- Grupo 5: Alineación -->
+            <h3>Relleno y alineación</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># .zfill(width) — rellena con ceros a la izquierda
+print("42".zfill(5))          # '00042'
+print("001".zfill(5))         # '00001'
+
+# .center / .ljust / .rjust
+print("hola".center(10))       # '   hola   '
+print("hola".center(10, "-"))  # '---hola---'
+print("hola".ljust(10, "."))   # 'hola......'
+print("hola".rjust(10, "."))   # '......hola'</code></pre>
+            </div>
+          </div>
+
+          <!-- FORMATEO -->
+          <div class="tab-panel prose" data-panel="formateo">
+            <h2>F-strings (Python 3.6+)</h2>
+            <p>Los f-strings son la forma moderna y recomendada de interpolación. Se prefijan con <code>f</code> o <code>F</code> y evalúan expresiones dentro de <code>{}</code> en tiempo de ejecución.</p>
+
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">nombre = "Ana"
+ventas = 15750.5
+tasa   = 0.1375
+
+# F-string basico
+print(f"Vendedora: {nombre}")
+
+# Expresiones dentro de llaves
+print(f"Ventas + IVA: {ventas * 1.13:.2f}")
+
+# Especificadores de formato
+print(f"Decimales:    {ventas:.2f}")        # 15750.50
+print(f"Miles:        {ventas:,.2f}")       # 15,750.50
+print(f"Porcentaje:   {tasa:.1%}")          # 13.8%
+print(f"Alineado:     {nombre:>10}")        # '       Ana'
+print(f"Alineado izq: {nombre:<10}|")       # 'Ana       |'
+print(f"Entero hex:   {255:#x}")            # 0xff</code></pre>
+            </div>
+
+            <h3>Debug con f"{x=}" (Python 3.8+)</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">x = 42
+lista = [1, 2, 3]
+
+# El signo = imprime nombre=valor automaticamente
+print(f"{x=}")       # x=42
+print(f"{lista=}")   # lista=[1, 2, 3]
+print(f"{len(lista)=}")  # len(lista)=3</code></pre>
+            </div>
+
+            <h3>Método .format() (Python 3.0+)</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># Por posicion
+print("Hola, {}. Tienes {} mensajes.".format("Ana", 5))
+
+# Por nombre (mas legible)
+print("Hola, {nombre}. Ventas: {ventas:,.0f}".format(
+    nombre="Ana", ventas=15750.5
+))
+
+# Plantillas reutilizables
+plantilla = "Producto: {producto:&lt;20} Precio: {precio:&gt;8,.2f}"
+print(plantilla.format(producto="Laptop", precio=1299.99))
+print(plantilla.format(producto="Mouse", precio=24.99))</code></pre>
+            </div>
+
+            <h3>Operador % (legacy)</h3>
+            <div class="info-box info-box--warning">
+              <span class="info-box-icon">⚠️</span>
+              <span>El operador <code>%</code> es de Python 2. Se mantiene por compatibilidad — en código nuevo usa f-strings.</span>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">nombre = "Ana"
+ventas = 15750.5
+
+# Estilo legacy — evitar en codigo nuevo
+print("Vendedora: %s, Ventas: %.2f" % (nombre, ventas))</code></pre>
+            </div>
+
+            <h3>Reporte completo con todos los estilos</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">producto   = "Laptop Pro"
+precio     = 1299.99
+descuento  = 0.15
+stock      = 42
+codigo     = "LPT"
+
+precio_final = precio * (1 - descuento)
+iva          = precio_final * 0.13
+
+separador = "=" * 40
+print(separador)
+print(f"{'REPORTE DE PRODUCTO':^40}")
+print(separador)
+print(f"{'Producto':<20} {producto:>20}")
+print(f"{'Codigo':<20} {codigo:>20}")
+print(f"{'Precio original':<20} {precio:>19,.2f}")
+print(f"{'Descuento':<20} {descuento:>19.0%}")
+print(f"{'Precio con dto':<20} {precio_final:>19,.2f}")
+print(f"{'IVA 13%':<20} {iva:>19,.2f}")
+print(f"{'Total':<20} {precio_final + iva:>19,.2f}")
+print(f"{'Stock disponible':<20} {stock:>19,} unidades")
+print(separador)</code></pre>
+            </div>
+          </div>
+
+          <!-- EJERCICIO -->
+          <div class="tab-panel" data-panel="ejercicio">
+            <div class="exercise-block">
+              <div class="exercise-header">
+                <div class="exercise-icon">🧪</div>
+                <h3>Ejercicio: limpieza y normalización de datos de clientes</h3>
+              </div>
+              <p>Tienes datos de clientes extraídos de un formulario con formato inconsistente. Tu tarea es limpiarlos y normalizarlos usando los métodos de <code>str</code>.</p>
+
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+                <pre><code class="language-python"># Datos crudos del formulario
+nombre_crudo  = "  ANA MARIA rodriguez  "
+correo_crudo  = "  ANA.RODRIGUEZ@GMAIL.COM  "
+telefono_crudo = "Tel: (506) 8888-1234"
+fecha_crudo   = "2024-03-15"
+
+# TODO: 1. Limpiar el nombre (strip + title case)
+nombre_limpio = ...
+
+# TODO: 2. Normalizar el correo (strip + lowercase)
+correo_limpio = ...
+
+# TODO: 3. Extraer solo los digitos del telefono
+# Pista: usa un loop o list comprehension con .isdigit()
+solo_digitos = ...
+
+# TODO: 4. Reformatear la fecha de YYYY-MM-DD a DD/MM/YYYY
+# Pista: usa .split("-") y luego join
+partes = fecha_crudo.split("-")
+fecha_formato = ...
+
+# TODO: 5. Construir resumen con f-string
+resumen = ...</code></pre>
+              </div>
+
+              <details class="solution-details">
+                <summary>Ver solución</summary>
+                <div>
+                  <div class="code-block">
+                    <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Solución</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+                    <pre><code class="language-python"># Datos crudos del formulario
+nombre_crudo   = "  ANA MARIA rodriguez  "
+correo_crudo   = "  ANA.RODRIGUEZ@GMAIL.COM  "
+telefono_crudo = "Tel: (506) 8888-1234"
+fecha_crudo    = "2024-03-15"
+
+# 1. Limpiar el nombre
+nombre_limpio = nombre_crudo.strip().title()
+# 'Ana Maria Rodriguez'
+
+# 2. Normalizar el correo
+correo_limpio = correo_crudo.strip().lower()
+# 'ana.rodriguez@gmail.com'
+
+# 3. Extraer solo los digitos del telefono
+solo_digitos = "".join(c for c in telefono_crudo if c.isdigit())
+# '50688881234'
+
+# 4. Reformatear la fecha de YYYY-MM-DD a DD/MM/YYYY
+anio, mes, dia = fecha_crudo.split("-")
+fecha_formato = f"{dia}/{mes}/{anio}"
+# '15/03/2024'
+
+# 5. Construir resumen con f-string
+resumen = (
+    f"Cliente:   {nombre_limpio}\n"
+    f"Correo:    {correo_limpio}\n"
+    f"Telefono:  {solo_digitos}\n"
+    f"Registro:  {fecha_formato}"
+)
+print(resumen)
+# Cliente:   Ana Maria Rodriguez
+# Correo:    ana.rodriguez@gmail.com
+# Telefono:  50688881234
+# Registro:  15/03/2024</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <nav style="display:flex;justify-content:space-between;align-items:center;padding:var(--sp-8) 0;border-top:1px solid var(--border-faint);margin-top:var(--sp-8);">
+          <a href="03_variables_tipos.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            03. Variables y tipos
+          </a>
+          <a href="05_listas.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            05. Listas
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </nav>
+        <footer class="page-footer"><span>Grow Up Data Analytics · Python para Ciencia de Datos</span></footer>
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/copy-code.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/tabs.js"></script>
+  <script src="../js/theme.js"></script>
+</body>
+</html>

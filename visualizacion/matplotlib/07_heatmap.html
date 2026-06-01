@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heatmap — Matplotlib · Grow Up Data Analytics</title>
+  <meta name="description" content="ax.imshow() para matrices — correlación, confusión, ventas por tiempo/categoría. El color codifica el valor.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+
+  <link rel="stylesheet" href="../../styles/main.css">
+  <link rel="stylesheet" href="../../styles/sidebar.css">
+  <link rel="stylesheet" href="../../styles/code.css">
+  <link rel="stylesheet" href="../../styles/animations.css">
+  <link rel="stylesheet" href="../../styles/charts.css">
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="app-shell" data-page="matplotlib-heatmap">
+
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-logo-area">
+      <a href="../../index.html" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="../../assets/Logo.png" alt="Grow Up Data Analytics"
+             style="height:30px;width:auto;display:block;"
+             onerror="this.style.display='none'">
+      </a>
+    </div>
+    <button class="header-nav-toggle" id="hamburger" aria-label="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html" class="breadcrumb-item">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Visualización</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Matplotlib</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">07. Heatmap</span>
+    </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+  </header>
+
+  <div class="app-body">
+
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del curso">
+      <div class="sidebar-mobile-header">
+        <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:var(--w-semibold);color:var(--text-primary);">Grow Up <span style="color:var(--accent);">Data Analytics</span></div>
+        <button class="sidebar-mobile-close" id="sidebarClose" aria-label="Cerrar menú">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+            <nav class="sidebar-nav">
+        <div class="nav-section collapsed" data-section="fundamentos">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">01</span><span>Fundamentos</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../../fundamentos/01_comentarios.html" class="nav-item"><span class="nav-item-number">01</span>Comentarios</a></li>
+            <li><a href="../../fundamentos/02_operaciones_aritmeticas.html" class="nav-item"><span class="nav-item-number">02</span>Operaciones aritméticas</a></li>
+            <li><a href="../../fundamentos/03_variables_tipos.html" class="nav-item"><span class="nav-item-number">03</span>Variables y tipos</a></li>
+            <li><a href="../../fundamentos/04_strings_metodos.html" class="nav-item"><span class="nav-item-number">04</span>Strings — métodos</a></li>
+            <li><a href="../../fundamentos/05_listas.html" class="nav-item"><span class="nav-item-number">05</span>Listas</a></li>
+            <li><a href="../../fundamentos/06_tuplas.html" class="nav-item"><span class="nav-item-number">06</span>Tuplas</a></li>
+            <li><a href="../../fundamentos/07_sets.html" class="nav-item"><span class="nav-item-number">07</span>Sets</a></li>
+            <li><a href="../../fundamentos/08_diccionarios.html" class="nav-item"><span class="nav-item-number">08</span>Diccionarios</a></li>
+            <li><a href="../../fundamentos/09_bucles.html" class="nav-item"><span class="nav-item-number">09</span>Bucles</a></li>
+            <li><a href="../../fundamentos/10_condicionales.html" class="nav-item"><span class="nav-item-number">10</span>Condicionales</a></li>
+            <li><a href="../../fundamentos/11_funciones.html" class="nav-item"><span class="nav-item-number">11</span>Funciones</a></li>
+            <li><a href="../../fundamentos/12_dataframes_intro.html" class="nav-item"><span class="nav-item-number">12</span>DataFrames — intro</a></li>
+            <li><a href="../../fundamentos/13_numpy_algebra.html" class="nav-item"><span class="nav-item-number">13</span>NumPy y álgebra lineal</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="manipulacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">02</span><span>Manipulación</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../../manipulacion/01_importacion_csv.html" class="nav-item"><span class="nav-item-number">01</span>Importar CSV</a></li>
+            <li><a href="../../manipulacion/02_importacion_excel.html" class="nav-item"><span class="nav-item-number">02</span>Importar Excel</a></li>
+            <li><a href="../../manipulacion/03_importacion_sql.html" class="nav-item"><span class="nav-item-number">03</span>Importar SQL</a></li>
+            <li><a href="../../manipulacion/04_importacion_json.html" class="nav-item"><span class="nav-item-number">04</span>Importar JSON</a></li>
+            <li><a href="../../manipulacion/05_importacion_glob.html" class="nav-item"><span class="nav-item-number">05</span>Importar con Glob</a></li>
+            <li><a href="../../manipulacion/06_importacion_web.html" class="nav-item"><span class="nav-item-number">06</span>Importar de la web</a></li>
+            <li><a href="../../manipulacion/07_exploracion_carga.html" class="nav-item"><span class="nav-item-number">07</span>Exploración y carga</a></li>
+            <li><a href="../../manipulacion/08_filtrado_condicional.html" class="nav-item"><span class="nav-item-number">08</span>Filtrado condicional</a></li>
+            <li><a href="../../manipulacion/09_transformacion_columnas.html" class="nav-item"><span class="nav-item-number">09</span>Transformación</a></li>
+            <li><a href="../../manipulacion/10_agrupaciones.html" class="nav-item"><span class="nav-item-number">10</span>Agrupaciones</a></li>
+            <li><a href="../../manipulacion/11_limpieza_validacion.html" class="nav-item"><span class="nav-item-number">11</span>Limpieza y validación</a></li>
+            <li><a href="../../manipulacion/12_combinacion_fechas.html" class="nav-item"><span class="nav-item-number">12</span>Combinación y fechas</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section" data-section="visualizacion">
+          <button class="nav-section-toggle" aria-expanded="true"><span class="nav-section-number">03</span><span>Visualización</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li class="nav-subsection-label">Matplotlib</li>
+            <li><a href="01_line_plot.html" class="nav-item"><span class="nav-item-number">01</span>Line plot</a></li>
+            <li><a href="02_scatter_plot.html" class="nav-item"><span class="nav-item-number">02</span>Scatter plot</a></li>
+            <li><a href="03_bar_chart.html" class="nav-item"><span class="nav-item-number">03</span>Bar chart</a></li>
+            <li><a href="04_histogram.html" class="nav-item"><span class="nav-item-number">04</span>Histogram</a></li>
+            <li><a href="05_box_plot.html" class="nav-item"><span class="nav-item-number">05</span>Box plot</a></li>
+            <li><a href="06_violin_plot.html" class="nav-item"><span class="nav-item-number">06</span>Violin plot</a></li>
+            <li><a href="07_heatmap.html" class="nav-item active"><span class="nav-item-number">07</span>Heatmap</a></li>
+            <li><a href="08_pie_chart.html" class="nav-item"><span class="nav-item-number">08</span>Pie chart</a></li>
+            <li><a href="09_subplots.html" class="nav-item"><span class="nav-item-number">09</span>Subplots</a></li>
+            <li class="nav-subsection-label">Seaborn</li>
+            <li><a href="../seaborn/01_sns_scatterplot.html" class="nav-item"><span class="nav-item-number">01</span>sns.scatterplot</a></li>
+            <li><a href="../seaborn/02_sns_lineplot.html" class="nav-item"><span class="nav-item-number">02</span>sns.lineplot</a></li>
+            <li><a href="../seaborn/03_sns_barplot.html" class="nav-item"><span class="nav-item-number">03</span>sns.barplot</a></li>
+            <li><a href="../seaborn/04_sns_boxplot.html" class="nav-item"><span class="nav-item-number">04</span>sns.boxplot</a></li>
+            <li><a href="../seaborn/05_sns_violinplot.html" class="nav-item"><span class="nav-item-number">05</span>sns.violinplot</a></li>
+            <li><a href="../seaborn/06_sns_histplot.html" class="nav-item"><span class="nav-item-number">06</span>sns.histplot</a></li>
+            <li><a href="../seaborn/07_sns_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>sns.heatmap</a></li>
+            <li><a href="../seaborn/08_sns_pairplot.html" class="nav-item"><span class="nav-item-number">08</span>sns.pairplot</a></li>
+            <li><a href="../seaborn/09_sns_regplot.html" class="nav-item"><span class="nav-item-number">09</span>sns.regplot</a></li>
+            <li><a href="../seaborn/10_sns_facetgrid.html" class="nav-item"><span class="nav-item-number">10</span>sns.FacetGrid</a></li>
+            <li class="nav-subsection-label">Plotly Express</li>
+            <li><a href="../plotly/01_px_scatter.html" class="nav-item"><span class="nav-item-number">01</span>px.scatter</a></li>
+            <li><a href="../plotly/02_px_line.html" class="nav-item"><span class="nav-item-number">02</span>px.line</a></li>
+            <li><a href="../plotly/03_px_bar.html" class="nav-item"><span class="nav-item-number">03</span>px.bar</a></li>
+            <li><a href="../plotly/04_px_histogram.html" class="nav-item"><span class="nav-item-number">04</span>px.histogram</a></li>
+            <li><a href="../plotly/05_px_box.html" class="nav-item"><span class="nav-item-number">05</span>px.box</a></li>
+            <li><a href="../plotly/06_px_violin.html" class="nav-item"><span class="nav-item-number">06</span>px.violin</a></li>
+            <li><a href="../plotly/07_px_pie.html" class="nav-item"><span class="nav-item-number">07</span>px.pie</a></li>
+            <li><a href="../plotly/08_px_sunburst.html" class="nav-item"><span class="nav-item-number">08</span>px.sunburst</a></li>
+            <li><a href="../plotly/09_px_treemap.html" class="nav-item"><span class="nav-item-number">09</span>px.treemap</a></li>
+            <li><a href="../plotly/10_px_choropleth.html" class="nav-item"><span class="nav-item-number">10</span>px.choropleth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+    <main class="main-content">
+      <article class="content-wrapper">
+
+        <header class="topic-header">
+          <div class="module-tag">Módulo 3 — Visualización · Matplotlib</div>
+          <h1 class="topic-title">Heatmap — Mapa de Calor</h1>
+          <p class="topic-description">
+            <code>ax.imshow()</code> para matrices — correlación, confusión, ventas por tiempo/categoría.
+            El color codifica el valor numérico de cada celda.
+          </p>
+          <div class="topic-meta">
+            <span>⏱ Lectura: ~9 min</span>
+            <span>📊 Nivel: Básico–Intermedio</span>
+            <span>📉 Matplotlib 3.x</span>
+          </div>
+        </header>
+
+        <div class="tab-container" data-tab-group="heatmap">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn" data-tab="concepto" role="tab">¿Cuándo usarlo?</button>
+            <button class="tab-btn" data-tab="parametros" role="tab">Parámetros</button>
+            <button class="tab-btn" data-tab="ejemplos" role="tab">Ejemplos</button>
+            <button class="tab-btn" data-tab="variantes" role="tab">Variantes</button>
+            <button class="tab-btn" data-tab="ejercicio" role="tab">Ejercicio</button>
+          </div>
+
+          <!-- ── TAB: CUÁNDO USARLO ── -->
+          <div class="tab-panel prose" data-panel="concepto">
+            <h2>¿Cuándo usar un Heatmap?</h2>
+            <p>
+              Un heatmap (mapa de calor) representa una matriz 2D donde el color de cada celda codifica
+              su valor numérico. Es especialmente útil para visualizar relaciones entre múltiples variables
+              o patrones en datos tabulares.
+            </p>
+
+            <h3>Casos de uso principales</h3>
+            <table class="comparison-table">
+              <thead><tr><th>Caso</th><th>Descripción</th><th>Colormap recomendado</th></tr></thead>
+              <tbody>
+                <tr><td>Matriz de correlación</td><td>Correlación entre variables numéricas (-1 a 1)</td><td><code>RdBu_r</code>, <code>coolwarm</code></td></tr>
+                <tr><td>Ventas por tiempo x categoría</td><td>Tabla de doble entrada con valores absolutos</td><td><code>YlOrRd</code>, <code>Blues</code></td></tr>
+                <tr><td>Matriz de confusión</td><td>Predicciones vs. valores reales en clasificación</td><td><code>Blues</code>, <code>Greens</code></td></tr>
+                <tr><td>Actividad por día/hora</td><td>Patrones temporales (GitHub contributions style)</td><td><code>YlGn</code>, <code>plasma</code></td></tr>
+              </tbody>
+            </table>
+
+            <div class="info-box info-box--info">
+              <span class="info-box-icon">ℹ️</span>
+              <span><strong>Consejo:</strong> para matrices de correlación usa colormaps <em>divergentes</em> centrados en 0 (<code>RdBu_r</code>). Para datos que solo crecen en una dirección usa colormaps <em>secuenciales</em> (<code>Blues</code>, <code>YlOrRd</code>).</span>
+            </div>
+          </div>
+
+          <!-- ── TAB: PARÁMETROS ── -->
+          <div class="tab-panel" data-panel="parametros">
+            <div class="prose" style="margin-bottom:var(--sp-6);">
+              <h2>Parámetros de ax.imshow(X, ...)</h2>
+            </div>
+            <div class="method-grid">
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">X</code><span class="method-badge">2D array · requerido</span></div>
+                <p class="method-desc">Matriz de datos a visualizar. Cada celda <code>[i, j]</code> se representa como un cuadrado coloreado en la posición fila i, columna j.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">import numpy as np
+matriz = np.random.rand(5, 5)
+ax.imshow(matriz)</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">cmap</code><span class="method-badge">str | Colormap · default="viridis"</span></div>
+                <p class="method-desc">Mapa de color. Divergentes para datos con positivo/negativo, secuenciales para datos que van de 0 a un máximo.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">ax.imshow(corr, cmap="RdBu_r")     # divergente
+ax.imshow(ventas, cmap="YlOrRd")   # secuencial
+ax.imshow(conf, cmap="Blues")      # confusion matrix</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">vmin / vmax</code><span class="method-badge">float · default=None</span></div>
+                <p class="method-desc">Anclan los extremos del colormap. Para correlaciones: <code>vmin=-1, vmax=1</code>. Garantizan que el centro del colormap esté en 0.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">ax.imshow(corr, cmap="RdBu_r",
+          vmin=-1, vmax=1)</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">aspect</code><span class="method-badge">str | float · default="equal"</span></div>
+                <p class="method-desc"><code>"equal"</code> mantiene celdas cuadradas. <code>"auto"</code> estira el heatmap para llenar la figura — útil para matrices no cuadradas.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">ax.imshow(ventas_12x5, aspect="auto")  # no cuadrada</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">interpolation</code><span class="method-badge">str · default="antialiased"</span></div>
+                <p class="method-desc">Método de interpolación visual. Usar <code>"nearest"</code> para heatmaps de datos discretos (sin suavizado).</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">ax.imshow(matriz, interpolation="nearest")</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">Anotaciones con ax.text()</code><span class="method-badge">loop sobre celdas</span></div>
+                <p class="method-desc">Para mostrar el valor numérico dentro de cada celda, itera sobre la matriz con dos bucles y llama a <code>ax.text(j, i, valor)</code>.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">for i in range(n_filas):
+    for j in range(n_cols):
+        val = matriz[i, j]
+        color = "white" if abs(val) > umbral else "#8a94a6"
+        ax.text(j, i, f"{val:.2f}",
+                ha="center", va="center",
+                fontsize=9, color=color)</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">plt.colorbar(im, ax=ax)</code><span class="method-badge">colorbar separado</span></div>
+                <p class="method-desc">Añade una barra de color que explica la escala. Devuelve un objeto <code>Colorbar</code> para personalizar etiqueta y colores.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">im = ax.imshow(corr, cmap="RdBu_r")
+cbar = plt.colorbar(im, ax=ax)
+cbar.set_label("Correlacion", color="white")
+cbar.ax.yaxis.set_tick_params(color="white")
+plt.setp(cbar.ax.yaxis.get_ticklabels(), color="white")</code></pre></div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ── TAB: EJEMPLOS ── -->
+          <div class="tab-panel prose" data-panel="ejemplos">
+
+            <!-- CHART: generado con generate_charts.py -->
+            <div class="chart-img-block">
+              <img src="../../assets/charts/matplotlib/07_heatmap.png"
+                   alt="Gráfico generado con Matplotlib · Python"
+                   loading="lazy">
+              <div class="chart-img-caption">Generado con Matplotlib · Python</div>
+            </div>
+
+            <h2>Ejemplo 1: Matriz de correlación</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+np.random.seed(42)
+df = pd.DataFrame({
+    "ventas":    np.random.randn(100),
+    "precio":    np.random.randn(100),
+    "stock":     np.random.randn(100),
+    "descuento": np.random.randn(100),
+    "margen":    np.random.randn(100)
+})
+# Añadir correlaciones artificiales
+df["margen"]    = df["ventas"] * 0.6 + np.random.randn(100) * 0.4
+df["descuento"] = -df["ventas"] * 0.3 + np.random.randn(100) * 0.5
+
+corr = df.corr()
+
+fig, ax = plt.subplots(figsize=(7, 6))
+fig.patch.set_facecolor("#0d1117")
+ax.set_facecolor("#13161e")
+
+im = ax.imshow(corr, cmap="RdBu_r", vmin=-1, vmax=1, aspect="auto")
+cbar = plt.colorbar(im, ax=ax)
+cbar.set_label("Correlacion", color="white")
+cbar.ax.yaxis.set_tick_params(color="white")
+plt.setp(cbar.ax.yaxis.get_ticklabels(), color="white")
+
+ax.set_xticks(range(len(corr.columns)))
+ax.set_yticks(range(len(corr.columns)))
+ax.set_xticklabels(corr.columns, rotation=45, ha="right", color="#8a94a6")
+ax.set_yticklabels(corr.columns, color="#8a94a6")
+
+for i in range(len(corr)):
+    for j in range(len(corr.columns)):
+        ax.text(j, i, f"{corr.iloc[i,j]:.2f}",
+                ha="center", va="center", fontsize=9,
+                color="white" if abs(corr.iloc[i,j]) > 0.5 else "#8a94a6")
+
+ax.set_title("Matriz de correlacion", fontsize=13, fontweight="bold", color="white")
+for spine in ax.spines.values(): spine.set_edgecolor("#1e2232")
+plt.tight_layout()
+plt.show()</code></pre>
+            </div>
+
+            <h2>Ejemplo 2: Ventas por mes y categoría de producto</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+np.random.seed(42)
+meses      = ["Ene","Feb","Mar","Abr","May","Jun",
+              "Jul","Ago","Sep","Oct","Nov","Dic"]
+categorias = ["Electronica", "Ropa", "Hogar", "Alimentos"]
+
+# Simular ventas con tendencia estacional
+base = np.array([[120, 95, 140, 160],
+                 [110, 90, 130, 155],
+                 [115, 85, 125, 145],
+                 [108, 82, 118, 148],
+                 [125, 95, 132, 158],
+                 [135, 102, 145, 165],
+                 [150, 115, 160, 175],
+                 [145, 112, 155, 172],
+                 [138, 105, 148, 168],
+                 [155, 125, 175, 185],
+                 [180, 150, 210, 195],
+                 [220, 195, 260, 210]])
+ventas = base + np.random.randint(-10, 10, base.shape)
+
+fig, ax = plt.subplots(figsize=(10, 6))
+fig.patch.set_facecolor("#0d1117")
+ax.set_facecolor("#13161e")
+
+im = ax.imshow(ventas, cmap="YlOrRd", aspect="auto",
+               interpolation="nearest")
+
+cbar = plt.colorbar(im, ax=ax)
+cbar.set_label("Ventas (unidades)", color="white")
+cbar.ax.yaxis.set_tick_params(color="white")
+plt.setp(cbar.ax.yaxis.get_ticklabels(), color="white")
+
+ax.set_xticks(range(len(categorias)))
+ax.set_yticks(range(len(meses)))
+ax.set_xticklabels(categorias, color="#8a94a6", fontsize=10)
+ax.set_yticklabels(meses, color="#8a94a6", fontsize=9)
+
+# Anotaciones con valor en cada celda
+vmax = ventas.max()
+for i in range(len(meses)):
+    for j in range(len(categorias)):
+        ax.text(j, i, str(ventas[i, j]),
+                ha="center", va="center", fontsize=8,
+                color="white" if ventas[i,j] > vmax * 0.6 else "#333")
+
+ax.set_title("Ventas mensuales por categoria de producto",
+             fontsize=13, fontweight="bold", color="white", pad=12)
+for spine in ax.spines.values(): spine.set_edgecolor("#1e2232")
+plt.tight_layout()
+plt.show()</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: VARIANTES ── -->
+          <div class="tab-panel prose" data-panel="variantes">
+            <h2>Variantes del Heatmap</h2>
+
+            <h3>Triángulo superior enmascarado (sin duplicados)</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+np.random.seed(42)
+df = pd.DataFrame(np.random.randn(100, 5),
+                  columns=["A","B","C","D","E"])
+corr = df.corr()
+
+# Máscara del triángulo superior
+mask = np.triu(np.ones_like(corr, dtype=bool), k=1)
+corr_masked = corr.copy()
+corr_masked[mask] = np.nan  # celdas NaN = sin color
+
+fig, ax = plt.subplots(figsize=(6, 6))
+fig.patch.set_facecolor("#0d1117")
+ax.set_facecolor("#13161e")
+
+# Colormap con NaN transparentes
+cmap = plt.colormaps["RdBu_r"].with_extremes(bad="#13161e")
+im = ax.imshow(corr_masked, cmap=cmap, vmin=-1, vmax=1,
+               aspect="equal", interpolation="nearest")
+
+plt.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
+ax.set_xticks(range(5))
+ax.set_yticks(range(5))
+ax.set_xticklabels(corr.columns, color="#8a94a6", rotation=45, ha="right")
+ax.set_yticklabels(corr.columns, color="#8a94a6")
+
+for i in range(5):
+    for j in range(i+1):
+        ax.text(j, i, f"{corr.iloc[i,j]:.2f}",
+                ha="center", va="center", fontsize=10,
+                color="white" if abs(corr.iloc[i,j]) > 0.4 else "#8a94a6")
+
+ax.set_title("Correlacion — triangulo inferior",
+             fontsize=13, fontweight="bold", color="white")
+for spine in ax.spines.values(): spine.set_edgecolor("#1e2232")
+plt.tight_layout()
+plt.show()</code></pre>
+            </div>
+
+            <h3>Matriz de confusión anotada</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# Matriz de confusion de un modelo de clasificacion
+conf_matrix = np.array([[85,  5,  2,  8],
+                         [ 4, 90,  3,  3],
+                         [ 6,  2, 78, 14],
+                         [ 3,  4,  7, 86]])
+clases = ["Bajo", "Medio", "Alto", "Premium"]
+
+fig, ax = plt.subplots(figsize=(7, 6))
+fig.patch.set_facecolor("#0d1117")
+ax.set_facecolor("#13161e")
+
+im = ax.imshow(conf_matrix, cmap="Blues", interpolation="nearest")
+cbar = plt.colorbar(im, ax=ax)
+cbar.set_label("Conteo", color="white")
+cbar.ax.yaxis.set_tick_params(color="white")
+plt.setp(cbar.ax.yaxis.get_ticklabels(), color="white")
+
+ax.set_xticks(range(4))
+ax.set_yticks(range(4))
+ax.set_xticklabels(clases, color="#8a94a6")
+ax.set_yticklabels(clases, color="#8a94a6")
+ax.set_xlabel("Prediccion", color="#8a94a6", fontsize=11)
+ax.set_ylabel("Real", color="#8a94a6", fontsize=11)
+
+thresh = conf_matrix.max() / 2
+for i in range(4):
+    for j in range(4):
+        ax.text(j, i, conf_matrix[i, j],
+                ha="center", va="center",
+                color="white" if conf_matrix[i,j] < thresh else "#0d1117",
+                fontsize=12, fontweight="bold")
+
+ax.set_title("Matriz de confusion — clasificacion de clientes",
+             fontsize=12, fontweight="bold", color="white", pad=12)
+for spine in ax.spines.values(): spine.set_edgecolor("#1e2232")
+plt.tight_layout()
+plt.show()</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: EJERCICIO ── -->
+          <div class="tab-panel" data-panel="ejercicio">
+            <div class="exercise-block">
+              <div class="exercise-header">
+                <div class="exercise-icon">🧪</div>
+                <h3>Ejercicio: heatmap de ventas mes × producto</h3>
+              </div>
+              <p>Crea un heatmap que muestre las ventas mensuales (12 meses × 5 productos). Identifica la combinación mes-producto con mayores y menores ventas.</p>
+
+              <ul>
+                <li>Genera la matriz 12×5 con <code>np.random</code> y añade estacionalidad (Q4 más alto)</li>
+                <li>Usa <code>ax.imshow()</code> con colormap <code>"YlOrRd"</code></li>
+                <li>Añade anotaciones de valor en cada celda</li>
+                <li>Agrega colorbar con etiqueta</li>
+                <li>Marca con asterisco la celda de mayor venta</li>
+              </ul>
+
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span></div><button class="copy-btn"></button></div>
+                <pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+np.random.seed(2024)
+meses    = ["Ene","Feb","Mar","Abr","May","Jun",
+            "Jul","Ago","Sep","Oct","Nov","Dic"]
+productos = ["Prod A", "Prod B", "Prod C", "Prod D", "Prod E"]
+
+# Ventas base con estacionalidad: Q4 (Oct-Dic) mayor
+ventas = np.random.randint(80, 150, (12, 5))
+ventas[9:12, :] += np.random.randint(50, 100, (3, 5))  # Q4 boost
+
+fig, ax = plt.subplots(figsize=(10, 7))
+fig.patch.set_facecolor("#0d1117")
+ax.set_facecolor("#13161e")
+
+# TODO 1: Usar ax.imshow() con cmap="YlOrRd"
+# TODO 2: Configurar ticks con meses y productos
+# TODO 3: Añadir anotaciones numéricas en cada celda
+# TODO 4: Añadir colorbar con label "Ventas (unidades)"
+# TODO 5: Marcar la celda con mayor venta (asterisco o borde)</code></pre>
+              </div>
+
+              <details class="solution-details">
+                <summary>Ver solución</summary>
+                <div>
+                  <div class="code-block">
+                    <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Solución</span></div><button class="copy-btn"></button></div>
+                    <pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch
+
+np.random.seed(2024)
+meses    = ["Ene","Feb","Mar","Abr","May","Jun",
+            "Jul","Ago","Sep","Oct","Nov","Dic"]
+productos = ["Prod A", "Prod B", "Prod C", "Prod D", "Prod E"]
+
+ventas = np.random.randint(80, 150, (12, 5))
+ventas[9:12, :] += np.random.randint(50, 100, (3, 5))
+
+fig, ax = plt.subplots(figsize=(10, 7))
+fig.patch.set_facecolor("#0d1117")
+ax.set_facecolor("#13161e")
+
+# 1. Heatmap
+im = ax.imshow(ventas, cmap="YlOrRd", aspect="auto",
+               interpolation="nearest")
+
+# 2. Ticks
+ax.set_xticks(range(len(productos)))
+ax.set_yticks(range(len(meses)))
+ax.set_xticklabels(productos, color="#8a94a6", fontsize=10)
+ax.set_yticklabels(meses, color="#8a94a6", fontsize=9)
+
+# 3. Anotaciones
+vmax = ventas.max()
+for i in range(12):
+    for j in range(5):
+        ax.text(j, i, str(ventas[i, j]),
+                ha="center", va="center", fontsize=9,
+                color="white" if ventas[i,j] > vmax * 0.65 else "#333")
+
+# 4. Colorbar
+cbar = plt.colorbar(im, ax=ax)
+cbar.set_label("Ventas (unidades)", color="white")
+cbar.ax.yaxis.set_tick_params(color="white")
+plt.setp(cbar.ax.yaxis.get_ticklabels(), color="white")
+
+# 5. Marcar mayor venta
+idx = np.unravel_index(ventas.argmax(), ventas.shape)
+ax.text(idx[1], idx[0], "★",
+        ha="center", va="center", fontsize=18,
+        color="white", fontweight="bold")
+rect = plt.Rectangle((idx[1]-0.5, idx[0]-0.5), 1, 1,
+                      fill=False, edgecolor="#00c8c0", linewidth=2)
+ax.add_patch(rect)
+
+ax.set_title("Ventas mensuales por producto — max destacado con ★",
+             fontsize=13, fontweight="bold", color="white", pad=12)
+for spine in ax.spines.values(): spine.set_edgecolor("#1e2232")
+plt.tight_layout()
+plt.show()</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+        </div><!-- /tab-container -->
+
+        <nav style="display:flex;justify-content:space-between;align-items:center;padding:var(--sp-8) 0;border-top:1px solid var(--border-faint);margin-top:var(--sp-8);">
+          <a href="06_violin_plot.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            06. Violin plot
+          </a>
+          <a href="08_pie_chart.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            08. Pie chart
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </nav>
+
+        <footer class="page-footer">
+          <span>Grow Up Data Analytics · Python para Ciencia de Datos</span>
+        </footer>
+
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../../js/progress.js"></script>
+  <script src="../../js/copy-code.js"></script>
+  <script src="../../js/navigation.js"></script>
+  <script src="../../js/tabs.js"></script>
+  <script src="../../js/theme.js"></script>
+</body>
+</html>

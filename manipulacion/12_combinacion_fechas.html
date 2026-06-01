@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Combinación de DataFrames y Manejo de Fechas — Manipulación · Grow Up Data Analytics</title>
+  <meta name="description" content="pd.merge() para JOINs tipo SQL, pd.concat() para apilar datos, y el accessor .dt para todo el análisis de series temporales.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/sidebar.css">
+  <link rel="stylesheet" href="../styles/code.css">
+  <link rel="stylesheet" href="../styles/animations.css">
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="app-shell" data-page="manipulacion-fechas">
+
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-logo-area">
+      <a href="../index.html" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="../assets/Logo.png" alt="Grow Up Data Analytics"
+             style="height:30px;width:auto;display:block;"
+             onerror="this.style.display='none'">
+      </a>
+    </div>
+    <button class="header-nav-toggle" id="hamburger" aria-label="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html" class="breadcrumb-item">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Manipulación</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">12. Combinación y fechas</span>
+    </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+  </header>
+
+  <div class="app-body">
+
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del curso">
+      <div class="sidebar-mobile-header">
+        <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:var(--w-semibold);color:var(--text-primary);">Grow Up <span style="color:var(--accent);">Data Analytics</span></div>
+        <button class="sidebar-mobile-close" id="sidebarClose" aria-label="Cerrar menú">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+            <nav class="sidebar-nav">
+        <div class="nav-section collapsed" data-section="fundamentos">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">01</span><span>Fundamentos</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../fundamentos/01_comentarios.html" class="nav-item"><span class="nav-item-number">01</span>Comentarios</a></li>
+            <li><a href="../fundamentos/02_operaciones_aritmeticas.html" class="nav-item"><span class="nav-item-number">02</span>Operaciones aritméticas</a></li>
+            <li><a href="../fundamentos/03_variables_tipos.html" class="nav-item"><span class="nav-item-number">03</span>Variables y tipos</a></li>
+            <li><a href="../fundamentos/04_strings_metodos.html" class="nav-item"><span class="nav-item-number">04</span>Strings — métodos</a></li>
+            <li><a href="../fundamentos/05_listas.html" class="nav-item"><span class="nav-item-number">05</span>Listas</a></li>
+            <li><a href="../fundamentos/06_tuplas.html" class="nav-item"><span class="nav-item-number">06</span>Tuplas</a></li>
+            <li><a href="../fundamentos/07_sets.html" class="nav-item"><span class="nav-item-number">07</span>Sets</a></li>
+            <li><a href="../fundamentos/08_diccionarios.html" class="nav-item"><span class="nav-item-number">08</span>Diccionarios</a></li>
+            <li><a href="../fundamentos/09_bucles.html" class="nav-item"><span class="nav-item-number">09</span>Bucles</a></li>
+            <li><a href="../fundamentos/10_condicionales.html" class="nav-item"><span class="nav-item-number">10</span>Condicionales</a></li>
+            <li><a href="../fundamentos/11_funciones.html" class="nav-item"><span class="nav-item-number">11</span>Funciones</a></li>
+            <li><a href="../fundamentos/12_dataframes_intro.html" class="nav-item"><span class="nav-item-number">12</span>DataFrames — intro</a></li>
+            <li><a href="../fundamentos/13_numpy_algebra.html" class="nav-item"><span class="nav-item-number">13</span>NumPy y álgebra lineal</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section" data-section="manipulacion">
+          <button class="nav-section-toggle" aria-expanded="true"><span class="nav-section-number">02</span><span>Manipulación</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="01_importacion_csv.html" class="nav-item"><span class="nav-item-number">01</span>Importar CSV</a></li>
+            <li><a href="02_importacion_excel.html" class="nav-item"><span class="nav-item-number">02</span>Importar Excel</a></li>
+            <li><a href="03_importacion_sql.html" class="nav-item"><span class="nav-item-number">03</span>Importar SQL</a></li>
+            <li><a href="04_importacion_json.html" class="nav-item"><span class="nav-item-number">04</span>Importar JSON</a></li>
+            <li><a href="05_importacion_glob.html" class="nav-item"><span class="nav-item-number">05</span>Importar con Glob</a></li>
+            <li><a href="06_importacion_web.html" class="nav-item"><span class="nav-item-number">06</span>Importar de la web</a></li>
+            <li><a href="07_exploracion_carga.html" class="nav-item"><span class="nav-item-number">07</span>Exploración y carga</a></li>
+            <li><a href="08_filtrado_condicional.html" class="nav-item"><span class="nav-item-number">08</span>Filtrado condicional</a></li>
+            <li><a href="09_transformacion_columnas.html" class="nav-item"><span class="nav-item-number">09</span>Transformación</a></li>
+            <li><a href="10_agrupaciones.html" class="nav-item"><span class="nav-item-number">10</span>Agrupaciones</a></li>
+            <li><a href="11_limpieza_validacion.html" class="nav-item"><span class="nav-item-number">11</span>Limpieza y validación</a></li>
+            <li><a href="12_combinacion_fechas.html" class="nav-item active"><span class="nav-item-number">12</span>Combinación y fechas</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="visualizacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">03</span><span>Visualización</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li class="nav-subsection-label">Matplotlib</li>
+            <li><a href="../visualizacion/matplotlib/01_line_plot.html" class="nav-item"><span class="nav-item-number">01</span>Line plot</a></li>
+            <li><a href="../visualizacion/matplotlib/02_scatter_plot.html" class="nav-item"><span class="nav-item-number">02</span>Scatter plot</a></li>
+            <li><a href="../visualizacion/matplotlib/03_bar_chart.html" class="nav-item"><span class="nav-item-number">03</span>Bar chart</a></li>
+            <li><a href="../visualizacion/matplotlib/04_histogram.html" class="nav-item"><span class="nav-item-number">04</span>Histogram</a></li>
+            <li><a href="../visualizacion/matplotlib/05_box_plot.html" class="nav-item"><span class="nav-item-number">05</span>Box plot</a></li>
+            <li><a href="../visualizacion/matplotlib/06_violin_plot.html" class="nav-item"><span class="nav-item-number">06</span>Violin plot</a></li>
+            <li><a href="../visualizacion/matplotlib/07_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>Heatmap</a></li>
+            <li><a href="../visualizacion/matplotlib/08_pie_chart.html" class="nav-item"><span class="nav-item-number">08</span>Pie chart</a></li>
+            <li><a href="../visualizacion/matplotlib/09_subplots.html" class="nav-item"><span class="nav-item-number">09</span>Subplots</a></li>
+            <li class="nav-subsection-label">Seaborn</li>
+            <li><a href="../visualizacion/seaborn/01_sns_scatterplot.html" class="nav-item"><span class="nav-item-number">01</span>sns.scatterplot</a></li>
+            <li><a href="../visualizacion/seaborn/02_sns_lineplot.html" class="nav-item"><span class="nav-item-number">02</span>sns.lineplot</a></li>
+            <li><a href="../visualizacion/seaborn/03_sns_barplot.html" class="nav-item"><span class="nav-item-number">03</span>sns.barplot</a></li>
+            <li><a href="../visualizacion/seaborn/04_sns_boxplot.html" class="nav-item"><span class="nav-item-number">04</span>sns.boxplot</a></li>
+            <li><a href="../visualizacion/seaborn/05_sns_violinplot.html" class="nav-item"><span class="nav-item-number">05</span>sns.violinplot</a></li>
+            <li><a href="../visualizacion/seaborn/06_sns_histplot.html" class="nav-item"><span class="nav-item-number">06</span>sns.histplot</a></li>
+            <li><a href="../visualizacion/seaborn/07_sns_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>sns.heatmap</a></li>
+            <li><a href="../visualizacion/seaborn/08_sns_pairplot.html" class="nav-item"><span class="nav-item-number">08</span>sns.pairplot</a></li>
+            <li><a href="../visualizacion/seaborn/09_sns_regplot.html" class="nav-item"><span class="nav-item-number">09</span>sns.regplot</a></li>
+            <li><a href="../visualizacion/seaborn/10_sns_facetgrid.html" class="nav-item"><span class="nav-item-number">10</span>sns.FacetGrid</a></li>
+            <li class="nav-subsection-label">Plotly Express</li>
+            <li><a href="../visualizacion/plotly/01_px_scatter.html" class="nav-item"><span class="nav-item-number">01</span>px.scatter</a></li>
+            <li><a href="../visualizacion/plotly/02_px_line.html" class="nav-item"><span class="nav-item-number">02</span>px.line</a></li>
+            <li><a href="../visualizacion/plotly/03_px_bar.html" class="nav-item"><span class="nav-item-number">03</span>px.bar</a></li>
+            <li><a href="../visualizacion/plotly/04_px_histogram.html" class="nav-item"><span class="nav-item-number">04</span>px.histogram</a></li>
+            <li><a href="../visualizacion/plotly/05_px_box.html" class="nav-item"><span class="nav-item-number">05</span>px.box</a></li>
+            <li><a href="../visualizacion/plotly/06_px_violin.html" class="nav-item"><span class="nav-item-number">06</span>px.violin</a></li>
+            <li><a href="../visualizacion/plotly/07_px_pie.html" class="nav-item"><span class="nav-item-number">07</span>px.pie</a></li>
+            <li><a href="../visualizacion/plotly/08_px_sunburst.html" class="nav-item"><span class="nav-item-number">08</span>px.sunburst</a></li>
+            <li><a href="../visualizacion/plotly/09_px_treemap.html" class="nav-item"><span class="nav-item-number">09</span>px.treemap</a></li>
+            <li><a href="../visualizacion/plotly/10_px_choropleth.html" class="nav-item"><span class="nav-item-number">10</span>px.choropleth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+    <main class="main-content">
+      <article class="content-wrapper">
+
+        <header class="topic-header">
+          <div class="module-tag">Módulo 2 — Manipulación de datos</div>
+          <h1 class="topic-title">Combinación de DataFrames y Manejo de Fechas</h1>
+          <p class="topic-description">
+            <code>pd.merge()</code> para JOINs tipo SQL, <code>pd.concat()</code> para apilar datos,
+            y el accessor <code>.dt</code> para todo el análisis de series temporales.
+          </p>
+          <div class="topic-meta">
+            <span>⏱ Lectura: ~14 min</span>
+            <span>📗 Nivel: Intermedio</span>
+            <span>🐼 pandas 2.x</span>
+          </div>
+        </header>
+
+        <div class="tab-container" data-tab-group="fechas">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn" data-tab="merge" role="tab">pd.merge()</button>
+            <button class="tab-btn" data-tab="concat" role="tab">pd.concat()</button>
+            <button class="tab-btn" data-tab="dt" role="tab">Accessor .dt</button>
+            <button class="tab-btn" data-tab="resample" role="tab">resample()</button>
+            <button class="tab-btn" data-tab="ejercicio" role="tab">Ejercicio</button>
+          </div>
+
+          <!-- ── TAB: pd.merge() ── -->
+          <div class="tab-panel prose" data-panel="merge">
+            <h2>pd.merge() — JOINs tipo SQL</h2>
+            <p>
+              <code>pd.merge()</code> combina dos DataFrames basándose en una o más columnas clave,
+              igual que un JOIN en SQL. Es la herramienta central para trabajar con datos relacionales.
+            </p>
+
+            <h3>Parámetros clave</h3>
+            <div class="method-grid">
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">how</code><span class="method-badge">'inner' | 'left' | 'right' | 'outer' | 'cross'</span></div>
+                <p class="method-desc">Tipo de JOIN. <code>'inner'</code> (default) conserva solo las claves presentes en ambas tablas. <code>'left'</code> conserva todas las filas de la tabla izquierda.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python"># INNER JOIN:  solo claves en ambas tablas
+#   A ---- B       ---- = coincidencia
+pd.merge(df_a, df_b, how="inner", on="id")
+
+# LEFT JOIN:   todas las filas de A, NaN donde no hay B
+pd.merge(df_a, df_b, how="left",  on="id")
+
+# RIGHT JOIN:  todas las filas de B, NaN donde no hay A
+pd.merge(df_a, df_b, how="right", on="id")
+
+# OUTER JOIN:  todas las filas de A y B, NaN donde no hay coincidencia
+pd.merge(df_a, df_b, how="outer", on="id")</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">on / left_on / right_on</code><span class="method-badge">columnas de unión</span></div>
+                <p class="method-desc"><code>on</code> cuando la columna clave tiene el mismo nombre en ambas tablas. <code>left_on</code> / <code>right_on</code> cuando los nombres difieren.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python"># Misma columna en ambas tablas
+pd.merge(pedidos, clientes, on="cliente_id")
+
+# Nombres diferentes
+pd.merge(pedidos, clientes,
+         left_on="cid", right_on="cliente_id")
+
+# Multiples columnas clave
+pd.merge(df1, df2, on=["anio", "mes", "region"])</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">suffixes</code><span class="method-badge">tuple · default=('_x','_y')</span></div>
+                <p class="method-desc">Sufijos a agregar en columnas con el mismo nombre que no son la clave de unión. Personalizar evita confusiones en el resultado.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">df_merged = pd.merge(
+    pedidos, productos,
+    on="producto_id",
+    suffixes=("_pedido", "_catalogo")
+)
+# nombre_pedido, nombre_catalogo en lugar de nombre_x, nombre_y</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">indicator=True</code><span class="method-badge">columna _merge</span></div>
+                <p class="method-desc">Agrega una columna <code>_merge</code> que indica el origen de cada fila: <code>'left_only'</code>, <code>'right_only'</code> o <code>'both'</code>. Invaluable para diagnosticar discrepancias entre tablas.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">df = pd.merge(pedidos, clientes, how="outer",
+              on="cliente_id", indicator=True)
+
+# Ver cuantos estan en cada lado
+print(df["_merge"].value_counts())
+# both          850
+# left_only      23   <- pedidos sin cliente
+# right_only     12   <- clientes sin pedidos</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">validate</code><span class="method-badge">'1:1' | '1:m' | 'm:1' | 'm:m'</span></div>
+                <p class="method-desc">Verifica que la relación entre las tablas sea la esperada. Si no se cumple, lanza un <code>MergeError</code>. Detecta problemas de calidad de datos antes de que contaminen el análisis.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python"># Espero que cada cliente aparezca una sola vez
+pd.merge(pedidos, clientes, on="cliente_id",
+         validate="m:1")   # MergeError si hay duplicados en clientes
+
+# Relacion uno a uno estricta
+pd.merge(df_a, df_b, on="id", validate="1:1")</code></pre></div>
+              </div>
+            </div>
+
+            <h3>Ejemplo completo: pedidos + clientes + productos</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import pandas as pd
+
+# Tablas base
+pedidos = pd.DataFrame({
+    "order_id":    [1, 2, 3, 4, 5],
+    "cliente_id":  [101, 102, 101, 103, 104],
+    "producto_id": [10, 11, 10, 12, 13],
+    "cantidad":    [2, 1, 3, 1, 2],
+    "fecha":       pd.to_datetime(["2024-01-10", "2024-01-12",
+                                    "2024-02-05", "2024-02-20", "2024-03-01"])
+})
+
+clientes = pd.DataFrame({
+    "cliente_id": [101, 102, 103, 105],
+    "nombre":     ["Ana Gomez", "Luis Perez", "Maria Ruiz", "Carlos Soto"],
+    "region":     ["Norte", "Sur", "Norte", "Este"]
+})
+
+productos = pd.DataFrame({
+    "producto_id": [10, 11, 12, 14],
+    "nombre":      ["Laptop", "Mouse", "Teclado", "Monitor"],
+    "precio":      [800.0, 25.0, 45.0, 300.0]
+})
+
+# LEFT JOIN pedidos + clientes
+# (conserva todos los pedidos, aunque el cliente no exista)
+df1 = pd.merge(pedidos, clientes, on="cliente_id", how="left")
+print(f"Pedidos sin cliente: {df1['nombre'].isna().sum()}")
+
+# INNER JOIN resultado + productos
+# (solo pedidos con producto conocido)
+df2 = pd.merge(df1, productos, on="producto_id", how="inner",
+               suffixes=("_cliente", "_producto"))
+print(f"Pedidos con producto conocido: {len(df2)} de {len(df1)}")
+
+# Calcular total por pedido
+df2["total"] = df2["cantidad"] * df2["precio"]
+print(df2[["order_id", "nombre_cliente", "nombre_producto", "cantidad", "total"]])</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: pd.concat() ── -->
+          <div class="tab-panel prose" data-panel="concat">
+            <h2>pd.concat() — apilar y unir DataFrames</h2>
+            <p>
+              Mientras <code>merge()</code> une horizontalmente por columnas clave,
+              <code>concat()</code> apila DataFrames vertical u horizontalmente,
+              ideal para combinar datasets del mismo esquema.
+            </p>
+
+            <div class="method-grid">
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">axis=0</code><span class="method-badge">apilado vertical (default)</span></div>
+                <p class="method-desc">Apila DataFrames uno debajo del otro. Las columnas se alinean por nombre. Columnas que no existen en algún DataFrame se llenan con NaN.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">df_total = pd.concat([df_2022, df_2023, df_2024], axis=0)
+
+# ignore_index=True: reinicia el indice de 0
+df_total = pd.concat([df_2022, df_2023, df_2024],
+                      ignore_index=True)</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">axis=1</code><span class="method-badge">union horizontal</span></div>
+                <p class="method-desc">Une DataFrames horizontalmente, agregando columnas lado a lado. Los DataFrames deben tener el mismo índice o se producirán NaN donde no coincidan.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">df_combined = pd.concat([df_ventas, df_costos, df_margenes],
+                         axis=1)
+
+# Equivalente para DataFrames con mismo indice
+df_combined = df_ventas.join([df_costos, df_margenes])</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">keys</code><span class="method-badge">índice jerárquico</span></div>
+                <p class="method-desc">Agrega un nivel extra al índice para identificar el origen de cada grupo de filas. Permite acceder a cada fuente original con <code>.loc</code>.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">df = pd.concat(
+    [df_ene, df_feb, df_mar],
+    keys=["Enero", "Febrero", "Marzo"]
+)
+
+# Acceder a datos de un mes especifico
+df.loc["Enero"]
+df.loc[["Enero", "Marzo"]]</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">join='inner' / 'outer'</code><span class="method-badge">columnas comunes</span></div>
+                <p class="method-desc"><code>'outer'</code> (default) conserva todas las columnas de todos los DataFrames, rellenando con NaN. <code>'inner'</code> conserva solo las columnas comunes a todos.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python"># Solo columnas presentes en TODOS los DataFrames
+df = pd.concat([df1, df2, df3], join="inner")
+
+# Verificar integridad del indice resultante
+df = pd.concat([df1, df2], verify_integrity=True)</code></pre></div>
+              </div>
+            </div>
+
+            <h3>Caso de uso: unir múltiples archivos mensuales</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import pandas as pd
+from pathlib import Path
+
+# Leer y unir todos los archivos mensuales
+dfs = []
+for archivo in sorted(Path("datos").glob("ventas_2024_*.csv")):
+    mes = archivo.stem.split("_")[-1]   # "01", "02", etc.
+    df = pd.read_csv(archivo)
+    df["mes_origen"] = mes
+    dfs.append(df)
+
+df_anual = pd.concat(dfs, ignore_index=True)
+print(f"Total filas: {len(df_anual)}")
+print(f"Meses incluidos: {df_anual['mes_origen'].unique()}")
+
+# Verificar que no hay indices duplicados
+assert not df_anual.index.duplicated().any()</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: Accessor .dt ── -->
+          <div class="tab-panel prose" data-panel="dt">
+            <h2>Accessor .dt — componentes de fecha y aritmética temporal</h2>
+            <p>
+              El accessor <code>.dt</code> expone propiedades y métodos de <code>datetime64</code>
+              directamente sobre una columna de fechas, sin necesidad de iterar fila por fila.
+            </p>
+
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import pandas as pd
+
+# Convertir a datetime
+df["fecha"] = pd.to_datetime(df["fecha"], format="%Y-%m-%d", errors="coerce")
+
+# Componentes
+df["anio"]      = df["fecha"].dt.year
+df["mes"]       = df["fecha"].dt.month
+df["dia"]       = df["fecha"].dt.day
+df["dia_sem"]   = df["fecha"].dt.dayofweek   # 0=Lunes, 6=Domingo
+df["trimestre"] = df["fecha"].dt.quarter
+df["nombre_dia"] = df["fecha"].dt.day_name()
+df["nombre_mes"] = df["fecha"].dt.month_name()
+df["es_fin_sem"] = df["fecha"].dt.dayofweek >= 5
+
+# Aritmetica de fechas
+df["dias_desde_hoy"] = (pd.Timestamp.now() - df["fecha"]).dt.days
+df["fecha_venc"]     = df["fecha"] + pd.Timedelta(days=30)
+df["dias_entre"]     = (df["fecha_fin"] - df["fecha_ini"]).dt.days
+
+# date_range
+fechas = pd.date_range(start="2024-01-01", end="2024-12-31", freq="ME")
+fechas_biz = pd.date_range(start="2024-01-01", periods=12, freq="BME")</code></pre>
+            </div>
+
+            <h3>Propiedades del accessor .dt</h3>
+            <div class="method-grid">
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">.dt.year / .month / .day</code><span class="method-badge">componentes básicos</span></div>
+                <p class="method-desc">Extrae el año, mes o día como entero. Útil para crear columnas de agrupación o para filtrar rangos de tiempo específicos.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">df_2024 = df[df["fecha"].dt.year == 2024]
+df_q1   = df[df["fecha"].dt.quarter == 1]
+df_lunes = df[df["fecha"].dt.dayofweek == 0]</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">.dt.day_name() / .month_name()</code><span class="method-badge">nombres en texto</span></div>
+                <p class="method-desc">Devuelve el nombre del día o del mes como string. Con el parámetro <code>locale</code> puedes obtener el nombre en el idioma del sistema.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">df["dia_nombre"] = df["fecha"].dt.day_name()
+# "Monday", "Tuesday", ...
+
+df["mes_nombre"] = df["fecha"].dt.month_name()
+# "January", "February", ...</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">pd.Timedelta</code><span class="method-badge">diferencias de tiempo</span></div>
+                <p class="method-desc">Representa una duración. Permite sumar o restar periodos de tiempo a fechas, y calcular la diferencia entre dos fechas como número de días, horas, etc.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">delta = pd.Timedelta(days=30, hours=5, minutes=30)
+
+df["vencimiento"] = df["fecha"] + pd.Timedelta(days=90)
+df["antiguedad"]  = (pd.Timestamp.now() - df["fecha"]).dt.days</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">pd.date_range()</code><span class="method-badge">generar secuencias</span></div>
+                <p class="method-desc">Genera una secuencia de fechas con la frecuencia especificada. Útil para crear DataFrames de referencia temporal o para rellenar periodos faltantes.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">pd.date_range("2024-01-01", "2024-12-31", freq="D")     # diario
+pd.date_range("2024-01-01", periods=12,   freq="ME")    # 12 fines de mes
+pd.date_range("2024-01-01", periods=4,    freq="QE")    # 4 fines de trimestre
+pd.date_range("2024-01-01", periods=5,    freq="BME")   # fines de mes habiles</code></pre></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── TAB: resample() ── -->
+          <div class="tab-panel prose" data-panel="resample">
+            <h2>resample() — agregar series temporales</h2>
+            <p>
+              <code>resample()</code> es el equivalente temporal de <code>groupby()</code>.
+              Agrupa los datos por periodos de tiempo (semana, mes, trimestre, año) y aplica
+              una función de agregación. Requiere un <code>DatetimeIndex</code> o especificar la columna de fecha.
+            </p>
+
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import pandas as pd
+
+# resample requiere DatetimeIndex o especificar columna
+df = df.set_index("fecha")
+
+# Agregar por periodo
+mensual  = df["monto"].resample("ME").sum()
+semanal  = df["monto"].resample("W").agg(["sum", "count", "mean"])
+trimest  = df["monto"].resample("QE").sum()
+anual    = df["monto"].resample("YE").sum()
+
+# Con columna en lugar de index
+mensual = df.resample("ME", on="fecha")["monto"].sum()
+
+# Frecuencias comunes: D=diario, W=semanal, ME=fin de mes, QE=fin de trimestre
+# YE=fin de ano, h=hora, min=minuto, BME=fin de mes habil
+
+# pd.Timedelta
+delta = pd.Timedelta(days=30, hours=5, minutes=30)</code></pre>
+            </div>
+
+            <h3>Frecuencias de resample más usadas</h3>
+            <div class="method-grid">
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">D / W / ME / QE / YE</code><span class="method-badge">frecuencias básicas</span></div>
+                <p class="method-desc">Las frecuencias más comunes para análisis de datos de negocio. Desde diario hasta anual, cubriendo la mayoría de necesidades de reporting.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python"># D   = cada dia
+# W   = cada semana (por defecto domingo)
+# ME  = fin de mes (Month End)
+# MS  = inicio de mes (Month Start)
+# QE  = fin de trimestre
+# YE  = fin de ano
+# h   = hora
+# min = minuto</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">BME / BMS / BQE</code><span class="method-badge">días hábiles</span></div>
+                <p class="method-desc">Variantes de las frecuencias anteriores que consideran solo días hábiles (Business). Ideales para datos financieros o de operaciones donde el fin de semana no aplica.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python"># BME = Business Month End (ultimo dia habil del mes)
+# BMS = Business Month Start
+# BQE = Business Quarter End
+
+df.resample("BME").sum()    # total al ultimo dia habil del mes</code></pre></div>
+              </div>
+            </div>
+
+            <h3>Calcular crecimiento mes a mes</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import pandas as pd
+
+# Ventas mensuales
+ventas_mensuales = df.resample("ME", on="fecha")["monto"].sum()
+
+# Crecimiento mes a mes (MoM)
+ventas_df = ventas_mensuales.reset_index()
+ventas_df.columns = ["mes", "total"]
+ventas_df["total_anterior"] = ventas_df["total"].shift(1)
+ventas_df["crecimiento_pct"] = (
+    (ventas_df["total"] - ventas_df["total_anterior"])
+    / ventas_df["total_anterior"] * 100
+).round(2)
+
+print(ventas_df)
+
+# Con pct_change() en una linea
+crecimiento = ventas_mensuales.pct_change() * 100
+print(crecimiento.round(2))</code></pre>
+            </div>
+
+            <h3>Rellenar periodos faltantes</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import pandas as pd
+
+# Si hay meses sin ventas, resample los crea con NaN
+ventas_mensuales = df.resample("ME", on="fecha")["monto"].sum()
+
+# Rellenar meses sin ventas con 0
+ventas_completas = ventas_mensuales.fillna(0)
+
+# Reindexar para garantizar que todos los periodos esten presentes
+rango_completo = pd.date_range(
+    start=ventas_mensuales.index.min(),
+    end=ventas_mensuales.index.max(),
+    freq="ME"
+)
+ventas_reindexadas = ventas_mensuales.reindex(rango_completo, fill_value=0)
+print(f"Meses esperados: {len(rango_completo)}, Meses con datos: {(ventas_reindexadas > 0).sum()}")</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: EJERCICIO ── -->
+          <div class="tab-panel" data-panel="ejercicio">
+            <div class="exercise-block">
+              <div class="exercise-header">
+                <div class="exercise-icon">🧪</div>
+                <h3>Ejercicio: análisis completo con merge, .dt y resample()</h3>
+              </div>
+              <p>
+                Tienes tres tablas: pedidos, clientes y productos.
+                Usa <code>merge()</code> para unirlas, calcula días desde el pedido con <code>.dt</code>,
+                clasifica pedidos como recientes o antiguos, y obtén ventas mensuales con
+                crecimiento mes a mes usando <code>resample()</code>.
+              </p>
+
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span></div><button class="copy-btn"></button></div>
+                <pre><code class="language-python">import pandas as pd
+import numpy as np
+
+pedidos = pd.DataFrame({
+    "order_id":    [1, 2, 3, 4, 5, 6, 7, 8],
+    "cliente_id":  [101, 102, 101, 103, 102, 101, 104, 103],
+    "producto_id": [10, 11, 12, 10, 13, 11, 10, 12],
+    "cantidad":    [2, 1, 1, 3, 2, 1, 4, 1],
+    "fecha":       pd.to_datetime([
+        "2024-01-15", "2024-01-28", "2024-02-10",
+        "2024-02-22", "2024-03-05", "2024-03-18",
+        "2024-04-02", "2024-04-25"
+    ])
+})
+
+clientes = pd.DataFrame({
+    "cliente_id": [101, 102, 103, 104],
+    "nombre":     ["Ana Gomez", "Luis Perez", "Maria Ruiz", "Carlos Soto"],
+    "region":     ["Norte", "Sur", "Norte", "Este"]
+})
+
+productos = pd.DataFrame({
+    "producto_id": [10, 11, 12, 13, 14],
+    "nombre":      ["Laptop", "Mouse", "Teclado", "Monitor", "Webcam"],
+    "precio":      [800.0, 25.0, 45.0, 300.0, 80.0]
+})
+
+# TODO 1: INNER join pedidos + clientes (on cliente_id)
+
+# TODO 2: LEFT join resultado anterior + productos (on producto_id)
+
+# TODO 3: Calcular columna "total" = cantidad * precio
+
+# TODO 4: Calcular "dias_desde_pedido" usando .dt y pd.Timestamp.now()
+
+# TODO 5: Crear columna "clasificacion": "Reciente" si dias <= 90, si no "Antiguo"
+
+# TODO 6: Ventas mensuales con resample("ME")
+
+# TODO 7: Calcular crecimiento mes a mes (pct_change)</code></pre>
+              </div>
+
+              <details class="solution-details">
+                <summary>Ver solución</summary>
+                <div>
+                  <div class="code-block">
+                    <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Solución</span></div><button class="copy-btn"></button></div>
+                    <pre><code class="language-python">import pandas as pd
+import numpy as np
+
+pedidos = pd.DataFrame({
+    "order_id":    [1, 2, 3, 4, 5, 6, 7, 8],
+    "cliente_id":  [101, 102, 101, 103, 102, 101, 104, 103],
+    "producto_id": [10, 11, 12, 10, 13, 11, 10, 12],
+    "cantidad":    [2, 1, 1, 3, 2, 1, 4, 1],
+    "fecha":       pd.to_datetime([
+        "2024-01-15", "2024-01-28", "2024-02-10",
+        "2024-02-22", "2024-03-05", "2024-03-18",
+        "2024-04-02", "2024-04-25"
+    ])
+})
+
+clientes = pd.DataFrame({
+    "cliente_id": [101, 102, 103, 104],
+    "nombre":     ["Ana Gomez", "Luis Perez", "Maria Ruiz", "Carlos Soto"],
+    "region":     ["Norte", "Sur", "Norte", "Este"]
+})
+
+productos = pd.DataFrame({
+    "producto_id": [10, 11, 12, 13, 14],
+    "nombre":      ["Laptop", "Mouse", "Teclado", "Monitor", "Webcam"],
+    "precio":      [800.0, 25.0, 45.0, 300.0, 80.0]
+})
+
+# 1. INNER join pedidos + clientes
+df = pd.merge(pedidos, clientes, on="cliente_id", how="inner")
+print(f"Tras join con clientes: {len(df)} filas")
+
+# 2. LEFT join + productos
+df = pd.merge(df, productos, on="producto_id", how="left",
+              suffixes=("_cliente", "_producto"))
+print(f"Tras join con productos: {len(df)} filas, sin producto: {df['precio'].isna().sum()}")
+
+# 3. Calcular total
+df["total"] = df["cantidad"] * df["precio"]
+
+# 4. Dias desde el pedido
+df["dias_desde_pedido"] = (pd.Timestamp("2024-06-01") - df["fecha"]).dt.days
+
+# 5. Clasificar pedidos
+df["clasificacion"] = np.where(df["dias_desde_pedido"] <= 90, "Reciente", "Antiguo")
+
+print("\n=== DETALLE DE PEDIDOS ===")
+print(df[["order_id", "nombre_cliente", "nombre_producto",
+          "total", "dias_desde_pedido", "clasificacion"]].to_string(index=False))
+
+# 6. Ventas mensuales con resample
+ventas_mes = df.resample("ME", on="fecha")["total"].sum()
+ventas_df  = ventas_mes.reset_index()
+ventas_df.columns = ["mes", "ventas_total"]
+
+# 7. Crecimiento mes a mes
+ventas_df["crecimiento_pct"] = (ventas_df["ventas_total"].pct_change() * 100).round(2)
+
+print("\n=== VENTAS MENSUALES ===")
+print(ventas_df.to_string(index=False))
+
+# Bonus: ventas por region y mes
+pivot = df.pivot_table(
+    values="total", index=df["fecha"].dt.to_period("M"),
+    columns="region", aggfunc="sum", fill_value=0
+)
+print("\n=== VENTAS POR REGION Y MES ===")
+print(pivot)</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+        </div><!-- /tab-container -->
+
+        <nav style="display:flex;justify-content:space-between;align-items:center;padding:var(--sp-8) 0;border-top:1px solid var(--border-faint);margin-top:var(--sp-8);">
+          <a href="11_limpieza_validacion.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            11. Limpieza y validación
+          </a>
+          <a href="../visualizacion/matplotlib/01_line_plot.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            01. Line plot
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </nav>
+
+        <footer class="page-footer">
+          <span>Grow Up Data Analytics · Python para Ciencia de Datos</span>
+        </footer>
+
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/copy-code.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/tabs.js"></script>
+  <script src="../js/theme.js"></script>
+</body>
+</html>

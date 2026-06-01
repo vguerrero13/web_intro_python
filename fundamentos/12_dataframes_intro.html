@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Introducción a DataFrames con Pandas — Fundamentos · Grow Up Data Analytics</title>
+  <meta name="description" content="Primeros pasos con pandas — la librería más importante de Python para análisis de datos. Crea DataFrames, explora su estructura y conoce la diferencia entre Series y DataFrame.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/sidebar.css">
+  <link rel="stylesheet" href="../styles/code.css">
+  <link rel="stylesheet" href="../styles/animations.css">
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="app-shell" data-page="fundamentos-dataframes">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-logo-area">
+      <a href="../index.html" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="../assets/Logo.png" alt="Grow Up Data Analytics" style="height:30px;width:auto;display:block;" onerror="this.style.display='none'">
+      </a>
+    </div>
+    <button class="header-nav-toggle" id="hamburger" aria-label="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html" class="breadcrumb-item">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Fundamentos</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">12. DataFrames — intro</span>
+    </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del curso">
+      <div class="sidebar-mobile-header">
+        <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:var(--w-semibold);color:var(--text-primary);">Grow Up <span style="color:var(--accent);">Data Analytics</span></div>
+        <button class="sidebar-mobile-close" id="sidebarClose" aria-label="Cerrar menú">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+            <nav class="sidebar-nav">
+        <div class="nav-section" data-section="fundamentos">
+          <button class="nav-section-toggle" aria-expanded="true"><span class="nav-section-number">01</span><span>Fundamentos</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="01_comentarios.html" class="nav-item"><span class="nav-item-number">01</span>Comentarios</a></li>
+            <li><a href="02_operaciones_aritmeticas.html" class="nav-item"><span class="nav-item-number">02</span>Operaciones aritméticas</a></li>
+            <li><a href="03_variables_tipos.html" class="nav-item"><span class="nav-item-number">03</span>Variables y tipos</a></li>
+            <li><a href="04_strings_metodos.html" class="nav-item"><span class="nav-item-number">04</span>Strings — métodos</a></li>
+            <li><a href="05_listas.html" class="nav-item"><span class="nav-item-number">05</span>Listas</a></li>
+            <li><a href="06_tuplas.html" class="nav-item"><span class="nav-item-number">06</span>Tuplas</a></li>
+            <li><a href="07_sets.html" class="nav-item"><span class="nav-item-number">07</span>Sets</a></li>
+            <li><a href="08_diccionarios.html" class="nav-item"><span class="nav-item-number">08</span>Diccionarios</a></li>
+            <li><a href="09_bucles.html" class="nav-item"><span class="nav-item-number">09</span>Bucles</a></li>
+            <li><a href="10_condicionales.html" class="nav-item"><span class="nav-item-number">10</span>Condicionales</a></li>
+            <li><a href="11_funciones.html" class="nav-item"><span class="nav-item-number">11</span>Funciones</a></li>
+            <li><a href="12_dataframes_intro.html" class="nav-item active"><span class="nav-item-number">12</span>DataFrames — intro</a></li>
+            <li><a href="13_numpy_algebra.html" class="nav-item"><span class="nav-item-number">13</span>NumPy y álgebra lineal</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="manipulacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">02</span><span>Manipulación</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../manipulacion/01_importacion_csv.html" class="nav-item"><span class="nav-item-number">01</span>Importar CSV</a></li>
+            <li><a href="../manipulacion/02_importacion_excel.html" class="nav-item"><span class="nav-item-number">02</span>Importar Excel</a></li>
+            <li><a href="../manipulacion/03_importacion_sql.html" class="nav-item"><span class="nav-item-number">03</span>Importar SQL</a></li>
+            <li><a href="../manipulacion/04_importacion_json.html" class="nav-item"><span class="nav-item-number">04</span>Importar JSON</a></li>
+            <li><a href="../manipulacion/05_importacion_glob.html" class="nav-item"><span class="nav-item-number">05</span>Importar con Glob</a></li>
+            <li><a href="../manipulacion/06_importacion_web.html" class="nav-item"><span class="nav-item-number">06</span>Importar de la web</a></li>
+            <li><a href="../manipulacion/07_exploracion_carga.html" class="nav-item"><span class="nav-item-number">07</span>Exploración y carga</a></li>
+            <li><a href="../manipulacion/08_filtrado_condicional.html" class="nav-item"><span class="nav-item-number">08</span>Filtrado condicional</a></li>
+            <li><a href="../manipulacion/09_transformacion_columnas.html" class="nav-item"><span class="nav-item-number">09</span>Transformación</a></li>
+            <li><a href="../manipulacion/10_agrupaciones.html" class="nav-item"><span class="nav-item-number">10</span>Agrupaciones</a></li>
+            <li><a href="../manipulacion/11_limpieza_validacion.html" class="nav-item"><span class="nav-item-number">11</span>Limpieza y validación</a></li>
+            <li><a href="../manipulacion/12_combinacion_fechas.html" class="nav-item"><span class="nav-item-number">12</span>Combinación y fechas</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="visualizacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">03</span><span>Visualización</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li class="nav-subsection-label">Matplotlib</li>
+            <li><a href="../visualizacion/matplotlib/01_line_plot.html" class="nav-item"><span class="nav-item-number">01</span>Line plot</a></li>
+            <li><a href="../visualizacion/matplotlib/02_scatter_plot.html" class="nav-item"><span class="nav-item-number">02</span>Scatter plot</a></li>
+            <li><a href="../visualizacion/matplotlib/03_bar_chart.html" class="nav-item"><span class="nav-item-number">03</span>Bar chart</a></li>
+            <li><a href="../visualizacion/matplotlib/04_histogram.html" class="nav-item"><span class="nav-item-number">04</span>Histogram</a></li>
+            <li><a href="../visualizacion/matplotlib/05_box_plot.html" class="nav-item"><span class="nav-item-number">05</span>Box plot</a></li>
+            <li><a href="../visualizacion/matplotlib/06_violin_plot.html" class="nav-item"><span class="nav-item-number">06</span>Violin plot</a></li>
+            <li><a href="../visualizacion/matplotlib/07_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>Heatmap</a></li>
+            <li><a href="../visualizacion/matplotlib/08_pie_chart.html" class="nav-item"><span class="nav-item-number">08</span>Pie chart</a></li>
+            <li><a href="../visualizacion/matplotlib/09_subplots.html" class="nav-item"><span class="nav-item-number">09</span>Subplots</a></li>
+            <li class="nav-subsection-label">Seaborn</li>
+            <li><a href="../visualizacion/seaborn/01_sns_scatterplot.html" class="nav-item"><span class="nav-item-number">01</span>sns.scatterplot</a></li>
+            <li><a href="../visualizacion/seaborn/02_sns_lineplot.html" class="nav-item"><span class="nav-item-number">02</span>sns.lineplot</a></li>
+            <li><a href="../visualizacion/seaborn/03_sns_barplot.html" class="nav-item"><span class="nav-item-number">03</span>sns.barplot</a></li>
+            <li><a href="../visualizacion/seaborn/04_sns_boxplot.html" class="nav-item"><span class="nav-item-number">04</span>sns.boxplot</a></li>
+            <li><a href="../visualizacion/seaborn/05_sns_violinplot.html" class="nav-item"><span class="nav-item-number">05</span>sns.violinplot</a></li>
+            <li><a href="../visualizacion/seaborn/06_sns_histplot.html" class="nav-item"><span class="nav-item-number">06</span>sns.histplot</a></li>
+            <li><a href="../visualizacion/seaborn/07_sns_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>sns.heatmap</a></li>
+            <li><a href="../visualizacion/seaborn/08_sns_pairplot.html" class="nav-item"><span class="nav-item-number">08</span>sns.pairplot</a></li>
+            <li><a href="../visualizacion/seaborn/09_sns_regplot.html" class="nav-item"><span class="nav-item-number">09</span>sns.regplot</a></li>
+            <li><a href="../visualizacion/seaborn/10_sns_facetgrid.html" class="nav-item"><span class="nav-item-number">10</span>sns.FacetGrid</a></li>
+            <li class="nav-subsection-label">Plotly Express</li>
+            <li><a href="../visualizacion/plotly/01_px_scatter.html" class="nav-item"><span class="nav-item-number">01</span>px.scatter</a></li>
+            <li><a href="../visualizacion/plotly/02_px_line.html" class="nav-item"><span class="nav-item-number">02</span>px.line</a></li>
+            <li><a href="../visualizacion/plotly/03_px_bar.html" class="nav-item"><span class="nav-item-number">03</span>px.bar</a></li>
+            <li><a href="../visualizacion/plotly/04_px_histogram.html" class="nav-item"><span class="nav-item-number">04</span>px.histogram</a></li>
+            <li><a href="../visualizacion/plotly/05_px_box.html" class="nav-item"><span class="nav-item-number">05</span>px.box</a></li>
+            <li><a href="../visualizacion/plotly/06_px_violin.html" class="nav-item"><span class="nav-item-number">06</span>px.violin</a></li>
+            <li><a href="../visualizacion/plotly/07_px_pie.html" class="nav-item"><span class="nav-item-number">07</span>px.pie</a></li>
+            <li><a href="../visualizacion/plotly/08_px_sunburst.html" class="nav-item"><span class="nav-item-number">08</span>px.sunburst</a></li>
+            <li><a href="../visualizacion/plotly/09_px_treemap.html" class="nav-item"><span class="nav-item-number">09</span>px.treemap</a></li>
+            <li><a href="../visualizacion/plotly/10_px_choropleth.html" class="nav-item"><span class="nav-item-number">10</span>px.choropleth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+    <main class="main-content">
+      <article class="content-wrapper">
+
+        <header class="topic-header">
+          <div class="module-tag">Módulo 1 — Fundamentos</div>
+          <h1 class="topic-title">Introducción a DataFrames con Pandas</h1>
+          <p class="topic-description">Primeros pasos con pandas — la librería más importante de Python para análisis de datos. Crea DataFrames, explora su estructura y conoce la diferencia entre Series y DataFrame.</p>
+          <div class="topic-meta">
+            <span>⏱ Lectura: ~8 min</span>
+            <span>📘 Nivel: Básico</span>
+            <span>🐍 Python 3.x</span>
+          </div>
+        </header>
+
+        <div class="tab-container" data-tab-group="dataframes">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn" data-tab="que_es" role="tab">¿Qué es?</button>
+            <button class="tab-btn" data-tab="crear" role="tab">Crear DataFrame</button>
+            <button class="tab-btn" data-tab="exploracion" role="tab">Exploración</button>
+            <button class="tab-btn" data-tab="series" role="tab">Series vs DataFrame</button>
+            <button class="tab-btn" data-tab="ejercicio" role="tab">Ejercicio</button>
+          </div>
+
+          <!-- QUE ES -->
+          <div class="tab-panel prose" data-panel="que_es">
+            <h2>¿Qué es pandas?</h2>
+            <p><strong>pandas</strong> (Python Data Analysis Library) es la librería de referencia para manipulación y análisis de datos estructurados en Python. Es el equivalente a Excel pero programático, reproducible y escalable a millones de filas.</p>
+
+            <h3>¿Por qué pandas?</h3>
+            <table class="comparison-table">
+              <thead><tr><th>Característica</th><th>pandas</th><th>Python puro</th></tr></thead>
+              <tbody>
+                <tr><td>Valores faltantes</td><td>Manejo nativo con <code>NaN</code></td><td>Requiere lógica manual</td></tr>
+                <tr><td>Operaciones por columna</td><td>Vectorizadas (rápidas)</td><td>Loops explícitos (lentos)</td></tr>
+                <tr><td>Lectura de archivos</td><td>CSV, Excel, JSON, SQL, Parquet…</td><td>Solo básico con stdlib</td></tr>
+                <tr><td>Agrupaciones / pivots</td><td>groupby, pivot_table integrados</td><td>Implementación manual</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Instalación e importación</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># Instalar (solo una vez)
+# pip install pandas
+
+# Importar — siempre con el alias pd
+import pandas as pd
+
+print(pd.__version__)  # verifica la version instalada</code></pre>
+            </div>
+
+            <div class="info-box info-box--tip">
+              <span class="info-box-icon">💡</span>
+              <span>El alias <code>pd</code> es convención universal — siempre usarlo. Cualquier tutorial, documentación o colega lo espera así.</span>
+            </div>
+
+            <h3>Relación con NumPy</h3>
+            <p>pandas está construido <strong>sobre NumPy</strong>. Internamente, cada columna de un DataFrame es un array de NumPy. Esto significa operaciones vectorizadas ultrarrápidas y compatibilidad directa con el ecosistema científico de Python (scikit-learn, matplotlib, etc.).</p>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">import pandas as pd
+import numpy as np
+
+# pandas usa numpy internamente
+serie = pd.Series([1, 2, 3, 4, 5])
+print(type(serie.values))  # <class 'numpy.ndarray'></code></pre>
+            </div>
+          </div>
+
+          <!-- CREAR DATAFRAME -->
+          <div class="tab-panel prose" data-panel="crear">
+            <h2>Crear DataFrame desde diccionario de listas</h2>
+            <p>La forma más común: cada clave es el nombre de columna y su valor es una lista con los datos de esa columna. Todas las listas deben tener la misma longitud.</p>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">import pandas as pd
+
+# Catalogo de productos
+df_productos = pd.DataFrame({
+    "nombre":    ["Laptop", "Mouse", "Monitor", "Teclado", "Webcam"],
+    "precio":    [1200, 25, 350, 75, 90],
+    "stock":     [15, 200, 30, 120, 45],
+    "categoria": ["Computacion", "Periferico", "Pantalla", "Periferico", "Periferico"],
+    "activo":    [True, True, True, False, True],
+})
+
+print(df_productos)
+#      nombre  precio  stock    categoria  activo
+# 0    Laptop    1200     15  Computacion    True
+# 1     Mouse      25    200   Periferico    True
+# ...</code></pre>
+            </div>
+
+            <h2>Crear desde lista de diccionarios</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># Cada dict es una fila — util cuando los datos vienen de APIs o JSON
+registros = [
+    {"id": 1, "vendedor": "Ana",  "monto": 4500, "mes": "Enero"},
+    {"id": 2, "vendedor": "Luis", "monto": 3200, "mes": "Enero"},
+    {"id": 3, "vendedor": "Ana",  "monto": 5100, "mes": "Febrero"},
+]
+df_ventas = pd.DataFrame(registros)
+print(df_ventas.head())</code></pre>
+            </div>
+
+            <h2>Leer desde CSV</h2>
+            <div class="info-box info-box--info">
+              <span class="info-box-icon">ℹ️</span>
+              <span>La lectura de archivos se cubre en detalle en el Módulo 2. Aquí solo un preview de la sintaxis básica.</span>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># Leer CSV (cobertura completa en Modulo 2)
+df = pd.read_csv("ventas.csv")
+df = pd.read_csv("ventas.csv", sep=";", encoding="latin-1")  # opciones comunes</code></pre>
+            </div>
+
+            <h2>Establecer índice y agregar columnas</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">import pandas as pd
+
+df = pd.DataFrame({
+    "nombre":  ["Laptop", "Mouse", "Monitor"],
+    "precio":  [1200, 25, 350],
+    "stock":   [15, 200, 30],
+})
+
+# Establecer una columna como indice
+df = df.set_index("nombre")
+# nombre es ahora el indice de filas, no una columna
+
+# Agregar una columna nueva (operacion vectorizada)
+df["valor_inventario"] = df["precio"] * df["stock"]
+
+# Agregar columna con valor fijo
+df["moneda"] = "USD"
+
+print(df)
+#          precio  stock  valor_inventario moneda
+# nombre
+# Laptop     1200     15             18000    USD
+# Mouse        25    200              5000    USD
+# Monitor     350     30             10500    USD</code></pre>
+            </div>
+          </div>
+
+          <!-- EXPLORACION -->
+          <div class="tab-panel prose" data-panel="exploracion">
+            <h2>Primeras inspecciones</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">import pandas as pd
+
+df = pd.DataFrame({
+    "producto":  ["Laptop", "Mouse", "Monitor", "Teclado", "Webcam"],
+    "precio":    [1200, 25, 350, 75, 90],
+    "stock":     [15, 200, 30, 120, 45],
+    "categoria": ["Computacion", "Periferico", "Pantalla", "Periferico", "Periferico"],
+})
+
+df.head(3)     # primeras 3 filas (default: 5)
+df.tail(2)     # ultimas 2 filas
+df.sample(2)   # 2 filas aleatorias
+
+print(df.shape)   # (5, 4) -> (filas, columnas)
+print(df.columns) # Index(['producto', 'precio', 'stock', 'categoria'])
+print(df.dtypes)  # tipos de cada columna
+print(df.index)   # RangeIndex(start=0, stop=5, step=1)</code></pre>
+            </div>
+
+            <h2><code>df.info()</code> y <code>df.describe()</code></h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># info(): resumen de tipos, nulos y memoria
+df.info()
+# <class 'pandas.core.frame.DataFrame'>
+# RangeIndex: 5 entries, 0 to 4
+# Data columns (total 4 columns):
+#  #   Column     Non-Null Count  Dtype
+# ---  ------     --------------  -----
+#  0   producto   5 non-null      object
+#  1   precio     5 non-null      int64
+#  2   stock      5 non-null      int64
+#  3   categoria  5 non-null      object
+# dtypes: int64(2), object(2)
+
+# describe(): estadisticas de columnas numericas
+df.describe()
+#        precio       stock
+# count     5.0         5.0
+# mean    348.0        82.0
+# std     468.4        77.8
+# min      25.0        15.0
+# 25%      75.0        30.0
+# 50%      90.0        45.0
+# 75%     350.0       120.0
+# max    1200.0       200.0
+
+# Uso de memoria
+df.memory_usage(deep=True)</code></pre>
+            </div>
+
+            <h2>Acceder a columnas y filas</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># Columna individual -> Series
+precios = df["precio"]
+print(type(precios))  # <class 'pandas.core.series.Series'>
+
+# Varias columnas -> DataFrame
+subset = df[["producto", "precio"]]
+print(type(subset))   # <class 'pandas.core.frame.DataFrame'>
+
+# .loc: acceso por ETIQUETA (label)
+df.loc[0]                        # fila con indice 0
+df.loc[0:2, "precio"]            # filas 0-2, columna precio
+df.loc[0:2, ["producto","precio"]] # filas 0-2, dos columnas
+
+# .iloc: acceso por POSICION (integer)
+df.iloc[0]                       # primera fila
+df.iloc[0:3, 1]                  # filas 0-2, segunda columna (precio)
+df.iloc[:, 0:2]                  # todas las filas, primeras 2 columnas</code></pre>
+            </div>
+          </div>
+
+          <!-- SERIES VS DATAFRAME -->
+          <div class="tab-panel prose" data-panel="series">
+            <h2>Series — array 1D etiquetado</h2>
+            <p>Una <strong>Series</strong> es una estructura unidimensional con un índice. Puede pensarse como una columna de una hoja de cálculo o un diccionario ordenado.</p>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">import pandas as pd
+
+# Crear Series desde lista
+ventas = pd.Series([4500, 3200, 5100, 2800, 6300], name="ventas_enero")
+print(ventas)
+# 0    4500
+# 1    3200
+# 2    5100
+# 3    2800
+# 4    6300
+# Name: ventas_enero, dtype: int64
+
+# Series con indice personalizado
+ventas_por_vendedor = pd.Series(
+    [4500, 3200, 5100],
+    index=["Ana", "Luis", "Maria"],
+    name="ventas"
+)
+print(ventas_por_vendedor["Ana"])  # 4500
+
+# Operaciones vectorizadas
+print(ventas * 1.13)   # aplica IVA a todos los valores
+print(ventas.mean())   # promedio
+print(ventas.max())    # maximo</code></pre>
+            </div>
+
+            <h2>DataFrame = coleccion de Series</h2>
+            <p>Un <strong>DataFrame</strong> es una colección de Series que comparten el mismo índice. Cada columna es una Series.</p>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">import pandas as pd
+
+df = pd.DataFrame({
+    "producto": ["Laptop", "Mouse", "Monitor"],
+    "precio":   [1200, 25, 350],
+})
+
+# df["precio"] -> Series (una corchete)
+col_serie = df["precio"]
+print(type(col_serie))  # <class 'pandas.core.series.Series'>
+
+# df[["precio"]] -> DataFrame (doble corchete)
+col_df = df[["precio"]]
+print(type(col_df))     # <class 'pandas.core.frame.DataFrame'>
+
+# Convertir Series a DataFrame
+serie = pd.Series([1200, 25, 350], name="precio")
+df_desde_serie = serie.to_frame()
+print(type(df_desde_serie))  # DataFrame</code></pre>
+            </div>
+
+            <h2>Comparación: Series vs DataFrame</h2>
+            <table class="comparison-table">
+              <thead><tr><th>Característica</th><th>Series</th><th>DataFrame</th></tr></thead>
+              <tbody>
+                <tr><td>Dimensiones</td><td>1D (una columna)</td><td>2D (filas y columnas)</td></tr>
+                <tr><td>Creación</td><td><code>pd.Series([...])</code></td><td><code>pd.DataFrame({...})</code></td></tr>
+                <tr><td>Acceso por columna</td><td><code>serie["Ana"]</code></td><td><code>df["columna"]</code></td></tr>
+                <tr><td>Shape</td><td><code>(n,)</code></td><td><code>(filas, columnas)</code></td></tr>
+                <tr><td>Nombre</td><td><code>.name</code></td><td><code>.columns</code></td></tr>
+                <tr><td>Típico para</td><td>Una variable o columna</td><td>Tabla completa de datos</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- EJERCICIO -->
+          <div class="tab-panel" data-panel="ejercicio">
+            <div class="exercise-block">
+              <div class="exercise-header">
+                <div class="exercise-icon">🧪</div>
+                <h3>Ejercicio: catálogo de productos con pandas</h3>
+              </div>
+              <p>Crea un DataFrame con 5 productos y realiza análisis básico. Sigue los TODOs.</p>
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+                <pre><code class="language-python">import pandas as pd
+
+# TODO 1: Crear un DataFrame con 5 productos que tenga columnas:
+# nombre, precio, stock, categoria, activo
+# (usa al menos 2 productos inactivos)
+
+df = pd.DataFrame({
+    # ... completa aqui
+})
+
+# TODO 2: Mostrar shape, dtypes e info del DataFrame
+
+# TODO 3: Agregar columna "valor_inventario" = precio * stock
+
+# TODO 4: Filtrar solo los productos activos
+# Pista: df[df["activo"] == True]
+
+# TODO 5: Mostrar estadisticas con describe() del DataFrame completo
+
+# TODO 6: Cuanto vale el inventario total activo?
+# Pista: suma la columna valor_inventario de los activos</code></pre>
+              </div>
+              <details class="solution-details">
+                <summary>Ver solución</summary>
+                <div>
+                  <div class="code-block">
+                    <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Solución</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+                    <pre><code class="language-python">import pandas as pd
+
+# 1. Crear el DataFrame
+df = pd.DataFrame({
+    "nombre":    ["Laptop", "Mouse", "Monitor", "Teclado", "Webcam"],
+    "precio":    [1200, 25, 350, 75, 90],
+    "stock":     [15, 200, 30, 120, 45],
+    "categoria": ["Computacion", "Periferico", "Pantalla", "Periferico", "Periferico"],
+    "activo":    [True, True, True, False, True],
+})
+
+# 2. Inspeccionar estructura
+print("Shape:", df.shape)         # (5, 5)
+print("\nDtypes:\n", df.dtypes)
+print()
+df.info()
+
+# 3. Agregar valor de inventario (operacion vectorizada)
+df["valor_inventario"] = df["precio"] * df["stock"]
+print("\nDataFrame con valor_inventario:")
+print(df)
+
+# 4. Filtrar productos activos
+df_activos = df[df["activo"] == True]
+print(f"\nProductos activos: {len(df_activos)} de {len(df)}")
+print(df_activos[["nombre", "precio", "stock", "valor_inventario"]])
+
+# 5. Estadisticas del DataFrame completo
+print("\nEstadisticas:")
+print(df.describe())
+
+# 6. Valor total del inventario activo
+total_inventario = df_activos["valor_inventario"].sum()
+print(f"\nValor total inventario activo: ${total_inventario:,.0f}")</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <nav style="display:flex;justify-content:space-between;align-items:center;padding:var(--sp-8) 0;border-top:1px solid var(--border-faint);margin-top:var(--sp-8);">
+          <a href="11_funciones.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            11. Funciones
+          </a>
+          <a href="13_numpy_algebra.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            13. NumPy y álgebra lineal
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </nav>
+        <footer class="page-footer"><span>Grow Up Data Analytics · Python para Ciencia de Datos</span></footer>
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/copy-code.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/tabs.js"></script>
+  <script src="../js/theme.js"></script>
+</body>
+</html>

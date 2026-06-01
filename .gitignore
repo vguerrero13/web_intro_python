@@ -1,0 +1,38 @@
+# ── Claude Code ──────────────────────────────────────
+.claude/
+
+# ── Python ───────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ── OS ───────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+
+# ── Editores ─────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Logs / temporales ────────────────────────────────
+*.log
+*.tmp
+*.bak
+
+#Archivos MD
+COMO_AGREGAR_PAGINAS.md
+PROMPT_GrowUpDataAnalytics.md
+*.py

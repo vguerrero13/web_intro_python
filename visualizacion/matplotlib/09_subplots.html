@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subplots — Matplotlib · Grow Up Data Analytics</title>
+  <meta name="description" content="plt.subplots(), GridSpec y subplot_mosaic para crear dashboards y layouts complejos con múltiples gráficos relacionados.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+
+  <link rel="stylesheet" href="../../styles/main.css">
+  <link rel="stylesheet" href="../../styles/sidebar.css">
+  <link rel="stylesheet" href="../../styles/code.css">
+  <link rel="stylesheet" href="../../styles/animations.css">
+  <link rel="stylesheet" href="../../styles/charts.css">
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="app-shell" data-page="matplotlib-subplots">
+
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-logo-area">
+      <a href="../../index.html" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="../../assets/Logo.png" alt="Grow Up Data Analytics"
+             style="height:30px;width:auto;display:block;"
+             onerror="this.style.display='none'">
+      </a>
+    </div>
+    <button class="header-nav-toggle" id="hamburger" aria-label="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html" class="breadcrumb-item">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Visualización</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Matplotlib</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">09. Subplots</span>
+    </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+  </header>
+
+  <div class="app-body">
+
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del curso">
+      <div class="sidebar-mobile-header">
+        <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:var(--w-semibold);color:var(--text-primary);">Grow Up <span style="color:var(--accent);">Data Analytics</span></div>
+        <button class="sidebar-mobile-close" id="sidebarClose" aria-label="Cerrar menú">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+            <nav class="sidebar-nav">
+        <div class="nav-section collapsed" data-section="fundamentos">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">01</span><span>Fundamentos</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../../fundamentos/01_comentarios.html" class="nav-item"><span class="nav-item-number">01</span>Comentarios</a></li>
+            <li><a href="../../fundamentos/02_operaciones_aritmeticas.html" class="nav-item"><span class="nav-item-number">02</span>Operaciones aritméticas</a></li>
+            <li><a href="../../fundamentos/03_variables_tipos.html" class="nav-item"><span class="nav-item-number">03</span>Variables y tipos</a></li>
+            <li><a href="../../fundamentos/04_strings_metodos.html" class="nav-item"><span class="nav-item-number">04</span>Strings — métodos</a></li>
+            <li><a href="../../fundamentos/05_listas.html" class="nav-item"><span class="nav-item-number">05</span>Listas</a></li>
+            <li><a href="../../fundamentos/06_tuplas.html" class="nav-item"><span class="nav-item-number">06</span>Tuplas</a></li>
+            <li><a href="../../fundamentos/07_sets.html" class="nav-item"><span class="nav-item-number">07</span>Sets</a></li>
+            <li><a href="../../fundamentos/08_diccionarios.html" class="nav-item"><span class="nav-item-number">08</span>Diccionarios</a></li>
+            <li><a href="../../fundamentos/09_bucles.html" class="nav-item"><span class="nav-item-number">09</span>Bucles</a></li>
+            <li><a href="../../fundamentos/10_condicionales.html" class="nav-item"><span class="nav-item-number">10</span>Condicionales</a></li>
+            <li><a href="../../fundamentos/11_funciones.html" class="nav-item"><span class="nav-item-number">11</span>Funciones</a></li>
+            <li><a href="../../fundamentos/12_dataframes_intro.html" class="nav-item"><span class="nav-item-number">12</span>DataFrames — intro</a></li>
+            <li><a href="../../fundamentos/13_numpy_algebra.html" class="nav-item"><span class="nav-item-number">13</span>NumPy y álgebra lineal</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="manipulacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">02</span><span>Manipulación</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../../manipulacion/01_importacion_csv.html" class="nav-item"><span class="nav-item-number">01</span>Importar CSV</a></li>
+            <li><a href="../../manipulacion/02_importacion_excel.html" class="nav-item"><span class="nav-item-number">02</span>Importar Excel</a></li>
+            <li><a href="../../manipulacion/03_importacion_sql.html" class="nav-item"><span class="nav-item-number">03</span>Importar SQL</a></li>
+            <li><a href="../../manipulacion/04_importacion_json.html" class="nav-item"><span class="nav-item-number">04</span>Importar JSON</a></li>
+            <li><a href="../../manipulacion/05_importacion_glob.html" class="nav-item"><span class="nav-item-number">05</span>Importar con Glob</a></li>
+            <li><a href="../../manipulacion/06_importacion_web.html" class="nav-item"><span class="nav-item-number">06</span>Importar de la web</a></li>
+            <li><a href="../../manipulacion/07_exploracion_carga.html" class="nav-item"><span class="nav-item-number">07</span>Exploración y carga</a></li>
+            <li><a href="../../manipulacion/08_filtrado_condicional.html" class="nav-item"><span class="nav-item-number">08</span>Filtrado condicional</a></li>
+            <li><a href="../../manipulacion/09_transformacion_columnas.html" class="nav-item"><span class="nav-item-number">09</span>Transformación</a></li>
+            <li><a href="../../manipulacion/10_agrupaciones.html" class="nav-item"><span class="nav-item-number">10</span>Agrupaciones</a></li>
+            <li><a href="../../manipulacion/11_limpieza_validacion.html" class="nav-item"><span class="nav-item-number">11</span>Limpieza y validación</a></li>
+            <li><a href="../../manipulacion/12_combinacion_fechas.html" class="nav-item"><span class="nav-item-number">12</span>Combinación y fechas</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section" data-section="visualizacion">
+          <button class="nav-section-toggle" aria-expanded="true"><span class="nav-section-number">03</span><span>Visualización</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li class="nav-subsection-label">Matplotlib</li>
+            <li><a href="01_line_plot.html" class="nav-item"><span class="nav-item-number">01</span>Line plot</a></li>
+            <li><a href="02_scatter_plot.html" class="nav-item"><span class="nav-item-number">02</span>Scatter plot</a></li>
+            <li><a href="03_bar_chart.html" class="nav-item"><span class="nav-item-number">03</span>Bar chart</a></li>
+            <li><a href="04_histogram.html" class="nav-item"><span class="nav-item-number">04</span>Histogram</a></li>
+            <li><a href="05_box_plot.html" class="nav-item"><span class="nav-item-number">05</span>Box plot</a></li>
+            <li><a href="06_violin_plot.html" class="nav-item"><span class="nav-item-number">06</span>Violin plot</a></li>
+            <li><a href="07_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>Heatmap</a></li>
+            <li><a href="08_pie_chart.html" class="nav-item"><span class="nav-item-number">08</span>Pie chart</a></li>
+            <li><a href="09_subplots.html" class="nav-item active"><span class="nav-item-number">09</span>Subplots</a></li>
+            <li class="nav-subsection-label">Seaborn</li>
+            <li><a href="../seaborn/01_sns_scatterplot.html" class="nav-item"><span class="nav-item-number">01</span>sns.scatterplot</a></li>
+            <li><a href="../seaborn/02_sns_lineplot.html" class="nav-item"><span class="nav-item-number">02</span>sns.lineplot</a></li>
+            <li><a href="../seaborn/03_sns_barplot.html" class="nav-item"><span class="nav-item-number">03</span>sns.barplot</a></li>
+            <li><a href="../seaborn/04_sns_boxplot.html" class="nav-item"><span class="nav-item-number">04</span>sns.boxplot</a></li>
+            <li><a href="../seaborn/05_sns_violinplot.html" class="nav-item"><span class="nav-item-number">05</span>sns.violinplot</a></li>
+            <li><a href="../seaborn/06_sns_histplot.html" class="nav-item"><span class="nav-item-number">06</span>sns.histplot</a></li>
+            <li><a href="../seaborn/07_sns_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>sns.heatmap</a></li>
+            <li><a href="../seaborn/08_sns_pairplot.html" class="nav-item"><span class="nav-item-number">08</span>sns.pairplot</a></li>
+            <li><a href="../seaborn/09_sns_regplot.html" class="nav-item"><span class="nav-item-number">09</span>sns.regplot</a></li>
+            <li><a href="../seaborn/10_sns_facetgrid.html" class="nav-item"><span class="nav-item-number">10</span>sns.FacetGrid</a></li>
+            <li class="nav-subsection-label">Plotly Express</li>
+            <li><a href="../plotly/01_px_scatter.html" class="nav-item"><span class="nav-item-number">01</span>px.scatter</a></li>
+            <li><a href="../plotly/02_px_line.html" class="nav-item"><span class="nav-item-number">02</span>px.line</a></li>
+            <li><a href="../plotly/03_px_bar.html" class="nav-item"><span class="nav-item-number">03</span>px.bar</a></li>
+            <li><a href="../plotly/04_px_histogram.html" class="nav-item"><span class="nav-item-number">04</span>px.histogram</a></li>
+            <li><a href="../plotly/05_px_box.html" class="nav-item"><span class="nav-item-number">05</span>px.box</a></li>
+            <li><a href="../plotly/06_px_violin.html" class="nav-item"><span class="nav-item-number">06</span>px.violin</a></li>
+            <li><a href="../plotly/07_px_pie.html" class="nav-item"><span class="nav-item-number">07</span>px.pie</a></li>
+            <li><a href="../plotly/08_px_sunburst.html" class="nav-item"><span class="nav-item-number">08</span>px.sunburst</a></li>
+            <li><a href="../plotly/09_px_treemap.html" class="nav-item"><span class="nav-item-number">09</span>px.treemap</a></li>
+            <li><a href="../plotly/10_px_choropleth.html" class="nav-item"><span class="nav-item-number">10</span>px.choropleth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+    <main class="main-content">
+      <article class="content-wrapper">
+
+        <header class="topic-header">
+          <div class="module-tag">Módulo 3 — Visualización · Matplotlib</div>
+          <h1 class="topic-title">Subplots — Múltiples Gráficos en una Figura</h1>
+          <p class="topic-description">
+            <code>plt.subplots()</code>, <code>GridSpec</code> y <code>subplot_mosaic</code> para crear
+            dashboards y layouts complejos con múltiples gráficos relacionados.
+          </p>
+          <div class="topic-meta">
+            <span>⏱ Lectura: ~10 min</span>
+            <span>📊 Nivel: Básico–Intermedio</span>
+            <span>📉 Matplotlib 3.x</span>
+          </div>
+        </header>
+
+        <div class="tab-container" data-tab-group="subplots">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn" data-tab="concepto" role="tab">¿Cuándo usarlo?</button>
+            <button class="tab-btn" data-tab="parametros" role="tab">Parámetros</button>
+            <button class="tab-btn" data-tab="ejemplos" role="tab">Ejemplos</button>
+            <button class="tab-btn" data-tab="variantes" role="tab">Variantes</button>
+            <button class="tab-btn" data-tab="ejercicio" role="tab">Ejercicio</button>
+          </div>
+
+          <!-- ── TAB: CUÁNDO USARLO ── -->
+          <div class="tab-panel prose" data-panel="concepto">
+            <h2>¿Cuándo usar Subplots?</h2>
+            <p>
+              Los subplots permiten combinar múltiples gráficos en una sola figura, compartiendo contexto
+              visual. Son la base de cualquier <strong>dashboard estático</strong> en Matplotlib.
+            </p>
+
+            <h3>Las 3 formas de crear subplots</h3>
+            <table class="comparison-table">
+              <thead><tr><th>Método</th><th>Cuándo usar</th><th>Flexibilidad</th></tr></thead>
+              <tbody>
+                <tr><td><code>plt.subplots(nrows, ncols)</code></td><td>Grid regular (todos iguales)</td><td>Básica</td></tr>
+                <tr><td><code>GridSpec</code></td><td>Grids con tamaños distintos</td><td>Alta</td></tr>
+                <tr><td><code>subplot_mosaic</code></td><td>Layouts arbitrarios con nombres</td><td>Máxima (Mpl 3.3+)</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Estructura básica con subplots()</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+# Grid 2x2: devuelve fig y array 2D de axes
+fig, axes = plt.subplots(2, 2, figsize=(10, 8))
+
+# Acceder a cada ax por índice
+axes[0, 0].plot([1, 2, 3])      # arriba izquierda
+axes[0, 1].bar([1, 2], [3, 4])  # arriba derecha
+axes[1, 0].scatter([1], [2])    # abajo izquierda
+axes[1, 1].hist([1, 2, 2, 3])   # abajo derecha
+
+# Si es una sola fila: axes es 1D
+fig, axes = plt.subplots(1, 3, figsize=(12, 4))
+axes[0].plot(...)   # axes es array 1D
+
+plt.tight_layout()
+plt.show()</code></pre>
+            </div>
+
+            <div class="info-box info-box--info">
+              <span class="info-box-icon">ℹ️</span>
+              <span><strong>axes.flat:</strong> itera sobre todos los axes de un array multidimensional en orden (fila 0, fila 1, …). Muy útil para aplicar estilo a todos a la vez: <code>for ax in axes.flat: ax.set_facecolor(...)</code></span>
+            </div>
+          </div>
+
+          <!-- ── TAB: PARÁMETROS ── -->
+          <div class="tab-panel" data-panel="parametros">
+            <div class="prose" style="margin-bottom:var(--sp-6);">
+              <h2>Parámetros de plt.subplots(nrows, ncols, ...)</h2>
+            </div>
+            <div class="method-grid">
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">nrows / ncols</code><span class="method-badge">int · default=1</span></div>
+                <p class="method-desc">Número de filas y columnas del grid. El producto total = número de subplots.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">fig, axes = plt.subplots(2, 3)  # 6 subplots en 2 filas
+fig, ax   = plt.subplots()      # 1 solo subplot</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">figsize</code><span class="method-badge">tuple (width, height) · pulgadas</span></div>
+                <p class="method-desc">Tamaño total de la figura en pulgadas. Regla general: <code>4-5 pulgadas por subplot</code> en cada dimensión.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">fig, axes = plt.subplots(2, 2, figsize=(12, 8))
+# 12 ancho × 8 alto para 4 subplots</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">sharex / sharey</code><span class="method-badge">bool | "col" | "row" · default=False</span></div>
+                <p class="method-desc">Vincula los ejes entre subplots: <code>True</code> = todos comparten, <code>"col"</code> = comparten por columna, <code>"row"</code> = por fila. Permite zoom sincronizado.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">fig, axes = plt.subplots(2, 1, sharex=True)
+# Al hacer zoom en un subplot, el otro sigue</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">gridspec_kw</code><span class="method-badge">dict · default=None</span></div>
+                <p class="method-desc">Parámetros extra para el GridSpec interno. Permite proporciones de ancho y alto distintas entre filas/columnas.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">fig, axes = plt.subplots(1, 2,
+    gridspec_kw={"width_ratios": [2, 1]})
+# Primera columna = 2x el ancho de la segunda</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">plt.tight_layout() / fig.suptitle()</code><span class="method-badge">función de figura</span></div>
+                <p class="method-desc"><code>tight_layout()</code> ajusta automáticamente los márgenes para que los subplots no se solapen. <code>fig.suptitle()</code> añade un título global a toda la figura.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">fig.suptitle("Dashboard de Ventas 2024",
+             fontsize=14, color="white",
+             fontweight="bold", y=1.02)
+plt.tight_layout()
+plt.show()</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">plt.subplots_adjust()</code><span class="method-badge">espaciado manual</span></div>
+                <p class="method-desc">Control manual del espaciado entre subplots. <code>hspace</code>: espacio vertical, <code>wspace</code>: espacio horizontal. Valores entre 0 y 1.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">plt.subplots_adjust(hspace=0.4, wspace=0.3)
+# hspace = altura del espacio / altura del subplot</code></pre></div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ── TAB: EJEMPLOS ── -->
+          <div class="tab-panel prose" data-panel="ejemplos">
+
+            <!-- CHART: generado con generate_charts.py -->
+            <div class="chart-img-block">
+              <img src="../../assets/charts/matplotlib/09_subplots.png"
+                   alt="Gráfico generado con Matplotlib · Python"
+                   loading="lazy">
+              <div class="chart-img-caption">Generado con Matplotlib · Python</div>
+            </div>
+
+            <h2>Ejemplo 1: Dashboard 2×2 con 4 tipos de gráfico</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+np.random.seed(42)
+meses  = range(1, 13)
+ventas = np.random.randint(2000, 6000, 12)
+
+fig, axes = plt.subplots(2, 2, figsize=(12, 8))
+fig.patch.set_facecolor("#0d1117")
+fig.suptitle("Dashboard de Ventas 2024",
+             fontsize=14, fontweight="bold", color="white", y=1.02)
+
+# Top-left: line plot
+axes[0,0].plot(meses, ventas, color="#00c8c0",
+               linewidth=2, marker="o", markersize=4)
+axes[0,0].set_title("Ventas mensuales", color="white")
+axes[0,0].fill_between(meses, ventas, alpha=0.15, color="#00c8c0")
+
+# Top-right: bar chart
+colores_bar = ["#f9b62d" if v == ventas.max() else "#215895" for v in ventas]
+axes[0,1].bar(meses, ventas, color=colores_bar, alpha=0.85, edgecolor="#0d1117")
+axes[0,1].set_title("Barras mensuales", color="white")
+
+# Bottom-left: scatter
+x = np.random.randn(100)
+y = x * 2 + np.random.randn(100)
+axes[1,0].scatter(x, y, color="#f9b62d", alpha=0.6, s=30, edgecolors="none")
+axes[1,0].set_title("Dispersion precio/ventas", color="white")
+
+# Bottom-right: histogram
+axes[1,1].hist(ventas, bins=8, color="#056d80",
+               alpha=0.8, edgecolor="#0d1117", rwidth=0.85)
+axes[1,1].set_title("Distribucion ventas", color="white")
+
+# Estilo común para todos
+for ax in axes.flat:
+    ax.set_facecolor("#13161e")
+    ax.tick_params(colors="#8a94a6")
+    for spine in ax.spines.values():
+        spine.set_edgecolor("#1e2232")
+    ax.grid(True, alpha=0.1, linestyle="--", color="white")
+
+plt.tight_layout()
+plt.show()</code></pre>
+            </div>
+
+            <h2>Ejemplo 2: GridSpec para tamaños desiguales</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import matplotlib.pyplot as plt
+import matplotlib.gridspec as gridspec
+import numpy as np
+
+np.random.seed(0)
+meses  = range(1, 13)
+ventas = np.random.randint(3000, 7000, 12)
+
+fig = plt.figure(figsize=(12, 6))
+fig.patch.set_facecolor("#0d1117")
+
+gs = gridspec.GridSpec(2, 3, figure=fig, hspace=0.4, wspace=0.3)
+
+ax_main = fig.add_subplot(gs[:, :2])   # 2 filas, primeras 2 columnas
+ax_tr   = fig.add_subplot(gs[0, 2])    # fila 0, columna 2
+ax_br   = fig.add_subplot(gs[1, 2])    # fila 1, columna 2
+
+# Gráfico principal — línea con área
+ax_main.plot(meses, ventas, color="#00c8c0", linewidth=2.5, marker="o", markersize=5)
+ax_main.fill_between(meses, ventas, alpha=0.2, color="#00c8c0")
+ax_main.set_title("Ventas mensuales 2024", color="white", fontsize=12)
+
+# Top right — histograma
+ax_tr.hist(ventas, bins=6, color="#215895", alpha=0.8, edgecolor="#0d1117")
+ax_tr.set_title("Distribucion", color="white", fontsize=10)
+
+# Bottom right — scatter residuos
+ax_br.scatter(meses, ventas - ventas.mean(),
+              color="#f9b62d", alpha=0.8, s=40, edgecolors="none")
+ax_br.axhline(0, color="#8a94a6", linewidth=0.8, linestyle="--")
+ax_br.set_title("Variacion vs. media", color="white", fontsize=10)
+
+for ax in [ax_main, ax_tr, ax_br]:
+    ax.set_facecolor("#13161e")
+    ax.tick_params(colors="#8a94a6")
+    for spine in ax.spines.values():
+        spine.set_edgecolor("#1e2232")
+    ax.grid(True, alpha=0.1, linestyle="--", color="white")
+
+fig.suptitle("Dashboard ejecutivo — GridSpec layout",
+             fontsize=13, fontweight="bold", color="white", y=1.03)
+plt.show()</code></pre>
+            </div>
+
+            <h2>Ejemplo 3: subplot_mosaic (Matplotlib 3.3+)</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+np.random.seed(7)
+
+# Layout: A ocupa 2 columnas arriba, B es alto a la derecha
+# [["A","A","B"],
+#  ["C","D","B"]]
+fig, axes = plt.subplot_mosaic(
+    [["A","A","B"], ["C","D","B"]],
+    figsize=(12, 6)
+)
+fig.patch.set_facecolor("#0d1117")
+
+meses  = range(1, 13)
+ventas = np.random.randint(2000, 6000, 12)
+
+# A — linea principal (ancho completo arriba)
+axes["A"].plot(meses, ventas, color="#00c8c0", linewidth=2.5)
+axes["A"].fill_between(meses, ventas, alpha=0.15, color="#00c8c0")
+axes["A"].set_title("Tendencia anual", color="white")
+
+# B — boxplot vertical (alto a la derecha)
+bp = axes["B"].boxplot([np.random.normal(v, 200, 30) for v in [3000,4000,5000]],
+                        patch_artist=True,
+                        medianprops=dict(color="white", linewidth=2))
+for patch, c in zip(bp["boxes"], ["#00c8c0","#215895","#f9b62d"]):
+    patch.set_facecolor(c); patch.set_alpha(0.7)
+axes["B"].set_title("Distribuciones", color="white")
+
+# C — barras
+axes["C"].bar(range(1,7), np.random.randint(2000, 5000, 6),
+              color="#215895", alpha=0.8, edgecolor="#0d1117")
+axes["C"].set_title("Semestral", color="white")
+
+# D — scatter
+axes["D"].scatter(np.random.randn(50), np.random.randn(50),
+                  color="#f9b62d", alpha=0.7, s=30, edgecolors="none")
+axes["D"].set_title("Correlacion", color="white")
+
+for ax in axes.values():
+    ax.set_facecolor("#13161e")
+    ax.tick_params(colors="#8a94a6")
+    for spine in ax.spines.values():
+        spine.set_edgecolor("#1e2232")
+    ax.grid(True, alpha=0.1, linestyle="--", color="white")
+
+fig.suptitle("Dashboard — subplot_mosaic",
+             fontsize=13, fontweight="bold", color="white")
+plt.tight_layout()
+plt.show()</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: VARIANTES ── -->
+          <div class="tab-panel prose" data-panel="variantes">
+            <h2>Variantes y técnicas avanzadas</h2>
+
+            <h3>sharex / sharey — ejes vinculados para comparación</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+np.random.seed(42)
+x = np.linspace(0, 10, 100)
+
+fig, axes = plt.subplots(3, 1, figsize=(10, 8),
+                          sharex=True)  # eje x vinculado
+fig.patch.set_facecolor("#0d1117")
+
+signals = [
+    (np.sin(x) + np.random.randn(100)*0.1, "#00c8c0", "Temperatura"),
+    (np.cos(x*1.5) + np.random.randn(100)*0.15, "#215895", "Humedad"),
+    (np.sin(x*0.5) * 2 + np.random.randn(100)*0.2, "#f9b62d", "Presion"),
+]
+
+for ax, (signal, color, label) in zip(axes, signals):
+    ax.plot(x, signal, color=color, linewidth=1.5)
+    ax.set_ylabel(label, color="#8a94a6", fontsize=9)
+    ax.set_facecolor("#13161e")
+    ax.tick_params(colors="#8a94a6")
+    for spine in ax.spines.values():
+        spine.set_edgecolor("#1e2232")
+    ax.grid(True, alpha=0.1, linestyle="--", color="white")
+
+axes[-1].set_xlabel("Tiempo (s)", color="#8a94a6")
+fig.suptitle("Senales multiples — eje x compartido",
+             fontsize=13, fontweight="bold", color="white")
+plt.tight_layout()
+plt.show()</code></pre>
+            </div>
+
+            <h3>inset_axes — panel de zoom dentro de un gráfico</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import matplotlib.pyplot as plt
+from mpl_toolkits.axes_grid1.inset_locator import inset_axes
+import numpy as np
+
+np.random.seed(42)
+x = np.linspace(0, 100, 500)
+y = np.sin(x * 0.1) + np.random.randn(500) * 0.2
+
+fig, ax = plt.subplots(figsize=(10, 5))
+fig.patch.set_facecolor("#0d1117")
+ax.set_facecolor("#13161e")
+
+ax.plot(x, y, color="#00c8c0", linewidth=1.5, alpha=0.8)
+ax.set_title("Serie completa con panel de zoom",
+             color="white", fontsize=13, fontweight="bold")
+ax.set_xlabel("Tiempo", color="#8a94a6")
+ax.tick_params(colors="#8a94a6")
+for spine in ax.spines.values(): spine.set_edgecolor("#1e2232")
+ax.grid(True, alpha=0.1, linestyle="--", color="white")
+
+# Crear panel de zoom (inset) en el interior
+ax_inset = inset_axes(ax, width="35%", height="40%", loc="upper right",
+                       bbox_to_anchor=ax.bbox, bbox_transform=ax.transAxes)
+ax_inset.plot(x[200:280], y[200:280], color="#f9b62d", linewidth=2)
+ax_inset.set_facecolor("#1e2232")
+ax_inset.tick_params(colors="#8a94a6", labelsize=7)
+for spine in ax_inset.spines.values():
+    spine.set_edgecolor("#00c8c0")
+ax_inset.set_title("Zoom t=20-28", color="white", fontsize=8)
+
+plt.tight_layout()
+plt.show()</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: EJERCICIO ── -->
+          <div class="tab-panel" data-panel="ejercicio">
+            <div class="exercise-block">
+              <div class="exercise-header">
+                <div class="exercise-icon">🧪</div>
+                <h3>Ejercicio: dashboard de 4 paneles desde un mismo dataset</h3>
+              </div>
+              <p>Crea un dashboard 2×2 que muestre 4 perspectivas distintas del mismo dataset de ventas: evolución temporal, distribución, por categoría y correlación.</p>
+
+              <ul>
+                <li>Panel A (arriba-izquierda): línea de ventas mensuales con área rellena</li>
+                <li>Panel B (arriba-derecha): histograma de distribución de ventas</li>
+                <li>Panel C (abajo-izquierda): barras por categoría de producto</li>
+                <li>Panel D (abajo-derecha): scatter ventas vs. precio</li>
+                <li>Aplica <code>fig.suptitle()</code> y estilo oscuro a todos los panels</li>
+              </ul>
+
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span></div><button class="copy-btn"></button></div>
+                <pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+np.random.seed(2024)
+# Dataset compartido
+n = 200
+precio    = np.random.uniform(10, 500, n)
+ventas    = 1000 / precio * np.random.uniform(0.7, 1.3, n)
+meses     = range(1, 13)
+v_mensual = np.random.randint(3000, 8000, 12)
+cats      = ["Elec.", "Ropa", "Hogar", "Alim.", "Dep."]
+v_cats    = np.random.randint(5000, 20000, 5)
+
+fig, axes = plt.subplots(2, 2, figsize=(12, 8))
+fig.patch.set_facecolor("#0d1117")
+
+# TODO A: Line plot v_mensual en axes[0,0]
+# TODO B: Histograma de ventas en axes[0,1]
+# TODO C: Barras v_cats en axes[1,0]
+# TODO D: Scatter precio vs ventas en axes[1,1]
+# TODO: fig.suptitle + estilo oscuro en axes.flat</code></pre>
+              </div>
+
+              <details class="solution-details">
+                <summary>Ver solución</summary>
+                <div>
+                  <div class="code-block">
+                    <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Solución</span></div><button class="copy-btn"></button></div>
+                    <pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+np.random.seed(2024)
+n = 200
+precio    = np.random.uniform(10, 500, n)
+ventas    = 1000 / precio * np.random.uniform(0.7, 1.3, n)
+meses     = range(1, 13)
+v_mensual = np.random.randint(3000, 8000, 12)
+cats      = ["Elec.", "Ropa", "Hogar", "Alim.", "Dep."]
+v_cats    = np.random.randint(5000, 20000, 5)
+
+fig, axes = plt.subplots(2, 2, figsize=(12, 8))
+fig.patch.set_facecolor("#0d1117")
+fig.suptitle("Dashboard de Ventas — 4 perspectivas",
+             fontsize=14, fontweight="bold", color="white", y=1.02)
+
+# A. Línea temporal
+axes[0,0].plot(meses, v_mensual, color="#00c8c0",
+               linewidth=2.5, marker="o", markersize=5)
+axes[0,0].fill_between(meses, v_mensual, alpha=0.2, color="#00c8c0")
+axes[0,0].set_title("Ventas mensuales", color="white", fontsize=11)
+axes[0,0].set_xlabel("Mes", color="#8a94a6", fontsize=9)
+axes[0,0].set_ylabel("Ventas ($)", color="#8a94a6", fontsize=9)
+
+# B. Histograma
+axes[0,1].hist(ventas, bins=20, color="#056d80",
+               alpha=0.85, edgecolor="#0d1117", rwidth=0.9)
+axes[0,1].set_title("Distribucion de ventas", color="white", fontsize=11)
+axes[0,1].set_xlabel("Unidades", color="#8a94a6", fontsize=9)
+
+# C. Barras por categoría
+bar_colors = ["#00c8c0","#056d80","#215895","#f9b62d","#6b7280"]
+axes[1,0].bar(cats, v_cats, color=bar_colors, alpha=0.85, edgecolor="#0d1117")
+axes[1,0].set_title("Ventas por categoria", color="white", fontsize=11)
+axes[1,0].set_ylabel("Ventas ($)", color="#8a94a6", fontsize=9)
+
+# D. Scatter
+sc = axes[1,1].scatter(precio, ventas,
+                        c=ventas, cmap="YlGn",
+                        alpha=0.6, s=25, edgecolors="none")
+axes[1,1].set_title("Precio vs. Unidades", color="white", fontsize=11)
+axes[1,1].set_xlabel("Precio ($)", color="#8a94a6", fontsize=9)
+axes[1,1].set_ylabel("Unidades", color="#8a94a6", fontsize=9)
+fig.colorbar(sc, ax=axes[1,1], label="Unidades")
+
+# Estilo oscuro para todos
+for ax in axes.flat:
+    ax.set_facecolor("#13161e")
+    ax.tick_params(colors="#8a94a6", labelsize=8)
+    for spine in ax.spines.values():
+        spine.set_edgecolor("#1e2232")
+    ax.grid(True, alpha=0.1, linestyle="--", color="white")
+
+plt.tight_layout()
+plt.show()</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+        </div><!-- /tab-container -->
+
+        <nav style="display:flex;justify-content:space-between;align-items:center;padding:var(--sp-8) 0;border-top:1px solid var(--border-faint);margin-top:var(--sp-8);">
+          <a href="08_pie_chart.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            08. Pie chart
+          </a>
+          <a href="../seaborn/01_sns_scatterplot.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            01. sns.scatterplot
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </nav>
+
+        <footer class="page-footer">
+          <span>Grow Up Data Analytics · Python para Ciencia de Datos</span>
+        </footer>
+
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../../js/progress.js"></script>
+  <script src="../../js/copy-code.js"></script>
+  <script src="../../js/navigation.js"></script>
+  <script src="../../js/tabs.js"></script>
+  <script src="../../js/theme.js"></script>
+</body>
+</html>

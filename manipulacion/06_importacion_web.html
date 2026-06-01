@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Scraping e Importación desde la Web — Manipulación · Grow Up Data Analytics</title>
+  <meta name="description" content="Extrae tablas HTML con pd.read_html(), scraping básico con BeautifulSoup y consumo de APIs REST. De internet a tu DataFrame en minutos.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/sidebar.css">
+  <link rel="stylesheet" href="../styles/code.css">
+  <link rel="stylesheet" href="../styles/animations.css">
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="app-shell" data-page="manipulacion-web">
+
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-logo-area">
+      <a href="../index.html" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="../assets/Logo.png" alt="Grow Up Data Analytics"
+             style="height:30px;width:auto;display:block;"
+             onerror="this.style.display='none'">
+      </a>
+    </div>
+    <button class="header-nav-toggle" id="hamburger" aria-label="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html" class="breadcrumb-item">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Manipulación</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">06. Importar de la web</span>
+    </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+  </header>
+
+  <div class="app-body">
+
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del curso">
+      <div class="sidebar-mobile-header">
+        <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:var(--w-semibold);color:var(--text-primary);">Grow Up <span style="color:var(--accent);">Data Analytics</span></div>
+        <button class="sidebar-mobile-close" id="sidebarClose" aria-label="Cerrar menú">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+            <nav class="sidebar-nav">
+        <div class="nav-section collapsed" data-section="fundamentos">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">01</span><span>Fundamentos</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../fundamentos/01_comentarios.html" class="nav-item"><span class="nav-item-number">01</span>Comentarios</a></li>
+            <li><a href="../fundamentos/02_operaciones_aritmeticas.html" class="nav-item"><span class="nav-item-number">02</span>Operaciones aritméticas</a></li>
+            <li><a href="../fundamentos/03_variables_tipos.html" class="nav-item"><span class="nav-item-number">03</span>Variables y tipos</a></li>
+            <li><a href="../fundamentos/04_strings_metodos.html" class="nav-item"><span class="nav-item-number">04</span>Strings — métodos</a></li>
+            <li><a href="../fundamentos/05_listas.html" class="nav-item"><span class="nav-item-number">05</span>Listas</a></li>
+            <li><a href="../fundamentos/06_tuplas.html" class="nav-item"><span class="nav-item-number">06</span>Tuplas</a></li>
+            <li><a href="../fundamentos/07_sets.html" class="nav-item"><span class="nav-item-number">07</span>Sets</a></li>
+            <li><a href="../fundamentos/08_diccionarios.html" class="nav-item"><span class="nav-item-number">08</span>Diccionarios</a></li>
+            <li><a href="../fundamentos/09_bucles.html" class="nav-item"><span class="nav-item-number">09</span>Bucles</a></li>
+            <li><a href="../fundamentos/10_condicionales.html" class="nav-item"><span class="nav-item-number">10</span>Condicionales</a></li>
+            <li><a href="../fundamentos/11_funciones.html" class="nav-item"><span class="nav-item-number">11</span>Funciones</a></li>
+            <li><a href="../fundamentos/12_dataframes_intro.html" class="nav-item"><span class="nav-item-number">12</span>DataFrames — intro</a></li>
+            <li><a href="../fundamentos/13_numpy_algebra.html" class="nav-item"><span class="nav-item-number">13</span>NumPy y álgebra lineal</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section" data-section="manipulacion">
+          <button class="nav-section-toggle" aria-expanded="true"><span class="nav-section-number">02</span><span>Manipulación</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="01_importacion_csv.html" class="nav-item"><span class="nav-item-number">01</span>Importar CSV</a></li>
+            <li><a href="02_importacion_excel.html" class="nav-item"><span class="nav-item-number">02</span>Importar Excel</a></li>
+            <li><a href="03_importacion_sql.html" class="nav-item"><span class="nav-item-number">03</span>Importar SQL</a></li>
+            <li><a href="04_importacion_json.html" class="nav-item"><span class="nav-item-number">04</span>Importar JSON</a></li>
+            <li><a href="05_importacion_glob.html" class="nav-item"><span class="nav-item-number">05</span>Importar con Glob</a></li>
+            <li><a href="06_importacion_web.html" class="nav-item active"><span class="nav-item-number">06</span>Importar de la web</a></li>
+            <li><a href="07_exploracion_carga.html" class="nav-item"><span class="nav-item-number">07</span>Exploración y carga</a></li>
+            <li><a href="08_filtrado_condicional.html" class="nav-item"><span class="nav-item-number">08</span>Filtrado condicional</a></li>
+            <li><a href="09_transformacion_columnas.html" class="nav-item"><span class="nav-item-number">09</span>Transformación</a></li>
+            <li><a href="10_agrupaciones.html" class="nav-item"><span class="nav-item-number">10</span>Agrupaciones</a></li>
+            <li><a href="11_limpieza_validacion.html" class="nav-item"><span class="nav-item-number">11</span>Limpieza y validación</a></li>
+            <li><a href="12_combinacion_fechas.html" class="nav-item"><span class="nav-item-number">12</span>Combinación y fechas</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="visualizacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">03</span><span>Visualización</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li class="nav-subsection-label">Matplotlib</li>
+            <li><a href="../visualizacion/matplotlib/01_line_plot.html" class="nav-item"><span class="nav-item-number">01</span>Line plot</a></li>
+            <li><a href="../visualizacion/matplotlib/02_scatter_plot.html" class="nav-item"><span class="nav-item-number">02</span>Scatter plot</a></li>
+            <li><a href="../visualizacion/matplotlib/03_bar_chart.html" class="nav-item"><span class="nav-item-number">03</span>Bar chart</a></li>
+            <li><a href="../visualizacion/matplotlib/04_histogram.html" class="nav-item"><span class="nav-item-number">04</span>Histogram</a></li>
+            <li><a href="../visualizacion/matplotlib/05_box_plot.html" class="nav-item"><span class="nav-item-number">05</span>Box plot</a></li>
+            <li><a href="../visualizacion/matplotlib/06_violin_plot.html" class="nav-item"><span class="nav-item-number">06</span>Violin plot</a></li>
+            <li><a href="../visualizacion/matplotlib/07_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>Heatmap</a></li>
+            <li><a href="../visualizacion/matplotlib/08_pie_chart.html" class="nav-item"><span class="nav-item-number">08</span>Pie chart</a></li>
+            <li><a href="../visualizacion/matplotlib/09_subplots.html" class="nav-item"><span class="nav-item-number">09</span>Subplots</a></li>
+            <li class="nav-subsection-label">Seaborn</li>
+            <li><a href="../visualizacion/seaborn/01_sns_scatterplot.html" class="nav-item"><span class="nav-item-number">01</span>sns.scatterplot</a></li>
+            <li><a href="../visualizacion/seaborn/02_sns_lineplot.html" class="nav-item"><span class="nav-item-number">02</span>sns.lineplot</a></li>
+            <li><a href="../visualizacion/seaborn/03_sns_barplot.html" class="nav-item"><span class="nav-item-number">03</span>sns.barplot</a></li>
+            <li><a href="../visualizacion/seaborn/04_sns_boxplot.html" class="nav-item"><span class="nav-item-number">04</span>sns.boxplot</a></li>
+            <li><a href="../visualizacion/seaborn/05_sns_violinplot.html" class="nav-item"><span class="nav-item-number">05</span>sns.violinplot</a></li>
+            <li><a href="../visualizacion/seaborn/06_sns_histplot.html" class="nav-item"><span class="nav-item-number">06</span>sns.histplot</a></li>
+            <li><a href="../visualizacion/seaborn/07_sns_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>sns.heatmap</a></li>
+            <li><a href="../visualizacion/seaborn/08_sns_pairplot.html" class="nav-item"><span class="nav-item-number">08</span>sns.pairplot</a></li>
+            <li><a href="../visualizacion/seaborn/09_sns_regplot.html" class="nav-item"><span class="nav-item-number">09</span>sns.regplot</a></li>
+            <li><a href="../visualizacion/seaborn/10_sns_facetgrid.html" class="nav-item"><span class="nav-item-number">10</span>sns.FacetGrid</a></li>
+            <li class="nav-subsection-label">Plotly Express</li>
+            <li><a href="../visualizacion/plotly/01_px_scatter.html" class="nav-item"><span class="nav-item-number">01</span>px.scatter</a></li>
+            <li><a href="../visualizacion/plotly/02_px_line.html" class="nav-item"><span class="nav-item-number">02</span>px.line</a></li>
+            <li><a href="../visualizacion/plotly/03_px_bar.html" class="nav-item"><span class="nav-item-number">03</span>px.bar</a></li>
+            <li><a href="../visualizacion/plotly/04_px_histogram.html" class="nav-item"><span class="nav-item-number">04</span>px.histogram</a></li>
+            <li><a href="../visualizacion/plotly/05_px_box.html" class="nav-item"><span class="nav-item-number">05</span>px.box</a></li>
+            <li><a href="../visualizacion/plotly/06_px_violin.html" class="nav-item"><span class="nav-item-number">06</span>px.violin</a></li>
+            <li><a href="../visualizacion/plotly/07_px_pie.html" class="nav-item"><span class="nav-item-number">07</span>px.pie</a></li>
+            <li><a href="../visualizacion/plotly/08_px_sunburst.html" class="nav-item"><span class="nav-item-number">08</span>px.sunburst</a></li>
+            <li><a href="../visualizacion/plotly/09_px_treemap.html" class="nav-item"><span class="nav-item-number">09</span>px.treemap</a></li>
+            <li><a href="../visualizacion/plotly/10_px_choropleth.html" class="nav-item"><span class="nav-item-number">10</span>px.choropleth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+    <main class="main-content">
+      <article class="content-wrapper">
+
+        <header class="topic-header">
+          <div class="module-tag">Módulo 2 — Manipulación de datos</div>
+          <h1 class="topic-title">Web Scraping e Importación desde la Web</h1>
+          <p class="topic-description">
+            Extrae tablas HTML con <code>pd.read_html()</code>, scraping básico con <strong>BeautifulSoup</strong>
+            y consumo de APIs REST. De internet a tu DataFrame en minutos.
+          </p>
+          <div class="topic-meta">
+            <span>⏱ Lectura: ~10 min</span>
+            <span>📗 Nivel: Intermedio</span>
+            <span>🐼 pandas 2.x</span>
+          </div>
+        </header>
+
+        <div class="tab-container" data-tab-group="web">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn" data-tab="read_html" role="tab">pd.read_html()</button>
+            <button class="tab-btn" data-tab="beautifulsoup" role="tab">BeautifulSoup</button>
+            <button class="tab-btn" data-tab="apis" role="tab">APIs con requests</button>
+            <button class="tab-btn" data-tab="buenas_practicas" role="tab">Buenas prácticas</button>
+            <button class="tab-btn" data-tab="ejercicio" role="tab">Ejercicio</button>
+          </div>
+
+          <!-- ── TAB: pd.read_html() ── -->
+          <div class="tab-panel prose" data-panel="read_html">
+            <h2>pd.read_html() — tablas HTML en un paso</h2>
+            <p>
+              <code>pd.read_html()</code> analiza una página web o un string HTML y extrae
+              <strong>todas las tablas <code>&lt;table&gt;</code></strong> que encuentre,
+              devolviendo una <strong>lista de DataFrames</strong>. Es la forma más rápida de
+              obtener datos tabulares de internet sin necesidad de parsear HTML manualmente.
+            </p>
+
+            <div class="info-box info-box--tip">
+              <span class="info-box-icon">💡</span>
+              <span><strong>Devuelve una lista</strong>, no un solo DataFrame. Siempre debes seleccionar el índice correcto: <code>tables[0]</code>, <code>tables[1]</code>, etc.</span>
+            </div>
+
+            <h3>Firma completa</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">pd.read_html(
+    io,                  # URL, ruta, string HTML o file-like object
+    match=None,          # regex/string: solo tablas que contengan ese texto
+    header=0,            # fila(s) usada como encabezado
+    index_col=None,      # columna a usar como indice
+    thousands=",",       # separador de miles
+    decimal=".",         # separador decimal
+    attrs=None,          # dict de atributos HTML para filtrar tabla
+    na_values=None,      # valores adicionales a interpretar como NaN
+    flavor="lxml"        # parser: "lxml", "html5lib", "html.parser"
+)</code></pre>
+            </div>
+
+            <h3>Parámetros clave</h3>
+            <div class="method-grid">
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">io</code><span class="method-badge">str | Path | file-like</span></div>
+                <p class="method-desc">Origen de los datos. Puede ser una URL completa, una ruta local a un archivo HTML, un string con HTML crudo (via <code>StringIO</code>) o cualquier objeto file-like.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">from io import StringIO
+
+# URL directa
+tables = pd.read_html("https://en.wikipedia.org/wiki/Python_(programming_language)")
+
+# Archivo HTML local
+tables = pd.read_html("pagina_local.html")
+
+# String HTML en memoria
+html_str = "&lt;table&gt;&lt;tr&gt;&lt;th&gt;A&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;"
+tables = pd.read_html(StringIO(html_str))</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">match</code><span class="method-badge">str | regex · default=None</span></div>
+                <p class="method-desc">Filtra las tablas: solo devuelve aquellas cuyo texto contenga la expresión indicada. Muy útil cuando la página tiene muchas tablas y solo necesitas una específica.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python"># Solo tablas que contengan la palabra "Moneda"
+tables = pd.read_html(url, match="Moneda")
+
+# Con regex
+tables = pd.read_html(url, match=r"USD|EUR|GBP")</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">attrs</code><span class="method-badge">dict · default=None</span></div>
+                <p class="method-desc">Filtra tablas por atributos HTML (id, class, style, etc.). Equivale a hacer <code>soup.find("table", attrs=...)</code> pero integrado en <code>read_html</code>.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python"># Tabla con id especifico
+tables = pd.read_html(url, attrs={"id": "tabla-tipos-cambio"})
+
+# Tabla con clase CSS
+tables = pd.read_html(url, attrs={"class": "wikitable"})</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">thousands / decimal</code><span class="method-badge">str</span></div>
+                <p class="method-desc">Separadores numéricos, igual que en <code>pd.read_csv()</code>. Crítico para datos financieros donde los números pueden tener formato europeo o latinoamericano.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python"># Formato europeo: 1.234,56
+tables = pd.read_html(url, thousands=".", decimal=",")
+
+# Formato anglosajón (default): 1,234.56
+tables = pd.read_html(url, thousands=",", decimal=".")</code></pre></div>
+              </div>
+            </div>
+
+            <h3>Ejemplo: tipos de cambio desde Wikipedia</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import pandas as pd
+
+url = "https://en.wikipedia.org/wiki/ISO_4217"
+
+# Leer todas las tablas de la pagina
+tables = pd.read_html(url, match="Code")
+
+print(f"Tablas encontradas: {len(tables)}")
+
+# Explorar la primera tabla
+df = tables[0]
+print(df.shape)
+print(df.head())
+print(df.dtypes)
+
+# Limpiar nombres de columnas
+df.columns = df.columns.str.strip().str.lower().str.replace(" ", "_")
+
+# Filtrar monedas activas
+df_activas = df[df["num"].notna()].copy()
+print(f"Monedas activas: {len(df_activas)}")</code></pre>
+            </div>
+
+            <h3>Leer HTML desde un string (StringIO)</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import requests
+import pandas as pd
+from io import StringIO
+
+# Descargar el HTML manualmente (mas control)
+headers = {"User-Agent": "Mozilla/5.0 (compatible; DataBot/1.0)"}
+response = requests.get("https://ejemplo.com/tabla", headers=headers, timeout=10)
+response.raise_for_status()
+
+# Pasar el texto HTML a read_html via StringIO
+tables = pd.read_html(StringIO(response.text), match="Ventas")
+
+df = tables[0]
+print(df.head())</code></pre>
+            </div>
+
+            <div class="info-box info-box--warning">
+              <span class="info-box-icon">⚠️</span>
+              <span><code>pd.read_html()</code> requiere <strong>lxml</strong> o <strong>html5lib</strong> instalados: <code>pip install lxml html5lib</code>. Para URLs con JavaScript dinámico necesitarás Selenium o Playwright.</span>
+            </div>
+          </div>
+
+          <!-- ── TAB: BeautifulSoup ── -->
+          <div class="tab-panel prose" data-panel="beautifulsoup">
+            <h2>BeautifulSoup — parseo HTML avanzado</h2>
+            <p>
+              Cuando <code>pd.read_html()</code> no es suficiente (datos no tabulares, estructuras complejas,
+              múltiples páginas), <strong>BeautifulSoup</strong> ofrece un control total sobre el árbol HTML.
+            </p>
+
+            <h3>Flujo completo de scraping</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import requests
+from bs4 import BeautifulSoup
+import pandas as pd
+
+url = "https://example.com/tabla"
+headers = {"User-Agent": "Mozilla/5.0 (compatible; DataBot/1.0)"}
+response = requests.get(url, headers=headers, timeout=10)
+response.raise_for_status()  # lanza HTTPError si falla
+
+soup = BeautifulSoup(response.text, "lxml")
+
+# CSS selectors
+tabla = soup.select_one("table.datos")
+filas = soup.select("tr.data-row")
+
+# Extraer datos de filas
+datos = []
+for fila in filas:
+    celdas = fila.find_all("td")
+    if celdas:
+        datos.append({
+            "nombre": celdas[0].get_text(strip=True),
+            "valor": celdas[1].get_text(strip=True),
+            "fecha": celdas[2].get_text(strip=True)
+        })
+
+df = pd.DataFrame(datos)
+print(df.head())</code></pre>
+            </div>
+
+            <h3>Métodos de selección</h3>
+            <div class="method-grid">
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">.select(selector)</code><span class="method-badge">list[Tag]</span></div>
+                <p class="method-desc">Selecciona <strong>todos</strong> los elementos que coincidan con el selector CSS. Devuelve una lista (puede estar vacía). Usa la misma sintaxis que jQuery/CSS.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python"># Todos los &lt;tr&gt; dentro de &lt;tbody&gt;
+filas = soup.select("tbody tr")
+
+# Elementos con clase "precio"
+precios = soup.select(".precio")
+
+# Descendientes especificos
+celdas = soup.select("table#datos td.valor")</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">.select_one(selector)</code><span class="method-badge">Tag | None</span></div>
+                <p class="method-desc">Selecciona el <strong>primer</strong> elemento que coincida. Devuelve <code>None</code> si no encuentra nada. Equivalente a <code>querySelector</code> de JavaScript.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">tabla = soup.select_one("table.wikitable")
+titulo = soup.select_one("h1#titulo-principal")
+
+# Verificar antes de usar
+if tabla:
+    print("Tabla encontrada")</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">.find(tag, attrs)</code><span class="method-badge">Tag | None</span></div>
+                <p class="method-desc">Busca el primer elemento por nombre de etiqueta y/o atributos. Más explícito que <code>select_one</code> para búsquedas por atributos.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">tabla = soup.find("table", attrs={"id": "ventas-2024"})
+div = soup.find("div", class_="contenedor")
+enlace = soup.find("a", href=True)</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">.find_all(tag)</code><span class="method-badge">list[Tag]</span></div>
+                <p class="method-desc">Busca <strong>todos</strong> los elementos por etiqueta y/o atributos. Equivalente a <code>select()</code> pero usando nombre de etiqueta en lugar de selector CSS.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">todas_tablas = soup.find_all("table")
+todas_celdas = fila.find_all("td")
+todos_links  = soup.find_all("a", href=True)</code></pre></div>
+              </div>
+            </div>
+
+            <h3>Extracción de contenido</h3>
+            <div class="method-grid">
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">tag.get_text(strip=True)</code><span class="method-badge">str</span></div>
+                <p class="method-desc">Extrae todo el texto del elemento, eliminando etiquetas HTML. Con <code>strip=True</code> elimina espacios y saltos de línea al inicio y al final.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">celda = soup.select_one("td.precio")
+texto = celda.get_text(strip=True)   # "1.234,56"
+
+# Separador para elementos internos
+parrafo = soup.find("p")
+texto = parrafo.get_text(separator=" ", strip=True)</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">tag['attr'] / tag.get('attr')</code><span class="method-badge">str | None</span></div>
+                <p class="method-desc">Accede a atributos HTML. Usa <code>tag['attr']</code> si sabes que existe (lanza KeyError si no), o <code>tag.get('attr')</code> para obtener <code>None</code> de forma segura.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">enlace = soup.find("a")
+href   = enlace["href"]              # KeyError si no existe
+href   = enlace.get("href")         # None si no existe
+clases = enlace.get("class", [])    # lista de clases CSS</code></pre></div>
+              </div>
+            </div>
+
+            <h3>Navegación por el árbol</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">celda = soup.select_one("td.precio")
+
+# Navegar hacia arriba
+fila_padre  = celda.parent                 # &lt;tr&gt; que contiene la celda
+tabla       = celda.parent.parent          # &lt;tbody&gt; o &lt;table&gt;
+
+# Navegar hacia los hijos
+hijos       = list(celda.children)         # todos los hijos directos
+hijos_tags  = list(celda.descendants)      # todos los descendientes
+
+# Navegar a hermanos
+siguiente   = celda.next_sibling           # puede ser texto o Tag
+siguiente   = celda.find_next_sibling("td")  # siguiente &lt;td&gt; hermano
+anterior    = celda.find_previous_sibling("td")</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: APIs con requests ── -->
+          <div class="tab-panel prose" data-panel="apis">
+            <h2>APIs REST con requests</h2>
+            <p>
+              La mayoría de servicios modernos ofrecen una <strong>API REST</strong> que devuelve JSON.
+              Es la forma más limpia y estable de obtener datos desde internet: sin parsear HTML,
+              con estructura predecible y sin violar términos de servicio.
+            </p>
+
+            <h3>Petición GET básica con parámetros</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import requests
+import pandas as pd
+
+# GET con parametros
+params = {"format": "json", "limit": 100, "page": 1}
+headers = {"Authorization": "Bearer mi_token_api"}
+
+response = requests.get("https://api.ejemplo.com/ventas", params=params, headers=headers)
+response.raise_for_status()
+
+data = response.json()
+df = pd.json_normalize(data["results"])
+
+print(df.shape)
+print(df.dtypes)
+print(df.head())</code></pre>
+            </div>
+
+            <h3>Session para múltiples requests</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import requests
+import pandas as pd
+import time
+
+url = "https://api.ejemplo.com/ventas"
+todos_resultados = []
+
+# Session para multiples requests (reutiliza conexion TCP)
+with requests.Session() as session:
+    session.headers.update({"Authorization": "Bearer token"})
+
+    for pagina in range(1, 6):
+        resp = session.get(url, params={"page": pagina, "limit": 100})
+        resp.raise_for_status()
+
+        data = resp.json()
+        if not data["results"]:
+            break  # no hay mas paginas
+
+        todos_resultados.extend(data["results"])
+        time.sleep(0.5)  # respetar rate limit
+
+df = pd.DataFrame(todos_resultados)
+print(f"Total registros: {len(df)}")</code></pre>
+            </div>
+
+            <h3>Manejo de paginación y errores</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import requests
+import pandas as pd
+import time
+
+def fetch_all_pages(base_url, headers, params_base, max_pages=20):
+    """Descarga todas las paginas de una API paginada."""
+    resultados = []
+
+    with requests.Session() as session:
+        session.headers.update(headers)
+
+        for pagina in range(1, max_pages + 1):
+            try:
+                params = {**params_base, "page": pagina}
+                resp = session.get(base_url, params=params, timeout=10)
+                resp.raise_for_status()
+
+                data = resp.json()
+                items = data.get("results", data.get("data", []))
+
+                if not items:
+                    print(f"Fin en pagina {pagina}")
+                    break
+
+                resultados.extend(items)
+                print(f"Pagina {pagina}: {len(items)} items")
+
+                # Manejo de rate limit: si la API lo indica en headers
+                if int(resp.headers.get("X-RateLimit-Remaining", 1)) == 0:
+                    wait = int(resp.headers.get("Retry-After", 60))
+                    print(f"Rate limit alcanzado. Esperando {wait}s...")
+                    time.sleep(wait)
+                else:
+                    time.sleep(0.3)
+
+            except requests.exceptions.RequestException as e:
+                print(f"Error en pagina {pagina}: {e}")
+                break
+
+    return pd.DataFrame(resultados)
+
+
+df = fetch_all_pages(
+    base_url    = "https://api.ejemplo.com/pedidos",
+    headers     = {"Authorization": "Bearer mi_token"},
+    params_base = {"format": "json", "limit": 100}
+)
+print(df.shape)</code></pre>
+            </div>
+
+            <h3>pd.json_normalize() — JSON anidado a columnas planas</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import pandas as pd
+
+# JSON anidado tipico de una API
+data = [
+    {"id": 1, "monto": 500, "cliente": {"nombre": "Ana", "region": "Norte"}},
+    {"id": 2, "monto": 320, "cliente": {"nombre": "Luis", "region": "Sur"}}
+]
+
+# Sin normalizar: la columna "cliente" es un dict
+df_raw = pd.DataFrame(data)
+print(df_raw.dtypes)
+# id         int64
+# monto      int64
+# cliente    object  &lt;-- dict anidado!
+
+# Con json_normalize: expande el anidado automaticamente
+df = pd.json_normalize(data, sep="_")
+print(df.columns.tolist())
+# ['id', 'monto', 'cliente_nombre', 'cliente_region']
+
+# Normalizar datos dentro de una clave especifica
+data_con_items = {
+    "pagina": 1,
+    "resultados": [
+        {"id": 1, "producto": "A"},
+        {"id": 2, "producto": "B"}
+    ]
+}
+df = pd.json_normalize(data_con_items, record_path="resultados")</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: Buenas prácticas ── -->
+          <div class="tab-panel prose" data-panel="buenas_practicas">
+            <h2>Buenas prácticas de web scraping</h2>
+            <p>
+              El scraping responsable protege los servidores que consumes, evita que te bloqueen
+              y asegura que tu código sea mantenible. Estas reglas aplican tanto a scraping directo
+              como al consumo de APIs.
+            </p>
+
+            <div class="method-grid">
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">robots.txt</code><span class="method-badge">Verificar primero</span></div>
+                <p class="method-desc">Siempre revisa el archivo <code>robots.txt</code> antes de scrapear. Define qué partes del sitio permiten o prohíben el acceso automático. Ignorarlo puede resultar en bloqueos o problemas legales.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">import requests
+
+url = "https://ejemplo.com"
+robots = requests.get(url + "/robots.txt")
+print(robots.text)
+
+# User-agent: *
+# Disallow: /admin/
+# Disallow: /private/
+# Crawl-delay: 10   &lt;-- respetar este delay!</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">time.sleep()</code><span class="method-badge">Respetar rate limits</span></div>
+                <p class="method-desc">Introduce pausas entre requests para no sobrecargar el servidor. Un intervalo de 1-2 segundos es razonable para scraping general; respeta siempre el <code>Crawl-delay</code> del robots.txt.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">import time
+import random
+
+for url in lista_urls:
+    response = requests.get(url)
+    procesar(response)
+
+    # Pausa fija
+    time.sleep(1)
+
+    # Pausa aleatoria (menos detectable)
+    time.sleep(random.uniform(0.5, 2.0))</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">User-Agent</code><span class="method-badge">Identificarse</span></div>
+                <p class="method-desc">Configura un User-Agent descriptivo que identifique tu bot y proporcione un contacto. Esto es una buena práctica de cortesía y algunos sitios bloquean requests sin User-Agent.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">headers = {
+    "User-Agent": "Mozilla/5.0 (compatible; DataBot/1.0; +mailto:tu@email.com)"
+}</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">timeout</code><span class="method-badge">Evitar cuelgues</span></div>
+                <p class="method-desc">Siempre especifica un timeout. Sin él, tu script puede quedar colgado indefinidamente esperando una respuesta que nunca llega. Usa (connect_timeout, read_timeout) para mayor control.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python"># Timeout simple: 10 segundos totales
+response = requests.get(url, timeout=10)
+
+# Timeout separado: (conectar, leer)
+response = requests.get(url, timeout=(5, 30))</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">try/except</code><span class="method-badge">Manejo de errores</span></div>
+                <p class="method-desc">Envuelve siempre tus requests en bloques try/except. Los errores de red son frecuentes: timeouts, conexiones rechazadas, errores HTTP 4xx/5xx.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">try:
+    resp = requests.get(url, timeout=10)
+    resp.raise_for_status()
+    data = resp.json()
+except requests.exceptions.Timeout:
+    print(f"Timeout: {url}")
+except requests.exceptions.HTTPError as e:
+    print(f"HTTP {e.response.status_code}: {url}")
+except requests.exceptions.RequestException as e:
+    print(f"Error de red: {e}")</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">API > Scraping</code><span class="method-badge">Principio fundamental</span></div>
+                <p class="method-desc">Si un sitio ofrece una API oficial, úsala en lugar de scrapear su HTML. Las APIs son más estables, tienen datos estructurados y están diseñadas para el acceso programático.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python"># MAL: scrapear la web de Twitter
+# BIEN: usar la Twitter API v2
+
+# MAL: scrapear tablas de Yahoo Finance
+# BIEN: usar yfinance o la API de Yahoo
+
+import yfinance as yf
+df = yf.download("AAPL", start="2024-01-01")</code></pre></div>
+              </div>
+            </div>
+
+            <div class="info-box info-box--tip">
+              <span class="info-box-icon">💡</span>
+              <span><strong>Usa Session</strong> para múltiples requests al mismo host. Reutiliza la conexión TCP, configura headers una sola vez y es más eficiente que crear una nueva conexión por cada request.</span>
+            </div>
+          </div>
+
+          <!-- ── TAB: EJERCICIO ── -->
+          <div class="tab-panel" data-panel="ejercicio">
+            <div class="exercise-block">
+              <div class="exercise-header">
+                <div class="exercise-icon">🧪</div>
+                <h3>Ejercicio: tipos de cambio con pd.read_html()</h3>
+              </div>
+              <p>
+                Usa <code>pd.read_html()</code> para leer una tabla HTML de tipos de cambio.
+                Luego limpia los nombres de columnas, filtra las monedas de interés y convierte
+                los valores numéricos de string a float.
+              </p>
+
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span></div><button class="copy-btn"></button></div>
+                <pre><code class="language-python">import pandas as pd
+from io import StringIO
+
+# Tabla HTML simulada (en produccion usarias una URL real)
+html_tabla = """
+&lt;table id="tipos-cambio"&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Moneda&lt;/th&gt;&lt;th&gt;Codigo&lt;/th&gt;&lt;th&gt;Compra&lt;/th&gt;&lt;th&gt;Venta&lt;/th&gt;&lt;th&gt;Variacion&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Dolar Estadounidense&lt;/td&gt;&lt;td&gt;USD&lt;/td&gt;&lt;td&gt;$ 3,720.50&lt;/td&gt;&lt;td&gt;$ 3,755.00&lt;/td&gt;&lt;td&gt;+0.25%&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Euro&lt;/td&gt;&lt;td&gt;EUR&lt;/td&gt;&lt;td&gt;$ 4,015.30&lt;/td&gt;&lt;td&gt;$ 4,080.00&lt;/td&gt;&lt;td&gt;-0.12%&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Libra Esterlina&lt;/td&gt;&lt;td&gt;GBP&lt;/td&gt;&lt;td&gt;$ 4,650.10&lt;/td&gt;&lt;td&gt;$ 4,720.00&lt;/td&gt;&lt;td&gt;+0.08%&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Yen Japones&lt;/td&gt;&lt;td&gt;JPY&lt;/td&gt;&lt;td&gt;$ 24.85&lt;/td&gt;&lt;td&gt;$ 25.10&lt;/td&gt;&lt;td&gt;-0.33%&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Franco Suizo&lt;/td&gt;&lt;td&gt;CHF&lt;/td&gt;&lt;td&gt;$ 4,100.00&lt;/td&gt;&lt;td&gt;$ 4,175.50&lt;/td&gt;&lt;td&gt;+0.15%&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+"""
+
+# TODO 1: Leer la tabla con pd.read_html()
+tables = pd.read_html(...)
+df = tables[0]
+
+# TODO 2: Limpiar nombres de columnas (minusculas, sin espacios)
+
+# TODO 3: Limpiar columnas compra/venta: quitar "$ " y "," para convertir a float
+
+# TODO 4: Limpiar columna variacion: quitar "%" y convertir a float
+
+# TODO 5: Filtrar solo USD y EUR
+
+# TODO 6: Calcular el spread (venta - compra) para cada moneda</code></pre>
+              </div>
+
+              <details class="solution-details">
+                <summary>Ver solución</summary>
+                <div>
+                  <div class="code-block">
+                    <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Solución</span></div><button class="copy-btn"></button></div>
+                    <pre><code class="language-python">import pandas as pd
+from io import StringIO
+
+html_tabla = """
+&lt;table id="tipos-cambio"&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Moneda&lt;/th&gt;&lt;th&gt;Codigo&lt;/th&gt;&lt;th&gt;Compra&lt;/th&gt;&lt;th&gt;Venta&lt;/th&gt;&lt;th&gt;Variacion&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Dolar Estadounidense&lt;/td&gt;&lt;td&gt;USD&lt;/td&gt;&lt;td&gt;$ 3,720.50&lt;/td&gt;&lt;td&gt;$ 3,755.00&lt;/td&gt;&lt;td&gt;+0.25%&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Euro&lt;/td&gt;&lt;td&gt;EUR&lt;/td&gt;&lt;td&gt;$ 4,015.30&lt;/td&gt;&lt;td&gt;$ 4,080.00&lt;/td&gt;&lt;td&gt;-0.12%&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Libra Esterlina&lt;/td&gt;&lt;td&gt;GBP&lt;/td&gt;&lt;td&gt;$ 4,650.10&lt;/td&gt;&lt;td&gt;$ 4,720.00&lt;/td&gt;&lt;td&gt;+0.08%&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Yen Japones&lt;/td&gt;&lt;td&gt;JPY&lt;/td&gt;&lt;td&gt;$ 24.85&lt;/td&gt;&lt;td&gt;$ 25.10&lt;/td&gt;&lt;td&gt;-0.33%&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Franco Suizo&lt;/td&gt;&lt;td&gt;CHF&lt;/td&gt;&lt;td&gt;$ 4,100.00&lt;/td&gt;&lt;td&gt;$ 4,175.50&lt;/td&gt;&lt;td&gt;+0.15%&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+"""
+
+# 1. Leer la tabla
+tables = pd.read_html(StringIO(html_tabla))
+df = tables[0]
+print(df)
+
+# 2. Limpiar nombres de columnas
+df.columns = df.columns.str.lower().str.strip()
+print(df.columns.tolist())
+# ['moneda', 'codigo', 'compra', 'venta', 'variacion']
+
+# 3. Limpiar compra y venta: quitar "$ " y coma de miles
+df["compra"] = df["compra"].str.replace(r"[\$\s,]", "", regex=True).astype(float)
+df["venta"]  = df["venta"].str.replace(r"[\$\s,]", "", regex=True).astype(float)
+
+# 4. Limpiar variacion: quitar "%" y convertir a float
+df["variacion"] = df["variacion"].str.replace("%", "").astype(float)
+
+# 5. Filtrar USD y EUR
+df_filtrado = df[df["codigo"].isin(["USD", "EUR"])].copy()
+print(df_filtrado)
+
+# 6. Calcular spread
+df_filtrado["spread"] = (df_filtrado["venta"] - df_filtrado["compra"]).round(2)
+df_filtrado["spread_pct"] = (df_filtrado["spread"] / df_filtrado["compra"] * 100).round(3)
+
+print(df_filtrado[["codigo", "compra", "venta", "spread", "spread_pct"]])</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+        </div><!-- /tab-container -->
+
+        <nav style="display:flex;justify-content:space-between;align-items:center;padding:var(--sp-8) 0;border-top:1px solid var(--border-faint);margin-top:var(--sp-8);">
+          <a href="05_importacion_glob.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            05. Importar con Glob
+          </a>
+          <a href="07_exploracion_carga.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            07. Exploración y carga
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </nav>
+
+        <footer class="page-footer">
+          <span>Grow Up Data Analytics · Python para Ciencia de Datos</span>
+        </footer>
+
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/copy-code.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/tabs.js"></script>
+  <script src="../js/theme.js"></script>
+</body>
+</html>

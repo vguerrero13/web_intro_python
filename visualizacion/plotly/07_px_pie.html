@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>px.pie() — Pie y Donut Interactivos · Grow Up Data Analytics</title>
+  <meta name="description" content="Guia completa de px.pie() en Plotly Express: donut con hole, pull de segmentos, anotaciones centrales y paletas personalizadas.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+
+  <link rel="stylesheet" href="../../styles/main.css">
+  <link rel="stylesheet" href="../../styles/sidebar.css">
+  <link rel="stylesheet" href="../../styles/code.css">
+  <link rel="stylesheet" href="../../styles/animations.css">
+  <link rel="stylesheet" href="../../styles/charts.css">
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="app-shell" data-page="px-pie">
+
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-logo-area">
+      <a href="../../index.html" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="../../assets/Logo.png" alt="Grow Up Data Analytics"
+             style="height:30px;width:auto;display:block;"
+             onerror="this.style.display='none'">
+      </a>
+    </div>
+    <button class="header-nav-toggle" id="hamburger" aria-label="Abrir menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html" class="breadcrumb-item">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Visualizacion</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Plotly Express</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">07. px.pie</span>
+    </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+  </header>
+
+  <div class="app-body">
+
+    <aside class="sidebar" id="sidebar" aria-label="Navegacion del curso">
+      <div class="sidebar-mobile-header">
+        <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:var(--w-semibold);color:var(--text-primary);">Grow Up <span style="color:var(--accent);">Data Analytics</span></div>
+        <button class="sidebar-mobile-close" id="sidebarClose" aria-label="Cerrar menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+            <nav class="sidebar-nav">
+        <div class="nav-section collapsed" data-section="fundamentos">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">01</span><span>Fundamentos</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../../fundamentos/01_comentarios.html" class="nav-item"><span class="nav-item-number">01</span>Comentarios</a></li>
+            <li><a href="../../fundamentos/02_operaciones_aritmeticas.html" class="nav-item"><span class="nav-item-number">02</span>Operaciones aritméticas</a></li>
+            <li><a href="../../fundamentos/03_variables_tipos.html" class="nav-item"><span class="nav-item-number">03</span>Variables y tipos</a></li>
+            <li><a href="../../fundamentos/04_strings_metodos.html" class="nav-item"><span class="nav-item-number">04</span>Strings — métodos</a></li>
+            <li><a href="../../fundamentos/05_listas.html" class="nav-item"><span class="nav-item-number">05</span>Listas</a></li>
+            <li><a href="../../fundamentos/06_tuplas.html" class="nav-item"><span class="nav-item-number">06</span>Tuplas</a></li>
+            <li><a href="../../fundamentos/07_sets.html" class="nav-item"><span class="nav-item-number">07</span>Sets</a></li>
+            <li><a href="../../fundamentos/08_diccionarios.html" class="nav-item"><span class="nav-item-number">08</span>Diccionarios</a></li>
+            <li><a href="../../fundamentos/09_bucles.html" class="nav-item"><span class="nav-item-number">09</span>Bucles</a></li>
+            <li><a href="../../fundamentos/10_condicionales.html" class="nav-item"><span class="nav-item-number">10</span>Condicionales</a></li>
+            <li><a href="../../fundamentos/11_funciones.html" class="nav-item"><span class="nav-item-number">11</span>Funciones</a></li>
+            <li><a href="../../fundamentos/12_dataframes_intro.html" class="nav-item"><span class="nav-item-number">12</span>DataFrames — intro</a></li>
+            <li><a href="../../fundamentos/13_numpy_algebra.html" class="nav-item"><span class="nav-item-number">13</span>NumPy y álgebra lineal</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="manipulacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">02</span><span>Manipulación</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../../manipulacion/01_importacion_csv.html" class="nav-item"><span class="nav-item-number">01</span>Importar CSV</a></li>
+            <li><a href="../../manipulacion/02_importacion_excel.html" class="nav-item"><span class="nav-item-number">02</span>Importar Excel</a></li>
+            <li><a href="../../manipulacion/03_importacion_sql.html" class="nav-item"><span class="nav-item-number">03</span>Importar SQL</a></li>
+            <li><a href="../../manipulacion/04_importacion_json.html" class="nav-item"><span class="nav-item-number">04</span>Importar JSON</a></li>
+            <li><a href="../../manipulacion/05_importacion_glob.html" class="nav-item"><span class="nav-item-number">05</span>Importar con Glob</a></li>
+            <li><a href="../../manipulacion/06_importacion_web.html" class="nav-item"><span class="nav-item-number">06</span>Importar de la web</a></li>
+            <li><a href="../../manipulacion/07_exploracion_carga.html" class="nav-item"><span class="nav-item-number">07</span>Exploración y carga</a></li>
+            <li><a href="../../manipulacion/08_filtrado_condicional.html" class="nav-item"><span class="nav-item-number">08</span>Filtrado condicional</a></li>
+            <li><a href="../../manipulacion/09_transformacion_columnas.html" class="nav-item"><span class="nav-item-number">09</span>Transformación</a></li>
+            <li><a href="../../manipulacion/10_agrupaciones.html" class="nav-item"><span class="nav-item-number">10</span>Agrupaciones</a></li>
+            <li><a href="../../manipulacion/11_limpieza_validacion.html" class="nav-item"><span class="nav-item-number">11</span>Limpieza y validación</a></li>
+            <li><a href="../../manipulacion/12_combinacion_fechas.html" class="nav-item"><span class="nav-item-number">12</span>Combinación y fechas</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section" data-section="visualizacion">
+          <button class="nav-section-toggle" aria-expanded="true"><span class="nav-section-number">03</span><span>Visualización</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li class="nav-subsection-label">Matplotlib</li>
+            <li><a href="../matplotlib/01_line_plot.html" class="nav-item"><span class="nav-item-number">01</span>Line plot</a></li>
+            <li><a href="../matplotlib/02_scatter_plot.html" class="nav-item"><span class="nav-item-number">02</span>Scatter plot</a></li>
+            <li><a href="../matplotlib/03_bar_chart.html" class="nav-item"><span class="nav-item-number">03</span>Bar chart</a></li>
+            <li><a href="../matplotlib/04_histogram.html" class="nav-item"><span class="nav-item-number">04</span>Histogram</a></li>
+            <li><a href="../matplotlib/05_box_plot.html" class="nav-item"><span class="nav-item-number">05</span>Box plot</a></li>
+            <li><a href="../matplotlib/06_violin_plot.html" class="nav-item"><span class="nav-item-number">06</span>Violin plot</a></li>
+            <li><a href="../matplotlib/07_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>Heatmap</a></li>
+            <li><a href="../matplotlib/08_pie_chart.html" class="nav-item"><span class="nav-item-number">08</span>Pie chart</a></li>
+            <li><a href="../matplotlib/09_subplots.html" class="nav-item"><span class="nav-item-number">09</span>Subplots</a></li>
+            <li class="nav-subsection-label">Seaborn</li>
+            <li><a href="../seaborn/01_sns_scatterplot.html" class="nav-item"><span class="nav-item-number">01</span>sns.scatterplot</a></li>
+            <li><a href="../seaborn/02_sns_lineplot.html" class="nav-item"><span class="nav-item-number">02</span>sns.lineplot</a></li>
+            <li><a href="../seaborn/03_sns_barplot.html" class="nav-item"><span class="nav-item-number">03</span>sns.barplot</a></li>
+            <li><a href="../seaborn/04_sns_boxplot.html" class="nav-item"><span class="nav-item-number">04</span>sns.boxplot</a></li>
+            <li><a href="../seaborn/05_sns_violinplot.html" class="nav-item"><span class="nav-item-number">05</span>sns.violinplot</a></li>
+            <li><a href="../seaborn/06_sns_histplot.html" class="nav-item"><span class="nav-item-number">06</span>sns.histplot</a></li>
+            <li><a href="../seaborn/07_sns_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>sns.heatmap</a></li>
+            <li><a href="../seaborn/08_sns_pairplot.html" class="nav-item"><span class="nav-item-number">08</span>sns.pairplot</a></li>
+            <li><a href="../seaborn/09_sns_regplot.html" class="nav-item"><span class="nav-item-number">09</span>sns.regplot</a></li>
+            <li><a href="../seaborn/10_sns_facetgrid.html" class="nav-item"><span class="nav-item-number">10</span>sns.FacetGrid</a></li>
+            <li class="nav-subsection-label">Plotly Express</li>
+            <li><a href="01_px_scatter.html" class="nav-item"><span class="nav-item-number">01</span>px.scatter</a></li>
+            <li><a href="02_px_line.html" class="nav-item"><span class="nav-item-number">02</span>px.line</a></li>
+            <li><a href="03_px_bar.html" class="nav-item"><span class="nav-item-number">03</span>px.bar</a></li>
+            <li><a href="04_px_histogram.html" class="nav-item"><span class="nav-item-number">04</span>px.histogram</a></li>
+            <li><a href="05_px_box.html" class="nav-item"><span class="nav-item-number">05</span>px.box</a></li>
+            <li><a href="06_px_violin.html" class="nav-item"><span class="nav-item-number">06</span>px.violin</a></li>
+            <li><a href="07_px_pie.html" class="nav-item active"><span class="nav-item-number">07</span>px.pie</a></li>
+            <li><a href="08_px_sunburst.html" class="nav-item"><span class="nav-item-number">08</span>px.sunburst</a></li>
+            <li><a href="09_px_treemap.html" class="nav-item"><span class="nav-item-number">09</span>px.treemap</a></li>
+            <li><a href="10_px_choropleth.html" class="nav-item"><span class="nav-item-number">10</span>px.choropleth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+    <main class="main-content">
+      <article class="content-wrapper">
+
+        <header class="topic-header">
+          <div class="module-tag">Modulo 3 — Visualizacion · Plotly Express</div>
+          <h1 class="topic-title">px.pie() — Pie y Donut Interactivos</h1>
+          <p class="topic-description">
+            Pie charts donde cada porcion puede expandirse con un click.
+            El parametro <code>hole</code> convierte el pie en un donut profesional.
+          </p>
+          <div class="topic-meta">
+            <span>&#x23F1; Lectura: ~8 min</span>
+            <span>&#x1F4CA; Nivel: Intermedio</span>
+            <span>&#x1F4C8; Plotly 5.x</span>
+          </div>
+        </header>
+
+        <div class="tab-container" data-tab-group="px-pie">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn" data-tab="concepto" role="tab">&#xBF;Cuando usarlo?</button>
+            <button class="tab-btn" data-tab="parametros" role="tab">Parametros</button>
+            <button class="tab-btn" data-tab="ejemplos" role="tab">Ejemplos</button>
+            <button class="tab-btn" data-tab="update" role="tab">fig.update()</button>
+            <button class="tab-btn" data-tab="ejercicio" role="tab">Ejercicio</button>
+          </div>
+
+          <!-- TAB: CUANDO USARLO -->
+          <div class="tab-panel prose" data-panel="concepto">
+            <h2>&#xBF;Cuando usar px.pie()?</h2>
+            <p>
+              <code>px.pie()</code> crea pie charts interactivos donde cada segmento puede aislarse con un click en la leyenda,
+              mostrar el porcentaje exacto en hover y expandirse individualmente. El parametro <code>hole</code> transforma
+              el pie en un donut, dejando espacio en el centro para una anotacion clave.
+            </p>
+
+            <h3>Casos de uso ideales</h3>
+            <table class="comparison-table">
+              <thead><tr><th>Objetivo</th><th>&#xBF;px.pie()?</th><th>Alternativa</th></tr></thead>
+              <tbody>
+                <tr><td>Mostrar proporciones de parte al todo</td><td><span class="check">&#x2713; Ideal (max 6-7 porciones)</span></td><td>—</td></tr>
+                <tr><td>Donut con metrica central</td><td><span class="check">&#x2713; hole + add_annotation</span></td><td>—</td></tr>
+                <tr><td>Destacar un segmento especifico</td><td><span class="check">&#x2713; pull=</span></td><td>—</td></tr>
+                <tr><td>Muchas categorias (>8)</td><td><span class="cross">&#x2717; Dificil de leer</span></td><td>px.bar horizontal</td></tr>
+                <tr><td>Comparar valores exactos</td><td><span class="cross">&#x2717; Angulos dificiles</span></td><td>px.bar</td></tr>
+                <tr><td>Jerarquias multinivel</td><td><span class="cross">&#x2717; No soporta</span></td><td>px.sunburst</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Estructura basica</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import plotly.express as px
+import pandas as pd
+
+df = pd.DataFrame({
+    "producto": ["Electronica", "Ropa", "Hogar", "Alimentos", "Otros"],
+    "ventas": [35000, 22000, 18000, 15000, 10000]
+})
+
+fig = px.pie(
+    df,
+    values="ventas",
+    names="producto",
+    hole=0.45,               # 0 = pie, 0.5 = donut
+    title="Participacion de ventas por categoria",
+    template="plotly_dark"
+)
+
+fig.show()
+
+# Exportar a HTML
+html_str = fig.to_html(full_html=False, include_plotlyjs="cdn")</code></pre>
+            </div>
+
+            <div class="info-box info-box--tip">
+              <span class="info-box-icon">&#x1F4A1;</span>
+              <span><strong>Regla de los 5 segundos:</strong> Si alguien tarda mas de 5 segundos en leer un pie chart, usa un bar chart. Los pie charts funcionan mejor con 3-6 categorias donde una o dos porciones dominan claramente.</span>
+            </div>
+          </div>
+
+          <!-- TAB: PARAMETROS -->
+          <div class="tab-panel" data-panel="parametros">
+            <div class="prose" style="margin-bottom:var(--sp-6);">
+              <h2>Parametros de px.pie(data_frame, ...)</h2>
+            </div>
+            <div class="method-grid">
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">values</code><span class="method-badge">str · requerido</span></div>
+                <p class="method-desc">Columna numerica con los valores de cada porcion. Define el tamano angular de cada segmento.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.pie(df, values="ventas", names="categoria")</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">names</code><span class="method-badge">str · requerido</span></div>
+                <p class="method-desc">Columna categorica con las etiquetas de cada porcion. Aparece en la leyenda y en las etiquetas del grafico.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.pie(df, values="ingresos", names="region")</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">hole</code><span class="method-badge">float · default=0</span></div>
+                <p class="method-desc">Tamaño del agujero central (0 = pie solido, 0.5 = donut clasico). Valor entre 0 y 1.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.pie(df, values="v", names="n", hole=0)    # pie
+px.pie(df, values="v", names="n", hole=0.5)  # donut</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">color_discrete_sequence</code><span class="method-badge">list · default=None</span></div>
+                <p class="method-desc">Lista de colores hex para las porciones. Tambien puedes usar <code>color_discrete_map</code> para asignar colores a categorias especificas.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.pie(df, values="v", names="n",
+       color_discrete_map={"A": "#a3e635", "B": "#60a5fa"})</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">hover_data / hover_name</code><span class="method-badge">list | str · default=None</span></div>
+                <p class="method-desc">Datos adicionales en el tooltip. <code>hover_name</code> es el titulo en negrita del tooltip al pasar el cursor.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.pie(df, values="v", names="n",
+       hover_data=["crecimiento", "clientes"])</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">color</code><span class="method-badge">str · default=None</span></div>
+                <p class="method-desc">Columna para colorear. En pie charts usualmente coincide con <code>names</code>, pero puede ser una columna distinta.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">px.pie(df, values="ventas", names="cat",
+       color="cat")  # color por categoria</code></pre></div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- TAB: EJEMPLOS -->
+          <div class="tab-panel prose" data-panel="ejemplos">
+
+            <!-- CHART INTERACTIVO: generado con generate_charts.py -->
+            <div class="chart-plotly-block">
+              <div class="chart-plotly-header">
+                <span class="chart-plotly-badge">Plotly — Interactivo</span>
+                <span class="chart-plotly-hint">Hover · Zoom · Pan · Exportar PNG</span>
+              </div>
+              <div id="chart-07-px-pie"></div>
+            </div>
+            <script>
+            (function(){
+              var el = document.getElementById('chart-07-px-pie');
+              if(!el) return;
+              fetch('../../assets/charts/plotly/07_px_pie.html')
+                .then(function(r){return r.text();})
+                .then(function(html){
+                  var d = document.createElement('div');
+                  d.innerHTML = html;
+                  d.querySelectorAll('script').forEach(function(s){
+                    var ns = document.createElement('script');
+                    if(s.src){ns.src=s.src; ns.async=false;}
+                    else{ns.textContent=s.textContent;}
+                    document.head.appendChild(ns);
+                  });
+                  d.querySelectorAll('script').forEach(function(s){s.remove();});
+                  el.appendChild(d);
+                })
+                .catch(function(){
+                  el.innerHTML='<p style="padding:1rem;color:#8a94a6;">Ejecuta generate_charts.py para ver este gráfico.</p>';
+                });
+            })();
+            </script>
+
+            <h2>Ejemplo 1: Donut de cuota de mercado con pull y anotacion central</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import plotly.express as px
+import pandas as pd
+
+df = pd.DataFrame({
+    "empresa": ["Empresa A", "Empresa B", "Empresa C", "Empresa D", "Otros"],
+    "cuota":   [38.5, 24.2, 17.8, 12.1, 7.4],
+    "clientes": [1540, 968, 712, 484, 296]
+})
+
+fig = px.pie(
+    df,
+    values="cuota",
+    names="empresa",
+    hole=0.45,
+    hover_data=["clientes"],
+    title="Cuota de mercado por empresa",
+    template="plotly_dark",
+    color_discrete_sequence=["#a3e635", "#60a5fa", "#fb923c", "#f472b6", "#94a3b8"],
+    width=750,
+    height=520
+)
+
+# Destacar el lider con pull
+fig.update_traces(
+    pull=[0.08, 0, 0, 0, 0],
+    textposition="inside",
+    textinfo="percent+label"
+)
+
+# Anotacion en el centro del donut
+total = df["cuota"].sum()
+fig.add_annotation(
+    text=f"<b>Total</b><br>{total:.0f}%",
+    x=0.5, y=0.5,
+    font=dict(size=16, color="white"),
+    showarrow=False
+)
+
+fig.show()</code></pre>
+            </div>
+
+            <h2>Ejemplo 2: Pie con colores personalizados por categoria</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import plotly.express as px
+import pandas as pd
+
+df = pd.DataFrame({
+    "categoria": ["Software", "Hardware", "Servicios", "Soporte"],
+    "ingresos":  [4200000, 2800000, 1900000, 850000],
+    "crecimiento": ["+18%", "+5%", "+23%", "+11%"]
+})
+
+mapa_colores = {
+    "Software":  "#6366f1",
+    "Hardware":  "#60a5fa",
+    "Servicios": "#a3e635",
+    "Soporte":   "#fb923c"
+}
+
+fig = px.pie(
+    df,
+    values="ingresos",
+    names="categoria",
+    color="categoria",
+    color_discrete_map=mapa_colores,
+    hover_data=["crecimiento"],
+    hole=0.0,
+    title="Ingresos por linea de negocio",
+    template="plotly_dark"
+)
+
+fig.update_traces(
+    textposition="outside",
+    textinfo="label+percent",
+    marker=dict(line=dict(color="#0d0f14", width=2))
+)
+
+fig.update_layout(
+    showlegend=True,
+    legend=dict(orientation="v", x=1.02, y=0.5)
+)
+
+fig.show()</code></pre>
+            </div>
+          </div>
+
+          <!-- TAB: FIG.UPDATE -->
+          <div class="tab-panel prose" data-panel="update">
+            <h2>fig.update_traces() y fig.update_layout()</h2>
+            <p>Personaliza etiquetas, colores de borde, opacidad y la leyenda del pie chart con estos metodos.</p>
+
+            <h3>update_traces() — etiquetas, pull y bordes</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import plotly.express as px
+import pandas as pd
+
+df = pd.DataFrame({
+    "cat": ["A", "B", "C", "D"],
+    "val": [40, 30, 20, 10]
+})
+fig = px.pie(df, values="val", names="cat",
+             hole=0.4, template="plotly_dark")
+
+fig.update_traces(
+    textposition="inside",        # "inside" | "outside" | "auto"
+    textinfo="percent+label",     # "percent" | "label" | "value" | combinaciones
+    pull=[0.1, 0, 0, 0],          # expandir primera porcion
+    marker_line_color="#0d0f14",  # color del borde entre porciones
+    marker_line_width=2,          # grosor del borde
+    opacity=0.92,                 # transparencia global
+    rotation=90                   # angulo de inicio (grados)
+)
+
+fig.show()</code></pre>
+            </div>
+
+            <h3>add_annotation() — texto en el centro del donut</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python"># Anotacion con valor total en el centro
+total_ventas = df["val"].sum()
+
+fig.add_annotation(
+    text=f"<b>${total_ventas:,}</b><br><span style='font-size:12px'>Total</span>",
+    x=0.5, y=0.5,
+    font=dict(size=20, color="white", family="Space Grotesk"),
+    showarrow=False,
+    align="center"
+)
+
+# Ocultar leyenda si el grafico ya es descriptivo
+fig.update_layout(
+    showlegend=True,
+    legend=dict(
+        orientation="h",
+        yanchor="bottom",
+        y=-0.2,
+        xanchor="center",
+        x=0.5
+    )
+)
+
+fig.show()</code></pre>
+            </div>
+
+            <div class="info-box info-box--warning">
+              <span class="info-box-icon">&#x26A0;&#xFE0F;</span>
+              <span><strong>Etiquetas superpuestas:</strong> Usa <code>textposition='inside'</code> para porciones grandes y <code>'outside'</code> para porciones pequenas. Plotly ajusta automaticamente con <code>'auto'</code>, pero revisa siempre el resultado con <code>textinfo='percent'</code> en lugar de <code>'percent+label'</code> cuando hay muchas porciones.</span>
+            </div>
+          </div>
+
+          <!-- TAB: EJERCICIO -->
+          <div class="tab-panel" data-panel="ejercicio">
+            <div class="exercise-block">
+              <div class="exercise-header">
+                <div class="exercise-icon">&#x1F9EA;</div>
+                <h3>Ejercicio: cuota de productos con donut y pull</h3>
+              </div>
+              <p>Crea un donut chart que muestre la participacion de ventas por categoria de producto, destacando la categoria principal con pull y añadiendo el total en el centro.</p>
+
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Codigo inicial</span></div><button class="copy-btn"></button></div>
+                <pre><code class="language-python">import plotly.express as px
+import pandas as pd
+
+df = pd.DataFrame({
+    "categoria": ["Electronica", "Moda", "Hogar", "Deportes", "Libros"],
+    "ventas":    [45200, 31800, 24500, 18900, 9600],
+    "margen":    ["28%", "42%", "35%", "31%", "55%"]
+})
+
+# TODO 1: Crear px.pie con values="ventas", names="categoria"
+# TODO 2: hole=0.45 para donut
+# TODO 3: hover_data=["margen"]
+# TODO 4: color_discrete_sequence personalizado
+# TODO 5: update_traces: pull=[0.1, 0, 0, 0, 0], textinfo="percent+label"
+# TODO 6: add_annotation con el total de ventas en el centro
+fig = None  # reemplaza con tu codigo
+# fig.show()</code></pre>
+              </div>
+
+              <details class="solution-details">
+                <summary>Ver solucion</summary>
+                <div>
+                  <div class="code-block">
+                    <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Solucion</span></div><button class="copy-btn"></button></div>
+                    <pre><code class="language-python">import plotly.express as px
+import pandas as pd
+
+df = pd.DataFrame({
+    "categoria": ["Electronica", "Moda", "Hogar", "Deportes", "Libros"],
+    "ventas":    [45200, 31800, 24500, 18900, 9600],
+    "margen":    ["28%", "42%", "35%", "31%", "55%"]
+})
+
+fig = px.pie(
+    df,
+    values="ventas",
+    names="categoria",
+    hole=0.45,
+    hover_data=["margen"],
+    title="Participacion de ventas por categoria",
+    template="plotly_dark",
+    color_discrete_sequence=["#a3e635", "#60a5fa", "#fb923c", "#f472b6", "#94a3b8"],
+    width=750,
+    height=520
+)
+
+fig.update_traces(
+    pull=[0.1, 0, 0, 0, 0],
+    textposition="inside",
+    textinfo="percent+label",
+    marker_line_color="#0d0f14",
+    marker_line_width=2
+)
+
+total = df["ventas"].sum()
+fig.add_annotation(
+    text=f"<b>${total:,}</b><br><span style='font-size:12px'>Ventas totales</span>",
+    x=0.5, y=0.5,
+    font=dict(size=18, color="white"),
+    showarrow=False,
+    align="center"
+)
+
+fig.update_layout(
+    title=dict(x=0.5, font=dict(size=18)),
+    legend=dict(
+        title="Categoria",
+        orientation="v",
+        x=1.02, y=0.5
+    )
+)
+
+fig.show()</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+        </div><!-- /tab-container -->
+
+        <nav style="display:flex;justify-content:space-between;align-items:center;padding:var(--sp-8) 0;border-top:1px solid var(--border-faint);margin-top:var(--sp-8);">
+          <a href="06_px_violin.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            06. px.violin
+          </a>
+          <a href="08_px_sunburst.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            08. px.sunburst
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </nav>
+
+        <footer class="page-footer">
+          <span>Grow Up Data Analytics · Python para Ciencia de Datos</span>
+        </footer>
+
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../../js/progress.js"></script>
+  <script src="../../js/copy-code.js"></script>
+  <script src="../../js/navigation.js"></script>
+  <script src="../../js/tabs.js"></script>
+  <script src="../../js/theme.js"></script>
+</body>
+</html>

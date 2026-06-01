@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lectura masiva de archivos con Glob — Manipulación · Grow Up Data Analytics</title>
+  <meta name="description" content="Carga decenas o cientos de CSVs de un golpe con glob, list comprehension y pd.concat(). El patrón más eficiente para consolidar datos fragmentados.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/sidebar.css">
+  <link rel="stylesheet" href="../styles/code.css">
+  <link rel="stylesheet" href="../styles/animations.css">
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="app-shell" data-page="manipulacion-glob">
+
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-logo-area">
+      <a href="../index.html" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="../assets/Logo.png" alt="Grow Up Data Analytics"
+             style="height:30px;width:auto;display:block;"
+             onerror="this.style.display='none'">
+      </a>
+    </div>
+    <button class="header-nav-toggle" id="hamburger" aria-label="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html" class="breadcrumb-item">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Manipulación</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">05. Importar con Glob</span>
+    </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+  </header>
+
+  <div class="app-body">
+
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del curso">
+      <div class="sidebar-mobile-header">
+        <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:var(--w-semibold);color:var(--text-primary);">Grow Up <span style="color:var(--accent);">Data Analytics</span></div>
+        <button class="sidebar-mobile-close" id="sidebarClose" aria-label="Cerrar menú">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+            <nav class="sidebar-nav">
+        <div class="nav-section collapsed" data-section="fundamentos">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">01</span><span>Fundamentos</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../fundamentos/01_comentarios.html" class="nav-item"><span class="nav-item-number">01</span>Comentarios</a></li>
+            <li><a href="../fundamentos/02_operaciones_aritmeticas.html" class="nav-item"><span class="nav-item-number">02</span>Operaciones aritméticas</a></li>
+            <li><a href="../fundamentos/03_variables_tipos.html" class="nav-item"><span class="nav-item-number">03</span>Variables y tipos</a></li>
+            <li><a href="../fundamentos/04_strings_metodos.html" class="nav-item"><span class="nav-item-number">04</span>Strings — métodos</a></li>
+            <li><a href="../fundamentos/05_listas.html" class="nav-item"><span class="nav-item-number">05</span>Listas</a></li>
+            <li><a href="../fundamentos/06_tuplas.html" class="nav-item"><span class="nav-item-number">06</span>Tuplas</a></li>
+            <li><a href="../fundamentos/07_sets.html" class="nav-item"><span class="nav-item-number">07</span>Sets</a></li>
+            <li><a href="../fundamentos/08_diccionarios.html" class="nav-item"><span class="nav-item-number">08</span>Diccionarios</a></li>
+            <li><a href="../fundamentos/09_bucles.html" class="nav-item"><span class="nav-item-number">09</span>Bucles</a></li>
+            <li><a href="../fundamentos/10_condicionales.html" class="nav-item"><span class="nav-item-number">10</span>Condicionales</a></li>
+            <li><a href="../fundamentos/11_funciones.html" class="nav-item"><span class="nav-item-number">11</span>Funciones</a></li>
+            <li><a href="../fundamentos/12_dataframes_intro.html" class="nav-item"><span class="nav-item-number">12</span>DataFrames — intro</a></li>
+            <li><a href="../fundamentos/13_numpy_algebra.html" class="nav-item"><span class="nav-item-number">13</span>NumPy y álgebra lineal</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section" data-section="manipulacion">
+          <button class="nav-section-toggle" aria-expanded="true"><span class="nav-section-number">02</span><span>Manipulación</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="01_importacion_csv.html" class="nav-item"><span class="nav-item-number">01</span>Importar CSV</a></li>
+            <li><a href="02_importacion_excel.html" class="nav-item"><span class="nav-item-number">02</span>Importar Excel</a></li>
+            <li><a href="03_importacion_sql.html" class="nav-item"><span class="nav-item-number">03</span>Importar SQL</a></li>
+            <li><a href="04_importacion_json.html" class="nav-item"><span class="nav-item-number">04</span>Importar JSON</a></li>
+            <li><a href="05_importacion_glob.html" class="nav-item active"><span class="nav-item-number">05</span>Importar con Glob</a></li>
+            <li><a href="06_importacion_web.html" class="nav-item"><span class="nav-item-number">06</span>Importar de la web</a></li>
+            <li><a href="07_exploracion_carga.html" class="nav-item"><span class="nav-item-number">07</span>Exploración y carga</a></li>
+            <li><a href="08_filtrado_condicional.html" class="nav-item"><span class="nav-item-number">08</span>Filtrado condicional</a></li>
+            <li><a href="09_transformacion_columnas.html" class="nav-item"><span class="nav-item-number">09</span>Transformación</a></li>
+            <li><a href="10_agrupaciones.html" class="nav-item"><span class="nav-item-number">10</span>Agrupaciones</a></li>
+            <li><a href="11_limpieza_validacion.html" class="nav-item"><span class="nav-item-number">11</span>Limpieza y validación</a></li>
+            <li><a href="12_combinacion_fechas.html" class="nav-item"><span class="nav-item-number">12</span>Combinación y fechas</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="visualizacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">03</span><span>Visualización</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li class="nav-subsection-label">Matplotlib</li>
+            <li><a href="../visualizacion/matplotlib/01_line_plot.html" class="nav-item"><span class="nav-item-number">01</span>Line plot</a></li>
+            <li><a href="../visualizacion/matplotlib/02_scatter_plot.html" class="nav-item"><span class="nav-item-number">02</span>Scatter plot</a></li>
+            <li><a href="../visualizacion/matplotlib/03_bar_chart.html" class="nav-item"><span class="nav-item-number">03</span>Bar chart</a></li>
+            <li><a href="../visualizacion/matplotlib/04_histogram.html" class="nav-item"><span class="nav-item-number">04</span>Histogram</a></li>
+            <li><a href="../visualizacion/matplotlib/05_box_plot.html" class="nav-item"><span class="nav-item-number">05</span>Box plot</a></li>
+            <li><a href="../visualizacion/matplotlib/06_violin_plot.html" class="nav-item"><span class="nav-item-number">06</span>Violin plot</a></li>
+            <li><a href="../visualizacion/matplotlib/07_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>Heatmap</a></li>
+            <li><a href="../visualizacion/matplotlib/08_pie_chart.html" class="nav-item"><span class="nav-item-number">08</span>Pie chart</a></li>
+            <li><a href="../visualizacion/matplotlib/09_subplots.html" class="nav-item"><span class="nav-item-number">09</span>Subplots</a></li>
+            <li class="nav-subsection-label">Seaborn</li>
+            <li><a href="../visualizacion/seaborn/01_sns_scatterplot.html" class="nav-item"><span class="nav-item-number">01</span>sns.scatterplot</a></li>
+            <li><a href="../visualizacion/seaborn/02_sns_lineplot.html" class="nav-item"><span class="nav-item-number">02</span>sns.lineplot</a></li>
+            <li><a href="../visualizacion/seaborn/03_sns_barplot.html" class="nav-item"><span class="nav-item-number">03</span>sns.barplot</a></li>
+            <li><a href="../visualizacion/seaborn/04_sns_boxplot.html" class="nav-item"><span class="nav-item-number">04</span>sns.boxplot</a></li>
+            <li><a href="../visualizacion/seaborn/05_sns_violinplot.html" class="nav-item"><span class="nav-item-number">05</span>sns.violinplot</a></li>
+            <li><a href="../visualizacion/seaborn/06_sns_histplot.html" class="nav-item"><span class="nav-item-number">06</span>sns.histplot</a></li>
+            <li><a href="../visualizacion/seaborn/07_sns_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>sns.heatmap</a></li>
+            <li><a href="../visualizacion/seaborn/08_sns_pairplot.html" class="nav-item"><span class="nav-item-number">08</span>sns.pairplot</a></li>
+            <li><a href="../visualizacion/seaborn/09_sns_regplot.html" class="nav-item"><span class="nav-item-number">09</span>sns.regplot</a></li>
+            <li><a href="../visualizacion/seaborn/10_sns_facetgrid.html" class="nav-item"><span class="nav-item-number">10</span>sns.FacetGrid</a></li>
+            <li class="nav-subsection-label">Plotly Express</li>
+            <li><a href="../visualizacion/plotly/01_px_scatter.html" class="nav-item"><span class="nav-item-number">01</span>px.scatter</a></li>
+            <li><a href="../visualizacion/plotly/02_px_line.html" class="nav-item"><span class="nav-item-number">02</span>px.line</a></li>
+            <li><a href="../visualizacion/plotly/03_px_bar.html" class="nav-item"><span class="nav-item-number">03</span>px.bar</a></li>
+            <li><a href="../visualizacion/plotly/04_px_histogram.html" class="nav-item"><span class="nav-item-number">04</span>px.histogram</a></li>
+            <li><a href="../visualizacion/plotly/05_px_box.html" class="nav-item"><span class="nav-item-number">05</span>px.box</a></li>
+            <li><a href="../visualizacion/plotly/06_px_violin.html" class="nav-item"><span class="nav-item-number">06</span>px.violin</a></li>
+            <li><a href="../visualizacion/plotly/07_px_pie.html" class="nav-item"><span class="nav-item-number">07</span>px.pie</a></li>
+            <li><a href="../visualizacion/plotly/08_px_sunburst.html" class="nav-item"><span class="nav-item-number">08</span>px.sunburst</a></li>
+            <li><a href="../visualizacion/plotly/09_px_treemap.html" class="nav-item"><span class="nav-item-number">09</span>px.treemap</a></li>
+            <li><a href="../visualizacion/plotly/10_px_choropleth.html" class="nav-item"><span class="nav-item-number">10</span>px.choropleth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+    <main class="main-content">
+      <article class="content-wrapper">
+
+        <header class="topic-header">
+          <div class="module-tag">Módulo 2 — Manipulación de datos</div>
+          <h1 class="topic-title">Lectura masiva de archivos con Glob</h1>
+          <p class="topic-description">
+            Carga decenas o cientos de CSVs de un golpe con <code>glob</code>, list comprehension y
+            <code>pd.concat()</code>. El patrón más eficiente para consolidar datos fragmentados.
+          </p>
+          <div class="topic-meta">
+            <span>⏱ Lectura: ~8 min</span>
+            <span>📗 Nivel: Intermedio</span>
+            <span>🐼 pandas 2.x</span>
+          </div>
+        </header>
+
+        <div class="tab-container" data-tab-group="glob">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn" data-tab="que_es" role="tab">¿Qué es glob?</button>
+            <button class="tab-btn" data-tab="patrones" role="tab">Patrones</button>
+            <button class="tab-btn" data-tab="concat" role="tab">pd.concat()</button>
+            <button class="tab-btn" data-tab="practico" role="tab">Práctico</button>
+            <button class="tab-btn" data-tab="ejercicio" role="tab">Ejercicio</button>
+          </div>
+
+          <!-- ── TAB: QUÉ ES ── -->
+          <div class="tab-panel prose" data-panel="que_es">
+            <h2>¿Qué es glob?</h2>
+            <p>
+              <code>glob</code> es un módulo de la biblioteca estándar de Python que busca archivos
+              usando patrones comodín (wildcards), igual que la shell de Unix. Es perfecto para
+              encontrar y cargar múltiples archivos que siguen un patrón de nombre.
+            </p>
+
+            <div class="info-box info-box--tip">
+              <span class="info-box-icon">💡</span>
+              <span><code>glob</code> ya viene incluido en Python. No necesitas instalar nada.
+              Solo <code>from glob import glob</code>.</span>
+            </div>
+
+            <h3>Uso básico</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">from glob import glob
+
+# Listar todos los CSV en una carpeta
+archivos = glob("datos/*.csv")
+print(archivos)
+# ['datos/ventas_enero.csv', 'datos/ventas_febrero.csv', ...]
+
+print(f"Archivos encontrados: {len(archivos)}")
+
+# Patrón con subcarpeta actual
+archivos = glob("ventas*.csv")   # solo en la carpeta actual
+
+# Ordenar para procesarlos en orden cronológico
+archivos.sort()
+print(archivos)</code></pre>
+            </div>
+
+            <h3>glob vs pathlib.glob</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">from glob import glob
+from pathlib import Path
+
+# glob retorna lista de strings
+archivos_str = glob("datos/*.csv")
+# ['datos/ventas_enero.csv', ...]
+
+# pathlib.Path.glob retorna generador de Path objects
+archivos_path = list(Path("datos").glob("*.csv"))
+# [PosixPath('datos/ventas_enero.csv'), ...]
+
+# Pathlib es mas moderno y portable (Windows/Linux)
+for f in sorted(Path("datos").glob("*.csv")):
+    print(f.name)      # solo el nombre
+    print(f.stem)      # sin extension
+    print(f.suffix)    # .csv
+    print(f.parent)    # carpeta padre</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: PATRONES ── -->
+          <div class="tab-panel prose" data-panel="patrones">
+            <h2>Patrones de glob</h2>
+            <p>Los comodines (wildcards) permiten construir patrones flexibles para encontrar archivos.</p>
+
+            <div class="method-grid">
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">* — cualquier cadena</code><span class="method-badge">Comodín básico</span></div>
+                <p class="method-desc">Coincide con cualquier cantidad de caracteres (excepto separador de directorio). Es el comodín más usado.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">glob("datos/*.csv")        # todos los CSV
+glob("ventas_*.csv")       # ventas_enero.csv, ventas_feb.csv...
+glob("reporte_202*.xlsx")  # reportes de 2020 en adelante
+glob("*/datos.csv")        # datos.csv en cualquier subcarpeta</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">? — un carácter</code><span class="method-badge">Comodín de un char</span></div>
+                <p class="method-desc">Coincide con exactamente un carácter. Útil para nombres con longitud fija como códigos o fechas.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">glob("datos_?.csv")      # datos_1.csv, datos_2.csv...
+glob("vta_202?_??.csv")  # vta_2021_01.csv, vta_2023_12.csv...</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">[abc] — conjunto</code><span class="method-badge">Rango de caracteres</span></div>
+                <p class="method-desc">Coincide con uno de los caracteres dentro de los corchetes. Puede ser un rango como <code>[0-9]</code> o <code>[a-z]</code>.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">glob("region_[ABC].csv")   # region_A.csv, region_B.csv, region_C.csv
+glob("mes_[0-9][0-9].csv") # mes_01.csv ... mes_12.csv
+glob("zona_[1-3]*.csv")    # zona_1..., zona_2..., zona_3...</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">** — recursivo</code><span class="method-badge">Requiere recursive=True</span></div>
+                <p class="method-desc">Coincide con cualquier nivel de subdirectorios. Permite buscar archivos en toda la jerarquía de carpetas. Requiere <code>recursive=True</code>.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">from glob import glob
+
+# Buscar CSV en todas las subcarpetas
+archivos = glob("datos/**/*.csv", recursive=True)
+print(archivos)
+# ['datos/2023/Q1/ventas.csv',
+#  'datos/2023/Q2/ventas.csv',
+#  'datos/2024/Q1/ventas.csv', ...]</code></pre></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── TAB: PD.CONCAT ── -->
+          <div class="tab-panel" data-panel="concat">
+            <div class="prose" style="margin-bottom:var(--sp-6);">
+              <h2>Consolidar con pd.concat()</h2>
+              <p>Una vez que tienes la lista de archivos, <code>pd.concat()</code> los une en un solo DataFrame.</p>
+            </div>
+
+            <div class="method-grid">
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">pd.concat(objs, **kwargs)</code><span class="method-badge">DataFrame</span></div>
+                <p class="method-desc">Concatena una lista de DataFrames a lo largo de un eje. El uso más común es <code>axis=0</code> para apilar filas.</p>
+                <div class="params-table">
+                  <div class="params-table-header"><span>Parámetro</span><span>Default</span><span>Descripción</span></div>
+                  <div class="param-row"><code>objs</code><span class="param-type">—</span><span class="param-desc">Lista o dict de DataFrames a concatenar.</span></div>
+                  <div class="param-row"><code>axis</code><span class="param-type">0</span><span class="param-desc"><code>0</code> apilar filas, <code>1</code> agregar columnas.</span></div>
+                  <div class="param-row"><code>ignore_index</code><span class="param-type">False</span><span class="param-desc"><code>True</code> reinicia el índice de 0 a N-1.</span></div>
+                  <div class="param-row"><code>keys</code><span class="param-type">None</span><span class="param-desc">Crea un MultiIndex para identificar el origen.</span></div>
+                  <div class="param-row"><code>join</code><span class="param-type">'outer'</span><span class="param-desc"><code>'outer'</code> incluye todas las columnas, <code>'inner'</code> solo las comunes.</span></div>
+                  <div class="param-row"><code>verify_integrity</code><span class="param-type">False</span><span class="param-desc"><code>True</code> lanza error si hay índices duplicados.</span></div>
+                </div>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">from glob import glob
+import pandas as pd
+
+archivos = sorted(glob("datos/ventas_*.csv"))
+
+# Patrón clásico: list comprehension + concat
+lista_dfs = [pd.read_csv(f) for f in archivos]
+df = pd.concat(lista_dfs, ignore_index=True)
+
+print(f"Archivos: {len(archivos)}")
+print(f"Filas totales: {len(df):,}")</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">Agregar columna de origen</code><span class="method-badge">Traceabilidad</span></div>
+                <p class="method-desc">Es buena práctica agregar una columna que indique de qué archivo proviene cada fila. Usa <code>Path(f).stem</code> para el nombre sin extensión.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">from glob import glob
+from pathlib import Path
+import pandas as pd
+
+archivos = sorted(glob("datos/ventas_*.csv"))
+dfs = []
+for f in archivos:
+    df = pd.read_csv(f)
+    df["archivo"] = Path(f).stem   # nombre sin extension
+    dfs.append(df)
+
+df_total = pd.concat(dfs, ignore_index=True)
+print(df_total["archivo"].value_counts())</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">join='inner' — columnas inconsistentes</code><span class="method-badge">Robustez</span></div>
+                <p class="method-desc">Cuando los archivos tienen columnas diferentes, <code>join='outer'</code> rellena con NaN y <code>join='inner'</code> conserva solo las columnas comunes.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">from glob import glob
+import pandas as pd
+
+archivos = glob("datos/*.csv")
+lista = [pd.read_csv(f) for f in archivos]
+
+# Solo columnas presentes en TODOS los archivos
+df_inner = pd.concat(lista, join="inner",  ignore_index=True)
+
+# Todas las columnas, NaN donde faltan datos
+df_outer = pd.concat(lista, join="outer",  ignore_index=True)
+
+# Verificar columnas resultantes
+print("Inner:", df_inner.columns.tolist())
+print("Outer:", df_outer.columns.tolist())</code></pre></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── TAB: PRÁCTICO ── -->
+          <div class="tab-panel prose" data-panel="practico">
+            <h2>Caso práctico: ventas mensuales</h2>
+            <p>
+              Tienes 12 archivos CSV de ventas mensuales: <code>ventas_enero.csv</code>,
+              <code>ventas_febrero.csv</code>, ..., <code>ventas_diciembre.csv</code>.
+              El objetivo es consolidarlos en un solo DataFrame anual.
+            </p>
+
+            <h3>Patrón completo con trazabilidad</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">from glob import glob
+from pathlib import Path
+import pandas as pd
+
+# 1. Encontrar todos los archivos del patron
+archivos = sorted(glob("ventas/ventas_*.csv"))
+print(f"Archivos encontrados: {len(archivos)}")
+
+# 2. Cargar con metadata de origen
+dfs = []
+for ruta in archivos:
+    df = pd.read_csv(
+        ruta,
+        encoding  = "utf-8",
+        parse_dates = ["Fecha"]
+    )
+    nombre = Path(ruta).stem          # "ventas_enero"
+    mes    = nombre.split("_")[1]     # "enero"
+    df["Mes"] = mes
+    df["Origen"] = nombre
+    dfs.append(df)
+
+# 3. Consolidar
+df_anual = pd.concat(dfs, ignore_index=True)
+
+print(f"Total filas: {len(df_anual):,}")
+print(f"Columnas:    {df_anual.columns.tolist()}")
+print(f"Meses:       {df_anual['Mes'].nunique()}")
+print(df_anual.head())</code></pre>
+            </div>
+
+            <h3>Lectura masiva de Excel multi-archivo</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">from glob import glob
+from pathlib import Path
+import pandas as pd
+
+# Leer multiples Excel, cada uno con una hoja "Datos"
+archivos_xlsx = sorted(glob("reportes/**/*.xlsx", recursive=True))
+
+dfs = []
+for ruta in archivos_xlsx:
+    try:
+        df = pd.read_excel(ruta, sheet_name="Datos")
+        df["fuente"] = Path(ruta).name
+        dfs.append(df)
+        print(f"OK: {Path(ruta).name} ({len(df)} filas)")
+    except Exception as e:
+        print(f"ERROR: {Path(ruta).name} — {e}")
+
+if dfs:
+    df_total = pd.concat(dfs, ignore_index=True)
+    print(f"\nTotal consolidado: {len(df_total):,} filas")</code></pre>
+            </div>
+
+            <h3>Manejo de columnas inconsistentes</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">from glob import glob
+import pandas as pd
+
+archivos = glob("datos/*.csv")
+
+# Ver columnas de cada archivo antes de concat
+for f in archivos:
+    df_tmp = pd.read_csv(f, nrows=0)  # solo encabezado
+    print(f"{f}: {df_tmp.columns.tolist()}")
+
+# Definir columnas esperadas y forzar su presencia
+COLUMNAS = ["Fecha", "Producto", "Region", "Monto"]
+
+dfs = []
+for f in archivos:
+    df = pd.read_csv(f)
+    # Renombrar columnas con variantes conocidas
+    df = df.rename(columns={
+        "fecha":   "Fecha",
+        "product": "Producto",
+        "amount":  "Monto"
+    })
+    # Agregar columnas faltantes como NaN
+    for col in COLUMNAS:
+        if col not in df.columns:
+            df[col] = None
+    dfs.append(df[COLUMNAS])  # asegurar orden
+
+df_final = pd.concat(dfs, ignore_index=True)
+print(f"Nulos por columna:\n{df_final.isna().sum()}")</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: EJERCICIO ── -->
+          <div class="tab-panel" data-panel="ejercicio">
+            <div class="exercise-block">
+              <div class="exercise-header">
+                <div class="exercise-icon">🧪</div>
+                <h3>Ejercicio: consolidar 12 CSVs mensuales y calcular totales anuales</h3>
+              </div>
+              <p>Simula tener 12 archivos CSV mensuales de ventas. Consolídalos en un DataFrame anual,
+              agrega la columna de mes, calcula el total por mes y exporta el resumen.</p>
+
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span></div><button class="copy-btn"></button></div>
+                <pre><code class="language-python">import pandas as pd
+import numpy as np
+from pathlib import Path
+from glob import glob
+import os
+
+# Crear carpeta y archivos de prueba
+os.makedirs("ventas_2024", exist_ok=True)
+meses = ["enero","febrero","marzo","abril","mayo","junio",
+         "julio","agosto","septiembre","octubre","noviembre","diciembre"]
+
+np.random.seed(42)
+for i, mes in enumerate(meses, 1):
+    n = np.random.randint(80, 150)
+    df_mes = pd.DataFrame({
+        "Fecha":    pd.date_range(f"2024-{i:02d}-01", periods=n, freq="D")[:n],
+        "Producto": np.random.choice(["A","B","C"], n),
+        "Region":   np.random.choice(["Norte","Sur","Este"], n),
+        "Monto":    np.random.uniform(100, 5000, n).round(2)
+    })
+    df_mes.to_csv(f"ventas_2024/ventas_{mes}.csv", index=False)
+
+print("Archivos creados:", len(glob("ventas_2024/*.csv")))
+
+# TODO 1: Usar glob para obtener todos los CSV de ventas_2024/
+# TODO 2: Cargar cada archivo y agregar columna "Mes" con el nombre del mes
+# TODO 3: Concatenar todos en df_anual
+# TODO 4: Calcular total de Monto por Mes
+# TODO 5: Calcular total de Monto por Region
+# TODO 6: Exportar df_anual a "consolidado_2024.csv"</code></pre>
+              </div>
+
+              <details class="solution-details">
+                <summary>Ver solución</summary>
+                <div>
+                  <div class="code-block">
+                    <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Solución</span></div><button class="copy-btn"></button></div>
+                    <pre><code class="language-python">import pandas as pd
+import numpy as np
+from pathlib import Path
+from glob import glob
+import os
+
+# Setup: crear archivos de prueba
+os.makedirs("ventas_2024", exist_ok=True)
+meses = ["enero","febrero","marzo","abril","mayo","junio",
+         "julio","agosto","septiembre","octubre","noviembre","diciembre"]
+np.random.seed(42)
+for i, mes in enumerate(meses, 1):
+    n = np.random.randint(80, 150)
+    df_mes = pd.DataFrame({
+        "Fecha":    pd.date_range(f"2024-{i:02d}-01", periods=n, freq="D")[:n],
+        "Producto": np.random.choice(["A","B","C"], n),
+        "Region":   np.random.choice(["Norte","Sur","Este"], n),
+        "Monto":    np.random.uniform(100, 5000, n).round(2)
+    })
+    df_mes.to_csv(f"ventas_2024/ventas_{mes}.csv", index=False)
+
+# 1. Obtener archivos
+archivos = sorted(glob("ventas_2024/ventas_*.csv"))
+print(f"Archivos encontrados: {len(archivos)}")
+
+# 2-3. Cargar y concatenar
+dfs = []
+for ruta in archivos:
+    df = pd.read_csv(ruta, parse_dates=["Fecha"])
+    df["Mes"] = Path(ruta).stem.replace("ventas_", "")
+    dfs.append(df)
+
+df_anual = pd.concat(dfs, ignore_index=True)
+print(f"Total filas: {len(df_anual):,}")
+
+# Ordenar meses cronologicamente usando la fecha
+df_anual = df_anual.sort_values("Fecha").reset_index(drop=True)
+
+# 4. Total por mes
+orden_meses = ["enero","febrero","marzo","abril","mayo","junio",
+               "julio","agosto","septiembre","octubre","noviembre","diciembre"]
+total_mes = (df_anual.groupby("Mes")["Monto"]
+             .sum().round(2)
+             .reindex(orden_meses))
+print("\nTotal por mes:")
+print(total_mes)
+
+# 5. Total por region
+total_region = df_anual.groupby("Region")["Monto"].sum().round(2)
+print("\nTotal por region:")
+print(total_region)
+
+# 6. Exportar
+df_anual.to_csv("consolidado_2024.csv", index=False, encoding="utf-8-sig")
+print("\nExportado: consolidado_2024.csv")</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+        </div><!-- /tab-container -->
+
+        <nav style="display:flex;justify-content:space-between;align-items:center;padding:var(--sp-8) 0;border-top:1px solid var(--border-faint);margin-top:var(--sp-8);">
+          <a href="04_importacion_json.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            04. Importar JSON
+          </a>
+          <a href="06_importacion_web.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            06. Importar de la web
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </nav>
+
+        <footer class="page-footer">
+          <span>Grow Up Data Analytics · Python para Ciencia de Datos</span>
+        </footer>
+
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/copy-code.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/tabs.js"></script>
+  <script src="../js/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funciones en Python — Fundamentos · Grow Up Data Analytics</title>
+  <meta name="description" content="Define, organiza y reutiliza lógica con funciones. DRY principle, parámetros, *args, **kwargs, lambda, decoradores y docstrings.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/sidebar.css">
+  <link rel="stylesheet" href="../styles/code.css">
+  <link rel="stylesheet" href="../styles/animations.css">
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="app-shell" data-page="fundamentos-funciones">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-logo-area">
+      <a href="../index.html" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="../assets/Logo.png" alt="Grow Up Data Analytics" style="height:30px;width:auto;display:block;" onerror="this.style.display='none'">
+      </a>
+    </div>
+    <button class="header-nav-toggle" id="hamburger" aria-label="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html" class="breadcrumb-item">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Fundamentos</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">11. Funciones</span>
+    </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del curso">
+      <div class="sidebar-mobile-header">
+        <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:var(--w-semibold);color:var(--text-primary);">Grow Up <span style="color:var(--accent);">Data Analytics</span></div>
+        <button class="sidebar-mobile-close" id="sidebarClose" aria-label="Cerrar menú">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+            <nav class="sidebar-nav">
+        <div class="nav-section" data-section="fundamentos">
+          <button class="nav-section-toggle" aria-expanded="true"><span class="nav-section-number">01</span><span>Fundamentos</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="01_comentarios.html" class="nav-item"><span class="nav-item-number">01</span>Comentarios</a></li>
+            <li><a href="02_operaciones_aritmeticas.html" class="nav-item"><span class="nav-item-number">02</span>Operaciones aritméticas</a></li>
+            <li><a href="03_variables_tipos.html" class="nav-item"><span class="nav-item-number">03</span>Variables y tipos</a></li>
+            <li><a href="04_strings_metodos.html" class="nav-item"><span class="nav-item-number">04</span>Strings — métodos</a></li>
+            <li><a href="05_listas.html" class="nav-item"><span class="nav-item-number">05</span>Listas</a></li>
+            <li><a href="06_tuplas.html" class="nav-item"><span class="nav-item-number">06</span>Tuplas</a></li>
+            <li><a href="07_sets.html" class="nav-item"><span class="nav-item-number">07</span>Sets</a></li>
+            <li><a href="08_diccionarios.html" class="nav-item"><span class="nav-item-number">08</span>Diccionarios</a></li>
+            <li><a href="09_bucles.html" class="nav-item"><span class="nav-item-number">09</span>Bucles</a></li>
+            <li><a href="10_condicionales.html" class="nav-item"><span class="nav-item-number">10</span>Condicionales</a></li>
+            <li><a href="11_funciones.html" class="nav-item active"><span class="nav-item-number">11</span>Funciones</a></li>
+            <li><a href="12_dataframes_intro.html" class="nav-item"><span class="nav-item-number">12</span>DataFrames — intro</a></li>
+            <li><a href="13_numpy_algebra.html" class="nav-item"><span class="nav-item-number">13</span>NumPy y álgebra lineal</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="manipulacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">02</span><span>Manipulación</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../manipulacion/01_importacion_csv.html" class="nav-item"><span class="nav-item-number">01</span>Importar CSV</a></li>
+            <li><a href="../manipulacion/02_importacion_excel.html" class="nav-item"><span class="nav-item-number">02</span>Importar Excel</a></li>
+            <li><a href="../manipulacion/03_importacion_sql.html" class="nav-item"><span class="nav-item-number">03</span>Importar SQL</a></li>
+            <li><a href="../manipulacion/04_importacion_json.html" class="nav-item"><span class="nav-item-number">04</span>Importar JSON</a></li>
+            <li><a href="../manipulacion/05_importacion_glob.html" class="nav-item"><span class="nav-item-number">05</span>Importar con Glob</a></li>
+            <li><a href="../manipulacion/06_importacion_web.html" class="nav-item"><span class="nav-item-number">06</span>Importar de la web</a></li>
+            <li><a href="../manipulacion/07_exploracion_carga.html" class="nav-item"><span class="nav-item-number">07</span>Exploración y carga</a></li>
+            <li><a href="../manipulacion/08_filtrado_condicional.html" class="nav-item"><span class="nav-item-number">08</span>Filtrado condicional</a></li>
+            <li><a href="../manipulacion/09_transformacion_columnas.html" class="nav-item"><span class="nav-item-number">09</span>Transformación</a></li>
+            <li><a href="../manipulacion/10_agrupaciones.html" class="nav-item"><span class="nav-item-number">10</span>Agrupaciones</a></li>
+            <li><a href="../manipulacion/11_limpieza_validacion.html" class="nav-item"><span class="nav-item-number">11</span>Limpieza y validación</a></li>
+            <li><a href="../manipulacion/12_combinacion_fechas.html" class="nav-item"><span class="nav-item-number">12</span>Combinación y fechas</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="visualizacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">03</span><span>Visualización</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li class="nav-subsection-label">Matplotlib</li>
+            <li><a href="../visualizacion/matplotlib/01_line_plot.html" class="nav-item"><span class="nav-item-number">01</span>Line plot</a></li>
+            <li><a href="../visualizacion/matplotlib/02_scatter_plot.html" class="nav-item"><span class="nav-item-number">02</span>Scatter plot</a></li>
+            <li><a href="../visualizacion/matplotlib/03_bar_chart.html" class="nav-item"><span class="nav-item-number">03</span>Bar chart</a></li>
+            <li><a href="../visualizacion/matplotlib/04_histogram.html" class="nav-item"><span class="nav-item-number">04</span>Histogram</a></li>
+            <li><a href="../visualizacion/matplotlib/05_box_plot.html" class="nav-item"><span class="nav-item-number">05</span>Box plot</a></li>
+            <li><a href="../visualizacion/matplotlib/06_violin_plot.html" class="nav-item"><span class="nav-item-number">06</span>Violin plot</a></li>
+            <li><a href="../visualizacion/matplotlib/07_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>Heatmap</a></li>
+            <li><a href="../visualizacion/matplotlib/08_pie_chart.html" class="nav-item"><span class="nav-item-number">08</span>Pie chart</a></li>
+            <li><a href="../visualizacion/matplotlib/09_subplots.html" class="nav-item"><span class="nav-item-number">09</span>Subplots</a></li>
+            <li class="nav-subsection-label">Seaborn</li>
+            <li><a href="../visualizacion/seaborn/01_sns_scatterplot.html" class="nav-item"><span class="nav-item-number">01</span>sns.scatterplot</a></li>
+            <li><a href="../visualizacion/seaborn/02_sns_lineplot.html" class="nav-item"><span class="nav-item-number">02</span>sns.lineplot</a></li>
+            <li><a href="../visualizacion/seaborn/03_sns_barplot.html" class="nav-item"><span class="nav-item-number">03</span>sns.barplot</a></li>
+            <li><a href="../visualizacion/seaborn/04_sns_boxplot.html" class="nav-item"><span class="nav-item-number">04</span>sns.boxplot</a></li>
+            <li><a href="../visualizacion/seaborn/05_sns_violinplot.html" class="nav-item"><span class="nav-item-number">05</span>sns.violinplot</a></li>
+            <li><a href="../visualizacion/seaborn/06_sns_histplot.html" class="nav-item"><span class="nav-item-number">06</span>sns.histplot</a></li>
+            <li><a href="../visualizacion/seaborn/07_sns_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>sns.heatmap</a></li>
+            <li><a href="../visualizacion/seaborn/08_sns_pairplot.html" class="nav-item"><span class="nav-item-number">08</span>sns.pairplot</a></li>
+            <li><a href="../visualizacion/seaborn/09_sns_regplot.html" class="nav-item"><span class="nav-item-number">09</span>sns.regplot</a></li>
+            <li><a href="../visualizacion/seaborn/10_sns_facetgrid.html" class="nav-item"><span class="nav-item-number">10</span>sns.FacetGrid</a></li>
+            <li class="nav-subsection-label">Plotly Express</li>
+            <li><a href="../visualizacion/plotly/01_px_scatter.html" class="nav-item"><span class="nav-item-number">01</span>px.scatter</a></li>
+            <li><a href="../visualizacion/plotly/02_px_line.html" class="nav-item"><span class="nav-item-number">02</span>px.line</a></li>
+            <li><a href="../visualizacion/plotly/03_px_bar.html" class="nav-item"><span class="nav-item-number">03</span>px.bar</a></li>
+            <li><a href="../visualizacion/plotly/04_px_histogram.html" class="nav-item"><span class="nav-item-number">04</span>px.histogram</a></li>
+            <li><a href="../visualizacion/plotly/05_px_box.html" class="nav-item"><span class="nav-item-number">05</span>px.box</a></li>
+            <li><a href="../visualizacion/plotly/06_px_violin.html" class="nav-item"><span class="nav-item-number">06</span>px.violin</a></li>
+            <li><a href="../visualizacion/plotly/07_px_pie.html" class="nav-item"><span class="nav-item-number">07</span>px.pie</a></li>
+            <li><a href="../visualizacion/plotly/08_px_sunburst.html" class="nav-item"><span class="nav-item-number">08</span>px.sunburst</a></li>
+            <li><a href="../visualizacion/plotly/09_px_treemap.html" class="nav-item"><span class="nav-item-number">09</span>px.treemap</a></li>
+            <li><a href="../visualizacion/plotly/10_px_choropleth.html" class="nav-item"><span class="nav-item-number">10</span>px.choropleth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+    <main class="main-content">
+      <article class="content-wrapper">
+
+        <header class="topic-header">
+          <div class="module-tag">Módulo 1 — Fundamentos</div>
+          <h1 class="topic-title">Funciones en Python</h1>
+          <p class="topic-description">Define, organiza y reutiliza lógica con funciones. DRY principle, parámetros, *args, **kwargs, lambda, decoradores y docstrings.</p>
+          <div class="topic-meta">
+            <span>⏱ Lectura: ~14 min</span>
+            <span>📘 Nivel: Básico-Intermedio</span>
+            <span>🐍 Python 3.x</span>
+          </div>
+        </header>
+
+        <div class="tab-container" data-tab-group="funciones">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn" data-tab="definicion" role="tab">Definición</button>
+            <button class="tab-btn" data-tab="parametros" role="tab">Parámetros</button>
+            <button class="tab-btn" data-tab="lambda" role="tab">Lambda y HOF</button>
+            <button class="tab-btn" data-tab="scope" role="tab">Scope</button>
+            <button class="tab-btn" data-tab="ejercicio" role="tab">Ejercicio</button>
+          </div>
+
+          <!-- DEFINICIÓN -->
+          <div class="tab-panel prose" data-panel="definicion">
+            <h2>Definir una función con <code>def</code></h2>
+            <p>Una función agrupa un bloque de código reutilizable bajo un nombre. Se define con la palabra clave <code>def</code>, seguida del nombre en <strong>snake_case usando verbos</strong> que describan la acción.</p>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># Convencion de nombres: verbos en snake_case
+def calcular_promedio(valores):
+    """Calcula el promedio de una lista de numeros."""
+    return sum(valores) / len(valores)
+
+# Llamada a la funcion
+resultado = calcular_promedio([10, 20, 30, 40])
+print(resultado)  # 25.0</code></pre>
+            </div>
+
+            <h2>Instrucción <code>return</code></h2>
+            <p>La instrucción <code>return</code> termina la ejecución de la función y devuelve un valor al llamador. Se puede retornar <strong>múltiples valores</strong> separados por coma — Python los empaqueta como una tupla automáticamente.</p>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">def estadisticas(numeros):
+    """Retorna el minimo, maximo y promedio de una lista."""
+    minimo = min(numeros)
+    maximo = max(numeros)
+    promedio = sum(numeros) / len(numeros)
+    return minimo, maximo, promedio  # retorna tupla
+
+# Desempaquetar el resultado
+low, high, avg = estadisticas([4, 7, 2, 9, 1])
+print(low, high, avg)  # 1 9 4.6
+
+# O capturar como tupla
+resultado = estadisticas([4, 7, 2, 9, 1])
+print(type(resultado))  # <class 'tuple'></code></pre>
+            </div>
+
+            <h2>Funciones sin <code>return</code></h2>
+            <div class="info-box info-box--info">
+              <span class="info-box-icon">ℹ️</span>
+              <span>Cuando una función no tiene <code>return</code> (o tiene <code>return</code> sin valor), Python retorna <code>None</code> implícitamente. Esto es útil para funciones que realizan acciones en vez de calcular valores.</span>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">def imprimir_reporte(titulo, datos):
+    """Imprime un reporte formateado. No retorna valor."""
+    print(f"=== {titulo} ===")
+    for clave, valor in datos.items():
+        print(f"  {clave}: {valor}")
+    # return None  <-- implicito
+
+resultado = imprimir_reporte("Ventas", {"total": 5000, "items": 12})
+print(resultado)  # None</code></pre>
+            </div>
+
+            <h2>Principio DRY — Don't Repeat Yourself</h2>
+            <p>El principio DRY dicta que cada pieza de lógica debe existir en <strong>un solo lugar</strong>. Las funciones son el mecanismo principal para aplicarlo.</p>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># ❌ ANTES — logica repetida, dificil de mantener
+total_enero = sum(ventas_enero) * 1.13
+total_febrero = sum(ventas_febrero) * 1.13
+total_marzo = sum(ventas_marzo) * 1.13
+
+# ✅ DESPUES — DRY: un solo lugar para cambiar el IVA
+def calcular_total_con_iva(ventas, tasa_iva=0.13):
+    """Suma la lista de ventas y aplica IVA."""
+    return sum(ventas) * (1 + tasa_iva)
+
+total_enero = calcular_total_con_iva(ventas_enero)
+total_febrero = calcular_total_con_iva(ventas_febrero)
+total_marzo = calcular_total_con_iva(ventas_marzo)</code></pre>
+            </div>
+
+            <h2>Docstrings — formato Google Style</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">def calcular_precio_final(precio_neto, descuento=0.0, tasa_iva=0.13):
+    """
+    Calcula el precio final aplicando descuento e IVA.
+
+    Args:
+        precio_neto (float): Precio antes de impuestos. Debe ser >= 0.
+        descuento (float): Porcentaje de descuento como decimal (0.0 a 1.0).
+        tasa_iva (float): Tasa de IVA como decimal. Por defecto 0.13.
+
+    Returns:
+        float: Precio final con descuento e IVA aplicados.
+
+    Raises:
+        ValueError: Si precio_neto es negativo.
+
+    Example:
+        >>> calcular_precio_final(1000, descuento=0.10)
+        1017.0
+    """
+    if precio_neto < 0:
+        raise ValueError("precio_neto no puede ser negativo")
+    precio_con_descuento = precio_neto * (1 - descuento)
+    return precio_con_descuento * (1 + tasa_iva)
+
+# Funciones simples: docstring de una linea
+def es_par(n):
+    """Retorna True si n es par, False si es impar."""
+    return n % 2 == 0</code></pre>
+            </div>
+          </div>
+
+          <!-- PARÁMETROS -->
+          <div class="tab-panel prose" data-panel="parametros">
+            <h2>Argumentos posicionales y por keyword</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">def crear_producto(nombre, precio, categoria):
+    return {"nombre": nombre, "precio": precio, "categoria": categoria}
+
+# Posicional: el orden importa
+p1 = crear_producto("Laptop", 1200, "Electronica")
+
+# Por keyword: el orden no importa
+p2 = crear_producto(precio=850, nombre="Monitor", categoria="Electronica")
+
+# Mixto: posicionales primero, luego keywords
+p3 = crear_producto("Teclado", categoria="Periferico", precio=75)</code></pre>
+            </div>
+
+            <h2>Valores por defecto</h2>
+            <div class="info-box info-box--warning">
+              <span class="info-box-icon">⚠️</span>
+              <span>Los parámetros con valor por defecto <strong>siempre deben ir después</strong> de los parámetros requeridos. Tampoco uses objetos mutables (listas, dicts) como default — usa <code>None</code> y crea el objeto dentro.</span>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">def registrar_venta(monto, vendedor, moneda="CRC", activo=True):
+    """Registra una venta con moneda por defecto en colones."""
+    return {"monto": monto, "vendedor": vendedor,
+            "moneda": moneda, "activo": activo}
+
+registrar_venta(5000, "Ana")            # usa defaults
+registrar_venta(200, "Luis", "USD")     # moneda=USD, activo=True
+
+# ❌ PELIGRO: mutable como default
+def agregar_item(item, lista=[]):       # NO hacer esto
+    lista.append(item)
+    return lista
+
+# ✅ CORRECTO: None como sentinel
+def agregar_item(item, lista=None):
+    if lista is None:
+        lista = []
+    lista.append(item)
+    return lista</code></pre>
+            </div>
+
+            <h2><code>*args</code> — argumentos posicionales variables</h2>
+            <p><code>*args</code> captura cualquier número de argumentos posicionales extras como una <strong>tupla</strong>.</p>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">def sumar_todo(*numeros):
+    """Suma cualquier cantidad de numeros."""
+    print(type(numeros))  # <class 'tuple'>
+    return sum(numeros)
+
+print(sumar_todo(1, 2, 3))           # 6
+print(sumar_todo(10, 20, 30, 40))    # 100
+
+def registrar_categorias(producto, *categorias):
+    return {"producto": producto, "categorias": categorias}
+
+registrar_categorias("Laptop", "Electronica", "Computacion", "Oferta")</code></pre>
+            </div>
+
+            <h2><code>**kwargs</code> — argumentos keyword variables</h2>
+            <p><code>**kwargs</code> captura cualquier número de argumentos con nombre extra como un <strong>diccionario</strong>.</p>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">def crear_perfil(nombre, **datos_extra):
+    """Crea un perfil con campos opcionales ilimitados."""
+    print(type(datos_extra))  # <class 'dict'>
+    perfil = {"nombre": nombre}
+    perfil.update(datos_extra)
+    return perfil
+
+crear_perfil("Maria", edad=28, ciudad="San Jose", rol="analista")
+# {"nombre": "Maria", "edad": 28, "ciudad": "San Jose", "rol": "analista"}</code></pre>
+            </div>
+
+            <h2>Combinando: orden obligatorio</h2>
+            <p>Cuando se combinan todos los tipos, el orden es: <code>posicionales / *args / keyword-only / **kwargs</code>.</p>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">def procesar(a, b, *args, **kwargs):
+    print(f"a={a}, b={b}")
+    print(f"extras: {args}")
+    print(f"opciones: {kwargs}")
+
+procesar(1, 2, 3, 4, 5, debug=True, formato="json")
+# a=1, b=2
+# extras: (3, 4, 5)
+# opciones: {"debug": True, "formato": "json"}</code></pre>
+            </div>
+
+            <h2>Parámetros keyword-only y positional-only</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># Keyword-only: parametros despues de * deben pasarse por nombre
+def filtrar(datos, *, minimo, maximo):
+    return [x for x in datos if minimo <= x <= maximo]
+
+filtrar([1,5,3,8,2], minimo=2, maximo=6)   # OK
+# filtrar([1,5,3,8,2], 2, 6)              # Error: positional not allowed
+
+# Positional-only (Python 3.8+): parametros antes de / solo posicionales
+def distancia(x1, y1, x2, y2, /):
+    return ((x2-x1)**2 + (y2-y1)**2) ** 0.5
+
+distancia(0, 0, 3, 4)        # OK
+# distancia(x1=0, y1=0, x2=3, y2=4)  # Error</code></pre>
+            </div>
+
+            <h2>Desempaquetado al llamar funciones</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">def registrar(nombre, precio, stock):
+    return f"{nombre}: ${precio} ({stock} unidades)"
+
+# Desempaquetar lista con *
+datos_lista = ["Laptop", 1200, 15]
+registrar(*datos_lista)
+
+# Desempaquetar dict con **
+datos_dict = {"nombre": "Monitor", "precio": 350, "stock": 8}
+registrar(**datos_dict)</code></pre>
+            </div>
+          </div>
+
+          <!-- LAMBDA Y HOF -->
+          <div class="tab-panel prose" data-panel="lambda">
+            <h2>Funciones lambda</h2>
+            <p>Una <strong>lambda</strong> es una función anónima de una sola expresión. Son útiles como argumentos temporales — no reemplazan funciones def complejas.</p>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># Sintaxis: lambda parametros: expresion
+doble = lambda x: x * 2
+suma = lambda x, y: x + y
+
+print(doble(5))    # 10
+print(suma(3, 4))  # 7
+
+# Caso de uso tipico: key en sorted
+productos = [
+    {"nombre": "Laptop", "precio": 1200},
+    {"nombre": "Mouse", "precio": 25},
+    {"nombre": "Monitor", "precio": 350},
+]
+ordenados = sorted(productos, key=lambda p: p["precio"])
+# [Mouse 25, Monitor 350, Laptop 1200]
+
+# Orden descendente
+caros_primero = sorted(productos, key=lambda p: p["precio"], reverse=True)</code></pre>
+            </div>
+
+            <h2><code>map()</code> — transformar iterables</h2>
+            <p><code>map(func, iterable)</code> aplica una función a cada elemento y retorna un <strong>iterador</strong>. Usa <code>list()</code> para materializarlo.</p>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">precios = [100, 250, 400, 80, 320]
+
+# Aplicar IVA con map + lambda
+precios_con_iva = list(map(lambda p: p * 1.13, precios))
+# [113.0, 282.5, 452.0, 90.4, 361.6]
+
+# Equivalente con funcion nombrada (mas legible para logica compleja)
+def aplicar_iva(precio):
+    """Aplica IVA del 13%."""
+    return precio * 1.13
+
+precios_con_iva = list(map(aplicar_iva, precios))
+
+# map con dos iterables
+cantidades = [3, 1, 5, 2, 4]
+totales = list(map(lambda p, c: p * c, precios, cantidades))
+# [300, 250, 2000, 160, 1280]</code></pre>
+            </div>
+
+            <h2><code>filter()</code> — filtrar por condicion</h2>
+            <p><code>filter(func, iterable)</code> conserva los elementos donde la función retorna <code>True</code>.</p>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">ventas = [1200, 450, 3000, 80, 2500, 150, 4100]
+
+# Solo ventas mayores a 1000
+ventas_altas = list(filter(lambda v: v > 1000, ventas))
+# [1200, 3000, 2500, 4100]
+
+# Filtrar productos activos de una lista de dicts
+inventario = [
+    {"nombre": "Laptop", "activo": True},
+    {"nombre": "Cable viejo", "activo": False},
+    {"nombre": "Monitor", "activo": True},
+]
+activos = list(filter(lambda p: p["activo"], inventario))</code></pre>
+            </div>
+
+            <h2><code>reduce()</code> — acumular</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">from functools import reduce
+
+numeros = [1, 2, 3, 4, 5]
+
+# reduce aplica la funcion acumulativamente
+producto = reduce(lambda acc, x: acc * x, numeros)
+# ((((1*2)*3)*4)*5) = 120
+
+# Con valor inicial
+total = reduce(lambda acc, x: acc + x, numeros, 100)
+# 100 + 1 + 2 + 3 + 4 + 5 = 115</code></pre>
+            </div>
+
+            <h2>Funciones de orden superior (HOF)</h2>
+            <p>Una función de orden superior recibe funciones como argumentos o retorna funciones.</p>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># Fabrica de multiplicadores
+def crear_multiplicador(n):
+    """Retorna una funcion que multiplica por n."""
+    def multiplicar(x):
+        return x * n
+    return multiplicar
+
+doble = crear_multiplicador(2)
+triple = crear_multiplicador(3)
+
+print(doble(5))   # 10
+print(triple(5))  # 15
+
+# Aplicar a lista
+precios = [100, 200, 300]
+dobles = list(map(doble, precios))  # [200, 400, 600]</code></pre>
+            </div>
+
+            <h2>Decoradores básicos</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">import time
+from functools import wraps
+
+def medir_tiempo(func):
+    """Decorador que mide el tiempo de ejecucion de una funcion."""
+    @wraps(func)  # preserva nombre y docstring de la original
+    def wrapper(*args, **kwargs):
+        inicio = time.time()
+        resultado = func(*args, **kwargs)
+        duracion = time.time() - inicio
+        print(f"{func.__name__} tardo {duracion:.4f}s")
+        return resultado
+    return wrapper
+
+@medir_tiempo
+def procesar_datos(n):
+    """Simula procesamiento pesado."""
+    return sum(range(n))
+
+total = procesar_datos(1_000_000)
+# procesar_datos tardo 0.0312s</code></pre>
+            </div>
+          </div>
+
+          <!-- SCOPE -->
+          <div class="tab-panel prose" data-panel="scope">
+            <h2>Regla LEGB</h2>
+            <p>Python busca nombres en este orden: <strong>L</strong>ocal → <strong>E</strong>nclosing → <strong>G</strong>lobal → <strong>B</strong>uilt-in.</p>
+            <table class="comparison-table">
+              <thead><tr><th>Ámbito</th><th>Descripción</th><th>Ejemplo</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Local</strong></td><td>Dentro de la función actual</td><td>Variables definidas en <code>def f():</code></td></tr>
+                <tr><td><strong>Enclosing</strong></td><td>Función que contiene a la actual (closures)</td><td>Variable de función externa en función anidada</td></tr>
+                <tr><td><strong>Global</strong></td><td>Módulo / archivo actual</td><td>Variables al nivel superior del script</td></tr>
+                <tr><td><strong>Built-in</strong></td><td>Espacio de nombres de Python</td><td><code>len</code>, <code>print</code>, <code>range</code></td></tr>
+              </tbody>
+            </table>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">x = "global"  # G: Global
+
+def externa():
+    x = "enclosing"  # E: Enclosing para la interna
+
+    def interna():
+        x = "local"  # L: Local
+        print(x)     # "local" — busca L primero
+
+    interna()
+    print(x)  # "enclosing"
+
+externa()
+print(x)  # "global"</code></pre>
+            </div>
+
+            <h2>Keyword <code>global</code></h2>
+            <div class="info-box info-box--warning">
+              <span class="info-box-icon">⚠️</span>
+              <span><code>global</code> permite modificar variables del módulo desde dentro de una función. Úsalo con precaución — el estado global dificulta el testing y el razonamiento sobre el código. Prefiere pasar argumentos y retornar valores.</span>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">contador = 0
+
+def incrementar():
+    global contador  # indica que usamos la variable global
+    contador += 1
+
+incrementar()
+incrementar()
+print(contador)  # 2
+
+# ✅ MEJOR: pasar como argumento y retornar
+def incrementar(contador):
+    return contador + 1
+
+contador = 0
+contador = incrementar(contador)
+contador = incrementar(contador)
+print(contador)  # 2</code></pre>
+            </div>
+
+            <h2>Keyword <code>nonlocal</code> y closures</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">def crear_contador(inicio=0):
+    """Fabrica de contadores independientes usando closure."""
+    cuenta = inicio  # variable en scope Enclosing
+
+    def incrementar(paso=1):
+        nonlocal cuenta  # modifica la variable del scope enclosing
+        cuenta += paso
+        return cuenta
+
+    def reiniciar():
+        nonlocal cuenta
+        cuenta = inicio
+
+    def obtener():
+        return cuenta  # solo lee, no necesita nonlocal
+
+    return incrementar, reiniciar, obtener
+
+# Dos contadores completamente independientes
+inc_a, reset_a, get_a = crear_contador(0)
+inc_b, reset_b, get_b = crear_contador(100)
+
+inc_a()   # 1
+inc_a()   # 2
+inc_b(5)  # 105
+print(get_a())  # 2
+print(get_b())  # 105</code></pre>
+            </div>
+          </div>
+
+          <!-- EJERCICIO -->
+          <div class="tab-panel" data-panel="ejercicio">
+            <div class="exercise-block">
+              <div class="exercise-header">
+                <div class="exercise-icon">🧪</div>
+                <h3>Ejercicio: función de análisis de ventas con todo lo aprendido</h3>
+              </div>
+              <p>Escribe una función que combine parámetros avanzados, map/filter y un decorador de tiempo. Sigue los TODOs en el código inicial.</p>
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+                <pre><code class="language-python">import time
+from functools import wraps, reduce
+
+# TODO 1: Crear el decorador medir_tiempo
+# Pista: usa @wraps(func) y time.time()
+
+# TODO 2: Definir la funcion con firma:
+# def analizar_ventas(ventas, *descuentos, formato="resumen", **config):
+# - ventas: lista de montos
+# - *descuentos: tasas de descuento a aplicar (ej: 0.05, 0.10)
+# - formato: "resumen" o "detalle" (keyword-only)
+# - **config: opciones adicionales (ej: moneda="USD", redondeo=2)
+
+# TODO 3: Calcular total, promedio, maximo, minimo
+# Usa reduce para el total
+
+# TODO 4: Aplicar cada descuento con map y devolver lista de subtotales
+
+# TODO 5: Filtrar ventas mayores al promedio con filter
+
+# TODO 6: Retornar dict con estadisticas
+
+# TODO 7: Aplicar el decorador @medir_tiempo a la funcion
+
+# Prueba:
+ventas_mes = [1200, 3400, 800, 5600, 2100, 4300, 950]
+resultado = analizar_ventas(ventas_mes, 0.05, 0.10,
+                            formato="detalle", moneda="CRC")</code></pre>
+              </div>
+              <details class="solution-details">
+                <summary>Ver solución</summary>
+                <div>
+                  <div class="code-block">
+                    <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Solución</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+                    <pre><code class="language-python">import time
+from functools import wraps, reduce
+
+def medir_tiempo(func):
+    """Decorador que imprime el tiempo de ejecucion."""
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        inicio = time.time()
+        resultado = func(*args, **kwargs)
+        duracion = time.time() - inicio
+        print(f"[{func.__name__}] ejecutado en {duracion:.6f}s")
+        return resultado
+    return wrapper
+
+@medir_tiempo
+def analizar_ventas(ventas, *descuentos, formato="resumen", **config):
+    """
+    Analiza una lista de ventas aplicando descuentos opcionales.
+
+    Args:
+        ventas (list[float]): Montos de ventas individuales.
+        *descuentos (float): Tasas de descuento a calcular (0.0 a 1.0).
+        formato (str): "resumen" o "detalle". Por defecto "resumen".
+        **config: Opciones adicionales (moneda, redondeo, etc).
+
+    Returns:
+        dict: Estadisticas de ventas con descuentos calculados.
+    """
+    redondeo = config.get("redondeo", 2)
+    moneda = config.get("moneda", "CRC")
+
+    # Total usando reduce (acumulacion funcional)
+    total = reduce(lambda acc, v: acc + v, ventas, 0)
+    promedio = total / len(ventas)
+    maximo = max(ventas)
+    minimo = min(ventas)
+
+    # Subtotales con cada descuento usando map
+    subtotales = {
+        f"descuento_{int(d*100)}pct": round(total * (1 - d), redondeo)
+        for d in descuentos
+    }
+
+    # Ventas superiores al promedio usando filter
+    ventas_sobre_promedio = list(filter(lambda v: v > promedio, ventas))
+
+    estadisticas = {
+        "total": round(total, redondeo),
+        "promedio": round(promedio, redondeo),
+        "maximo": maximo,
+        "minimo": minimo,
+        "moneda": moneda,
+        "sobre_promedio": ventas_sobre_promedio,
+        "cantidad_alta": len(ventas_sobre_promedio),
+    }
+
+    if formato == "detalle":
+        estadisticas["subtotales_con_descuento"] = subtotales
+        estadisticas["todas_las_ventas"] = ventas
+
+    return estadisticas
+
+# Prueba
+ventas_mes = [1200, 3400, 800, 5600, 2100, 4300, 950]
+resultado = analizar_ventas(ventas_mes, 0.05, 0.10,
+                            formato="detalle", moneda="CRC")
+
+for clave, valor in resultado.items():
+    print(f"{clave}: {valor}")</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <nav style="display:flex;justify-content:space-between;align-items:center;padding:var(--sp-8) 0;border-top:1px solid var(--border-faint);margin-top:var(--sp-8);">
+          <a href="10_condicionales.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            10. Condicionales
+          </a>
+          <a href="12_dataframes_intro.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            12. DataFrames — intro
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </nav>
+        <footer class="page-footer"><span>Grow Up Data Analytics · Python para Ciencia de Datos</span></footer>
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/copy-code.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/tabs.js"></script>
+  <script src="../js/theme.js"></script>
+</body>
+</html>

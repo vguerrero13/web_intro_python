@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scatter Plot — Matplotlib · Grow Up Data Analytics</title>
+  <meta name="description" content="Guía completa de ax.scatter() en Matplotlib: todos los parámetros, variantes (bubble chart, colormap, regresión) y ejemplos con datos reales.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+
+  <link rel="stylesheet" href="../../styles/main.css">
+  <link rel="stylesheet" href="../../styles/sidebar.css">
+  <link rel="stylesheet" href="../../styles/code.css">
+  <link rel="stylesheet" href="../../styles/animations.css">
+  <link rel="stylesheet" href="../../styles/charts.css">
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="app-shell" data-page="matplotlib-scatter">
+
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-logo-area">
+      <a href="../../index.html" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="../../assets/Logo.png" alt="Grow Up Data Analytics"
+             style="height:30px;width:auto;display:block;"
+             onerror="this.style.display='none'">
+      </a>
+    </div>
+    <button class="header-nav-toggle" id="hamburger" aria-label="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html" class="breadcrumb-item">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Visualización</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Matplotlib</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">02. Scatter plot</span>
+    </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+  </header>
+
+  <div class="app-body">
+
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del curso">
+      <div class="sidebar-mobile-header">
+        <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:var(--w-semibold);color:var(--text-primary);">Grow Up <span style="color:var(--accent);">Data Analytics</span></div>
+        <button class="sidebar-mobile-close" id="sidebarClose" aria-label="Cerrar menú">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+            <nav class="sidebar-nav">
+        <div class="nav-section collapsed" data-section="fundamentos">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">01</span><span>Fundamentos</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../../fundamentos/01_comentarios.html" class="nav-item"><span class="nav-item-number">01</span>Comentarios</a></li>
+            <li><a href="../../fundamentos/02_operaciones_aritmeticas.html" class="nav-item"><span class="nav-item-number">02</span>Operaciones aritméticas</a></li>
+            <li><a href="../../fundamentos/03_variables_tipos.html" class="nav-item"><span class="nav-item-number">03</span>Variables y tipos</a></li>
+            <li><a href="../../fundamentos/04_strings_metodos.html" class="nav-item"><span class="nav-item-number">04</span>Strings — métodos</a></li>
+            <li><a href="../../fundamentos/05_listas.html" class="nav-item"><span class="nav-item-number">05</span>Listas</a></li>
+            <li><a href="../../fundamentos/06_tuplas.html" class="nav-item"><span class="nav-item-number">06</span>Tuplas</a></li>
+            <li><a href="../../fundamentos/07_sets.html" class="nav-item"><span class="nav-item-number">07</span>Sets</a></li>
+            <li><a href="../../fundamentos/08_diccionarios.html" class="nav-item"><span class="nav-item-number">08</span>Diccionarios</a></li>
+            <li><a href="../../fundamentos/09_bucles.html" class="nav-item"><span class="nav-item-number">09</span>Bucles</a></li>
+            <li><a href="../../fundamentos/10_condicionales.html" class="nav-item"><span class="nav-item-number">10</span>Condicionales</a></li>
+            <li><a href="../../fundamentos/11_funciones.html" class="nav-item"><span class="nav-item-number">11</span>Funciones</a></li>
+            <li><a href="../../fundamentos/12_dataframes_intro.html" class="nav-item"><span class="nav-item-number">12</span>DataFrames — intro</a></li>
+            <li><a href="../../fundamentos/13_numpy_algebra.html" class="nav-item"><span class="nav-item-number">13</span>NumPy y álgebra lineal</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="manipulacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">02</span><span>Manipulación</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../../manipulacion/01_importacion_csv.html" class="nav-item"><span class="nav-item-number">01</span>Importar CSV</a></li>
+            <li><a href="../../manipulacion/02_importacion_excel.html" class="nav-item"><span class="nav-item-number">02</span>Importar Excel</a></li>
+            <li><a href="../../manipulacion/03_importacion_sql.html" class="nav-item"><span class="nav-item-number">03</span>Importar SQL</a></li>
+            <li><a href="../../manipulacion/04_importacion_json.html" class="nav-item"><span class="nav-item-number">04</span>Importar JSON</a></li>
+            <li><a href="../../manipulacion/05_importacion_glob.html" class="nav-item"><span class="nav-item-number">05</span>Importar con Glob</a></li>
+            <li><a href="../../manipulacion/06_importacion_web.html" class="nav-item"><span class="nav-item-number">06</span>Importar de la web</a></li>
+            <li><a href="../../manipulacion/07_exploracion_carga.html" class="nav-item"><span class="nav-item-number">07</span>Exploración y carga</a></li>
+            <li><a href="../../manipulacion/08_filtrado_condicional.html" class="nav-item"><span class="nav-item-number">08</span>Filtrado condicional</a></li>
+            <li><a href="../../manipulacion/09_transformacion_columnas.html" class="nav-item"><span class="nav-item-number">09</span>Transformación</a></li>
+            <li><a href="../../manipulacion/10_agrupaciones.html" class="nav-item"><span class="nav-item-number">10</span>Agrupaciones</a></li>
+            <li><a href="../../manipulacion/11_limpieza_validacion.html" class="nav-item"><span class="nav-item-number">11</span>Limpieza y validación</a></li>
+            <li><a href="../../manipulacion/12_combinacion_fechas.html" class="nav-item"><span class="nav-item-number">12</span>Combinación y fechas</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section" data-section="visualizacion">
+          <button class="nav-section-toggle" aria-expanded="true"><span class="nav-section-number">03</span><span>Visualización</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li class="nav-subsection-label">Matplotlib</li>
+            <li><a href="01_line_plot.html" class="nav-item"><span class="nav-item-number">01</span>Line plot</a></li>
+            <li><a href="02_scatter_plot.html" class="nav-item active"><span class="nav-item-number">02</span>Scatter plot</a></li>
+            <li><a href="03_bar_chart.html" class="nav-item"><span class="nav-item-number">03</span>Bar chart</a></li>
+            <li><a href="04_histogram.html" class="nav-item"><span class="nav-item-number">04</span>Histogram</a></li>
+            <li><a href="05_box_plot.html" class="nav-item"><span class="nav-item-number">05</span>Box plot</a></li>
+            <li><a href="06_violin_plot.html" class="nav-item"><span class="nav-item-number">06</span>Violin plot</a></li>
+            <li><a href="07_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>Heatmap</a></li>
+            <li><a href="08_pie_chart.html" class="nav-item"><span class="nav-item-number">08</span>Pie chart</a></li>
+            <li><a href="09_subplots.html" class="nav-item"><span class="nav-item-number">09</span>Subplots</a></li>
+            <li class="nav-subsection-label">Seaborn</li>
+            <li><a href="../seaborn/01_sns_scatterplot.html" class="nav-item"><span class="nav-item-number">01</span>sns.scatterplot</a></li>
+            <li><a href="../seaborn/02_sns_lineplot.html" class="nav-item"><span class="nav-item-number">02</span>sns.lineplot</a></li>
+            <li><a href="../seaborn/03_sns_barplot.html" class="nav-item"><span class="nav-item-number">03</span>sns.barplot</a></li>
+            <li><a href="../seaborn/04_sns_boxplot.html" class="nav-item"><span class="nav-item-number">04</span>sns.boxplot</a></li>
+            <li><a href="../seaborn/05_sns_violinplot.html" class="nav-item"><span class="nav-item-number">05</span>sns.violinplot</a></li>
+            <li><a href="../seaborn/06_sns_histplot.html" class="nav-item"><span class="nav-item-number">06</span>sns.histplot</a></li>
+            <li><a href="../seaborn/07_sns_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>sns.heatmap</a></li>
+            <li><a href="../seaborn/08_sns_pairplot.html" class="nav-item"><span class="nav-item-number">08</span>sns.pairplot</a></li>
+            <li><a href="../seaborn/09_sns_regplot.html" class="nav-item"><span class="nav-item-number">09</span>sns.regplot</a></li>
+            <li><a href="../seaborn/10_sns_facetgrid.html" class="nav-item"><span class="nav-item-number">10</span>sns.FacetGrid</a></li>
+            <li class="nav-subsection-label">Plotly Express</li>
+            <li><a href="../plotly/01_px_scatter.html" class="nav-item"><span class="nav-item-number">01</span>px.scatter</a></li>
+            <li><a href="../plotly/02_px_line.html" class="nav-item"><span class="nav-item-number">02</span>px.line</a></li>
+            <li><a href="../plotly/03_px_bar.html" class="nav-item"><span class="nav-item-number">03</span>px.bar</a></li>
+            <li><a href="../plotly/04_px_histogram.html" class="nav-item"><span class="nav-item-number">04</span>px.histogram</a></li>
+            <li><a href="../plotly/05_px_box.html" class="nav-item"><span class="nav-item-number">05</span>px.box</a></li>
+            <li><a href="../plotly/06_px_violin.html" class="nav-item"><span class="nav-item-number">06</span>px.violin</a></li>
+            <li><a href="../plotly/07_px_pie.html" class="nav-item"><span class="nav-item-number">07</span>px.pie</a></li>
+            <li><a href="../plotly/08_px_sunburst.html" class="nav-item"><span class="nav-item-number">08</span>px.sunburst</a></li>
+            <li><a href="../plotly/09_px_treemap.html" class="nav-item"><span class="nav-item-number">09</span>px.treemap</a></li>
+            <li><a href="../plotly/10_px_choropleth.html" class="nav-item"><span class="nav-item-number">10</span>px.choropleth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+    <main class="main-content">
+      <article class="content-wrapper">
+
+        <header class="topic-header">
+          <div class="module-tag">Módulo 3 — Visualización · Matplotlib</div>
+          <h1 class="topic-title">Scatter Plot</h1>
+          <p class="topic-description">
+            Diagrama de dispersión para visualizar la relación entre dos variables numéricas.
+            Ideal para detectar correlaciones, clusters, outliers y tendencias.
+          </p>
+          <div class="topic-meta">
+            <span>⏱ Lectura: ~10 min</span>
+            <span>📊 Nivel: Básico–Intermedio</span>
+            <span>📉 Matplotlib 3.x</span>
+          </div>
+        </header>
+
+        <div class="tab-container" data-tab-group="scatter">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn" data-tab="concepto" role="tab">¿Cuándo usarlo?</button>
+            <button class="tab-btn" data-tab="parametros" role="tab">Parámetros</button>
+            <button class="tab-btn" data-tab="ejemplos" role="tab">Ejemplos</button>
+            <button class="tab-btn" data-tab="variantes" role="tab">Variantes</button>
+            <button class="tab-btn" data-tab="ejercicio" role="tab">Ejercicio</button>
+          </div>
+
+          <!-- ── TAB: CUÁNDO USARLO ── -->
+          <div class="tab-panel prose" data-panel="concepto">
+            <h2>¿Cuándo usar un Scatter Plot?</h2>
+            <p>
+              El scatter plot muestra puntos en un plano cartesiano donde cada punto representa una observación.
+              La posición horizontal es el valor de <code>x</code> y la posición vertical es el valor de <code>y</code>.
+            </p>
+
+            <h3>Casos de uso ideales</h3>
+            <table class="comparison-table">
+              <thead><tr><th>Objetivo</th><th>¿Scatter plot?</th><th>Alternativa si no</th></tr></thead>
+              <tbody>
+                <tr><td>Detectar correlación entre 2 variables</td><td><span class="check">✓ Ideal</span></td><td>—</td></tr>
+                <tr><td>Encontrar outliers/anomalías</td><td><span class="check">✓ Ideal</span></td><td>Box plot</td></tr>
+                <tr><td>Ver clusters o grupos</td><td><span class="check">✓ Bueno</span></td><td>Heatmap 2D</td></tr>
+                <tr><td>Tres variables (con tamaño)</td><td><span class="check">✓ Bubble chart</span></td><td>—</td></tr>
+                <tr><td>Evolución temporal</td><td><span class="cross">✗ No ideal</span></td><td>Line plot</td></tr>
+                <tr><td>Distribución de una sola variable</td><td><span class="cross">✗ No ideal</span></td><td>Histograma</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Estructura básica</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import matplotlib.pyplot as plt
+import matplotlib as mpl
+import numpy as np
+
+# Datos de ejemplo
+np.random.seed(42)
+x = np.random.randn(100)
+y = 2 * x + np.random.randn(100) * 0.5
+
+# Estructura estándar
+fig, ax = plt.subplots(figsize=(8, 5))
+
+ax.scatter(x, y, color="#a3e635", alpha=0.7, edgecolors="none", s=50)
+
+ax.set_title("Relacion entre X e Y", fontsize=14, fontweight="bold")
+ax.set_xlabel("Variable X")
+ax.set_ylabel("Variable Y")
+ax.grid(True, alpha=0.2, linestyle="--")
+
+plt.tight_layout()
+plt.show()</code></pre>
+            </div>
+
+            <div class="info-box info-box--info">
+              <span class="info-box-icon">ℹ️</span>
+              <span><strong>Tip de rendimiento:</strong> con más de 10,000 puntos, considera usar <code>ax.hexbin()</code> o <code>ax.hist2d()</code> para evitar overplotting.</span>
+            </div>
+          </div>
+
+          <!-- ── TAB: PARÁMETROS ── -->
+          <div class="tab-panel" data-panel="parametros">
+            <div class="prose" style="margin-bottom:var(--sp-6);">
+              <h2>Parámetros de ax.scatter(x, y, ...)</h2>
+            </div>
+            <div class="method-grid">
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">s</code><span class="method-badge">float | array · default=rcParams</span></div>
+                <p class="method-desc">Tamaño de los puntos en puntos cuadrados (pt²). Puede ser un escalar (todos iguales) o un array con un valor por punto (bubble chart).</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python"># Todos del mismo tamaño
+ax.scatter(x, y, s=50)
+
+# Tamaño variable (bubble chart)
+tamanos = np.abs(np.random.randn(100)) * 100
+ax.scatter(x, y, s=tamanos)</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">c</code><span class="method-badge">color | array · default=None</span></div>
+                <p class="method-desc">Color de los puntos. Puede ser un color único (string), un array de valores numéricos (colormap) o un array de colores por punto.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python"># Color sólido
+ax.scatter(x, y, c="#a3e635")
+
+# Colormap por valor numérico
+valores = np.random.rand(100)
+scatter = ax.scatter(x, y, c=valores, cmap="viridis")
+plt.colorbar(scatter, ax=ax, label="Intensidad")
+
+# Color por categoria (mapeado a int)
+cat = [0, 1, 2, 0, 1, ...]  # categorias como enteros
+ax.scatter(x, y, c=cat, cmap="Set1")</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">cmap</code><span class="method-badge">str | Colormap · default=None</span></div>
+                <p class="method-desc">Colormap aplicado cuando <code>c</code> es un array numérico. Solo tiene efecto cuando <code>c</code> no es un color literal.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python"># Colormaps recomendados por tipo de dato:
+# Secuencial (baja→alta intensidad)
+cmap="viridis"    # default seguro
+cmap="plasma"     # warm
+cmap="inferno"    # negro→amarillo
+
+# Divergente (negativo→0→positivo)
+cmap="coolwarm"
+cmap="RdBu_r"
+
+# Cualitativo (categorias)
+cmap="Set1"
+cmap="tab10"</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">alpha</code><span class="method-badge">float · default=None</span></div>
+                <p class="method-desc">Transparencia de los puntos. Valor entre 0 (invisible) y 1 (opaco). Muy útil para datasets con muchos puntos superpuestos (overplotting).</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">ax.scatter(x, y, alpha=0.3)  # muy transparente
+ax.scatter(x, y, alpha=0.7)  # semi-transparente
+ax.scatter(x, y, alpha=1.0)  # opaco
+
+# Con muchos puntos, alpha bajo reduce overplotting
+ax.scatter(x_big, y_big, s=10, alpha=0.1)</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">marker</code><span class="method-badge">str · default="o"</span></div>
+                <p class="method-desc">Forma del marcador. Los más usados: <code>"o"</code> (círculo), <code>"s"</code> (cuadrado), <code>"^"</code> (triángulo), <code>"D"</code> (diamante), <code>"*"</code> (estrella), <code>"+"</code>, <code>"x"</code>.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">ax.scatter(x, y, marker="o")   # circulo (default)
+ax.scatter(x, y, marker="s")   # cuadrado
+ax.scatter(x, y, marker="^")   # triangulo
+ax.scatter(x, y, marker="D")   # diamante
+ax.scatter(x, y, marker="*")   # estrella
+ax.scatter(x, y, marker="+")   # cruz
+ax.scatter(x, y, marker="x")   # equis</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">edgecolors</code><span class="method-badge">str · default="face"</span></div>
+                <p class="method-desc">Color del borde de cada punto. <code>"none"</code> elimina el borde (más limpio para muchos puntos). <code>"face"</code> usa el mismo color del relleno.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">ax.scatter(x, y, edgecolors="none")        # sin borde
+ax.scatter(x, y, edgecolors="black", linewidths=0.5)
+ax.scatter(x, y, edgecolors="white", linewidths=1)</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">vmin / vmax</code><span class="method-badge">float · default=None</span></div>
+                <p class="method-desc">Rango del colormap cuando <code>c</code> es numérico. Permite normalizar la escala de color entre dos valores específicos.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">ax.scatter(x, y,
+           c=valores,
+           cmap="viridis",
+           vmin=0,    # anclaje mínimo del colormap
+           vmax=100)  # anclaje máximo</code></pre></div>
+              </div>
+
+              <div class="method-card">
+                <div class="method-signature"><code class="method-name">label</code><span class="method-badge">str · default=None</span></div>
+                <p class="method-desc">Etiqueta del scatter en la leyenda. Necesario cuando se grafican múltiples series en el mismo eje. Activar leyenda con <code>ax.legend()</code>.</p>
+                <div class="code-block mini"><div class="code-header"><div class="code-header-left"><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div><pre><code class="language-python">ax.scatter(x1, y1, label="Grupo A", color="#a3e635")
+ax.scatter(x2, y2, label="Grupo B", color="#60a5fa")
+ax.legend(framealpha=0.8)</code></pre></div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ── TAB: EJEMPLOS ── -->
+          <div class="tab-panel prose" data-panel="ejemplos">
+
+            <!-- CHART: generado con generate_charts.py -->
+            <div class="chart-img-block">
+              <img src="../../assets/charts/matplotlib/02_scatter_plot.png"
+                   alt="Gráfico generado con Matplotlib · Python"
+                   loading="lazy">
+              <div class="chart-img-caption">Generado con Matplotlib · Python</div>
+            </div>
+
+            <h2>Resultado del código</h2>
+            <div class="chart-img-block">
+              <img src="../../assets/charts/matplotlib/02_scatter_plot.png"
+                   alt="Scatter plot: Precio vs. Unidades vendidas — generado con Matplotlib"
+                   loading="lazy">
+              <div class="chart-img-caption">Gráfico generado con Matplotlib · Python · Tema oscuro del sitio</div>
+            </div>
+
+            <h2>Código que genera el gráfico</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+np.random.seed(42)
+n = 200
+precio     = np.random.uniform(5, 150, n)
+unidades   = 500 / precio + np.random.randn(n) * 5
+ingreso    = precio * unidades
+
+fig, ax = plt.subplots(figsize=(9, 6))
+fig.patch.set_facecolor("#0d0f14")
+ax.set_facecolor("#13161e")
+
+scatter = ax.scatter(
+    precio,
+    unidades,
+    c          = ingreso,
+    cmap       = "YlGn",
+    s          = ingreso / 50,
+    alpha      = 0.75,
+    edgecolors = "none",
+    vmin       = ingreso.min(),
+    vmax       = ingreso.max()
+)
+
+cbar = plt.colorbar(scatter, ax=ax)
+cbar.set_label("Ingreso total ($)", color="white", fontsize=11)
+cbar.ax.yaxis.set_tick_params(color="white")
+plt.setp(cbar.ax.yaxis.get_ticklabels(), color="white")
+
+ax.set_title("Precio vs. Unidades vendidas",
+             fontsize=14, fontweight="bold",
+             color="white", pad=15)
+ax.set_xlabel("Precio unitario ($)", color="#8a94a6")
+ax.set_ylabel("Unidades vendidas", color="#8a94a6")
+ax.tick_params(colors="#8a94a6")
+for spine in ax.spines.values():
+    spine.set_edgecolor("#1e2232")
+ax.grid(True, alpha=0.15, linestyle="--", color="white")
+
+plt.tight_layout()
+plt.show()</code></pre>
+            </div>
+
+            <h2>Múltiples grupos con leyenda</h2>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+np.random.seed(0)
+
+grupos = {
+    "Region Norte": {"x": np.random.normal(2, 1, 60),
+                     "y": np.random.normal(8, 2, 60),
+                     "color": "#a3e635"},
+    "Region Sur":   {"x": np.random.normal(6, 1, 60),
+                     "y": np.random.normal(5, 2, 60),
+                     "color": "#60a5fa"},
+    "Region Este":  {"x": np.random.normal(4, 1, 60),
+                     "y": np.random.normal(2, 2, 60),
+                     "color": "#fb923c"},
+}
+
+fig, ax = plt.subplots(figsize=(9, 6))
+
+for nombre, datos in grupos.items():
+    ax.scatter(
+        datos["x"],
+        datos["y"],
+        c          = datos["color"],
+        label      = nombre,
+        s          = 60,
+        alpha      = 0.8,
+        edgecolors = "none"
+    )
+
+ax.set_title("Ventas por region geografica", fontsize=13, fontweight="bold")
+ax.set_xlabel("Precio promedio")
+ax.set_ylabel("Unidades vendidas")
+ax.legend(framealpha=0.9, loc="upper right")
+ax.grid(True, alpha=0.2)
+plt.tight_layout()
+plt.show()</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: VARIANTES ── -->
+          <div class="tab-panel prose" data-panel="variantes">
+            <h2>Variantes avanzadas</h2>
+
+            <h3>Bubble Chart — tercera variable como tamaño</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+np.random.seed(7)
+n = 30
+pib        = np.random.uniform(1000, 50000, n)
+esperanza  = 55 + pib / 2000 + np.random.randn(n) * 3
+poblacion  = np.random.uniform(0.5, 200, n)  # millones
+
+fig, ax = plt.subplots(figsize=(10, 6))
+
+scatter = ax.scatter(
+    pib,
+    esperanza,
+    s          = poblacion * 5,     # tamano proporcional
+    c          = pib,
+    cmap       = "YlGn",
+    alpha      = 0.7,
+    edgecolors = "white",
+    linewidths = 0.5
+)
+
+# Anotacion del punto mas grande
+idx_mayor = poblacion.argmax()
+ax.annotate(
+    f"Pob. {poblacion[idx_mayor]:.0f}M",
+    xy     = (pib[idx_mayor], esperanza[idx_mayor]),
+    xytext = (pib[idx_mayor] + 2000, esperanza[idx_mayor] + 1.5),
+    fontsize = 9,
+    arrowprops = dict(arrowstyle="->", color="white", lw=0.8),
+    color = "white"
+)
+
+plt.colorbar(scatter, ax=ax, label="PIB per capita ($)")
+ax.set_title("PIB per capita vs. Esperanza de vida\n(tamano = poblacion en millones)",
+             fontsize=12, fontweight="bold")
+ax.set_xlabel("PIB per capita ($)")
+ax.set_ylabel("Esperanza de vida (anos)")
+ax.grid(True, alpha=0.2)
+plt.tight_layout()
+plt.show()</code></pre>
+            </div>
+
+            <h3>Scatter con línea de regresión</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
+              <pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+np.random.seed(42)
+x = np.random.uniform(0, 10, 80)
+y = 2.5 * x + 3 + np.random.randn(80) * 3
+
+# Calcular recta de regresion con polyfit
+m, b = np.polyfit(x, y, 1)
+x_line = np.linspace(x.min(), x.max(), 200)
+y_line = m * x_line + b
+
+# Calcular r^2
+y_hat  = m * x + b
+ss_res = np.sum((y - y_hat) ** 2)
+ss_tot = np.sum((y - y.mean()) ** 2)
+r2     = 1 - ss_res / ss_tot
+
+fig, ax = plt.subplots(figsize=(8, 5))
+
+ax.scatter(x, y, color="#60a5fa", alpha=0.7, s=50,
+           edgecolors="none", label="Observaciones")
+ax.plot(x_line, y_line, color="#a3e635", linewidth=2,
+        label=f"Regresion (R²={r2:.3f})")
+
+ax.fill_between(x_line,
+                y_line - 2 * y.std(),
+                y_line + 2 * y.std(),
+                alpha=0.1, color="#a3e635",
+                label="Intervalo ±2σ")
+
+ax.set_title("Scatter con regresion lineal", fontweight="bold")
+ax.set_xlabel("Variable X")
+ax.set_ylabel("Variable Y")
+ax.legend()
+ax.grid(True, alpha=0.2)
+plt.tight_layout()
+plt.show()</code></pre>
+            </div>
+          </div>
+
+          <!-- ── TAB: EJERCICIO ── -->
+          <div class="tab-panel" data-panel="ejercicio">
+            <div class="exercise-block">
+              <div class="exercise-header">
+                <div class="exercise-icon">🧪</div>
+                <h3>Ejercicio: análisis de correlación precio-ventas</h3>
+              </div>
+              <p>Crea un scatter plot profesional que muestre la relación entre el precio de productos y las unidades vendidas, con el ingreso total como tercer variable (tamaño/color de burbuja).</p>
+
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span></div><button class="copy-btn"></button></div>
+                <pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+np.random.seed(2024)
+n = 100
+precio   = np.random.uniform(10, 500, n)
+ventas   = 1000 / precio * np.random.uniform(0.7, 1.3, n)
+ingreso  = precio * ventas
+categorias = np.random.choice(["A", "B", "C"], n)
+colores_cat = {"A": "#a3e635", "B": "#60a5fa", "C": "#fb923c"}
+
+# TODO 1: Crear scatter plot donde:
+#          - eje x = precio
+#          - eje y = ventas
+#          - tamaño de punto = ingreso (normalizado)
+#          - color = categoria
+# TODO 2: Agregar leyenda para las categorias
+# TODO 3: Agregar linea de tendencia general (np.polyfit)
+# TODO 4: Anotar el punto con mayor ingreso
+# TODO 5: Personalizar el estilo (fondo oscuro, grid sutil)</code></pre>
+              </div>
+
+              <details class="solution-details">
+                <summary>Ver solución</summary>
+                <div>
+                  <div class="code-block">
+                    <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Solución</span></div><button class="copy-btn"></button></div>
+                    <pre><code class="language-python">import matplotlib.pyplot as plt
+import numpy as np
+
+np.random.seed(2024)
+n = 100
+precio      = np.random.uniform(10, 500, n)
+ventas      = 1000 / precio * np.random.uniform(0.7, 1.3, n)
+ingreso     = precio * ventas
+categorias  = np.random.choice(["A", "B", "C"], n)
+colores_cat = {"A": "#a3e635", "B": "#60a5fa", "C": "#fb923c"}
+
+fig, ax = plt.subplots(figsize=(10, 6))
+fig.patch.set_facecolor("#0d0f14")
+ax.set_facecolor("#13161e")
+
+# 1. Scatter por categoria
+s_normalizado = (ingreso - ingreso.min()) / (ingreso.max() - ingreso.min())
+for cat in ["A", "B", "C"]:
+    mask = categorias == cat
+    ax.scatter(
+        precio[mask], ventas[mask],
+        c          = colores_cat[cat],
+        s          = s_normalizado[mask] * 250 + 30,
+        alpha      = 0.75,
+        edgecolors = "none",
+        label      = f"Categoria {cat}"
+    )
+
+# 3. Linea de tendencia
+m, b = np.polyfit(precio, ventas, 1)
+x_ln = np.linspace(precio.min(), precio.max(), 300)
+ax.plot(x_ln, m * x_ln + b,
+        color="#ffffff", linewidth=1.5,
+        linestyle="--", alpha=0.5, label="Tendencia")
+
+# 4. Anotar punto de mayor ingreso
+idx = ingreso.argmax()
+ax.annotate(
+    f"Max ingreso\n${ingreso[idx]:.0f}",
+    xy     = (precio[idx], ventas[idx]),
+    xytext = (precio[idx] + 30, ventas[idx] + 5),
+    color  = "white", fontsize=8,
+    arrowprops = dict(arrowstyle="->", color="#a3e635", lw=1),
+    bbox   = dict(boxstyle="round,pad=0.3", facecolor="#1e2232",
+                  edgecolor="#a3e635", alpha=0.8)
+)
+
+# 5. Estilo
+ax.set_title("Precio vs. Ventas por categoria",
+             fontsize=13, fontweight="bold",
+             color="white", pad=12)
+ax.set_xlabel("Precio ($)", color="#8a94a6", fontsize=11)
+ax.set_ylabel("Unidades vendidas", color="#8a94a6", fontsize=11)
+ax.tick_params(colors="#8a94a6")
+for spine in ax.spines.values():
+    spine.set_edgecolor("#1e2232")
+ax.grid(True, alpha=0.12, linestyle="--", color="white")
+ax.legend(facecolor="#1e2232", edgecolor="#313b52",
+          labelcolor="white", fontsize=9)
+
+plt.tight_layout()
+plt.savefig("scatter_categorias.png", dpi=150, facecolor="#0d0f14")
+plt.show()</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+        </div><!-- /tab-container -->
+
+        <nav style="display:flex;justify-content:space-between;align-items:center;padding:var(--sp-8) 0;border-top:1px solid var(--border-faint);margin-top:var(--sp-8);">
+          <a href="01_line_plot.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            01. Line plot
+          </a>
+          <a href="03_bar_chart.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            03. Bar chart
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </nav>
+
+        <footer class="page-footer">
+          <span>Grow Up Data Analytics · Python para Ciencia de Datos</span>
+        </footer>
+
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../../js/progress.js"></script>
+  <script src="../../js/copy-code.js"></script>
+  <script src="../../js/navigation.js"></script>
+  <script src="../../js/tabs.js"></script>
+  <script src="../../js/theme.js"></script>
+</body>
+</html>

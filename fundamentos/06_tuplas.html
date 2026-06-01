@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tuplas en Python — Fundamentos · Grow Up Data Analytics</title>
+  <meta name="description" content="Colección ordenada e INMUTABLE. Más rápida que las listas — ideal para datos que no deben modificarse: coordenadas, registros, claves de diccionario.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/sidebar.css">
+  <link rel="stylesheet" href="../styles/code.css">
+  <link rel="stylesheet" href="../styles/animations.css">
+  <!-- Tema aplicado antes del render para evitar flash -->
+  <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="app-shell" data-page="fundamentos-tuplas">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="app-header" role="banner">
+    <div class="header-logo-area">
+      <a href="../index.html" style="display:flex;align-items:center;text-decoration:none;">
+        <img src="../assets/Logo.png" alt="Grow Up Data Analytics" style="height:30px;width:auto;display:block;" onerror="this.style.display='none'">
+      </a>
+    </div>
+    <button class="header-nav-toggle" id="hamburger" aria-label="Abrir menú">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="header-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html" class="breadcrumb-item">Inicio</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">Fundamentos</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-item">06. Tuplas</span>
+    </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del curso">
+      <div class="sidebar-mobile-header">
+        <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:var(--w-semibold);color:var(--text-primary);">Grow Up <span style="color:var(--accent);">Data Analytics</span></div>
+        <button class="sidebar-mobile-close" id="sidebarClose" aria-label="Cerrar menú">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+            <nav class="sidebar-nav">
+        <div class="nav-section" data-section="fundamentos">
+          <button class="nav-section-toggle" aria-expanded="true"><span class="nav-section-number">01</span><span>Fundamentos</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="01_comentarios.html" class="nav-item"><span class="nav-item-number">01</span>Comentarios</a></li>
+            <li><a href="02_operaciones_aritmeticas.html" class="nav-item"><span class="nav-item-number">02</span>Operaciones aritméticas</a></li>
+            <li><a href="03_variables_tipos.html" class="nav-item"><span class="nav-item-number">03</span>Variables y tipos</a></li>
+            <li><a href="04_strings_metodos.html" class="nav-item"><span class="nav-item-number">04</span>Strings — métodos</a></li>
+            <li><a href="05_listas.html" class="nav-item"><span class="nav-item-number">05</span>Listas</a></li>
+            <li><a href="06_tuplas.html" class="nav-item active"><span class="nav-item-number">06</span>Tuplas</a></li>
+            <li><a href="07_sets.html" class="nav-item"><span class="nav-item-number">07</span>Sets</a></li>
+            <li><a href="08_diccionarios.html" class="nav-item"><span class="nav-item-number">08</span>Diccionarios</a></li>
+            <li><a href="09_bucles.html" class="nav-item"><span class="nav-item-number">09</span>Bucles</a></li>
+            <li><a href="10_condicionales.html" class="nav-item"><span class="nav-item-number">10</span>Condicionales</a></li>
+            <li><a href="11_funciones.html" class="nav-item"><span class="nav-item-number">11</span>Funciones</a></li>
+            <li><a href="12_dataframes_intro.html" class="nav-item"><span class="nav-item-number">12</span>DataFrames — intro</a></li>
+            <li><a href="13_numpy_algebra.html" class="nav-item"><span class="nav-item-number">13</span>NumPy y álgebra lineal</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="manipulacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">02</span><span>Manipulación</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li><a href="../manipulacion/01_importacion_csv.html" class="nav-item"><span class="nav-item-number">01</span>Importar CSV</a></li>
+            <li><a href="../manipulacion/02_importacion_excel.html" class="nav-item"><span class="nav-item-number">02</span>Importar Excel</a></li>
+            <li><a href="../manipulacion/03_importacion_sql.html" class="nav-item"><span class="nav-item-number">03</span>Importar SQL</a></li>
+            <li><a href="../manipulacion/04_importacion_json.html" class="nav-item"><span class="nav-item-number">04</span>Importar JSON</a></li>
+            <li><a href="../manipulacion/05_importacion_glob.html" class="nav-item"><span class="nav-item-number">05</span>Importar con Glob</a></li>
+            <li><a href="../manipulacion/06_importacion_web.html" class="nav-item"><span class="nav-item-number">06</span>Importar de la web</a></li>
+            <li><a href="../manipulacion/07_exploracion_carga.html" class="nav-item"><span class="nav-item-number">07</span>Exploración y carga</a></li>
+            <li><a href="../manipulacion/08_filtrado_condicional.html" class="nav-item"><span class="nav-item-number">08</span>Filtrado condicional</a></li>
+            <li><a href="../manipulacion/09_transformacion_columnas.html" class="nav-item"><span class="nav-item-number">09</span>Transformación</a></li>
+            <li><a href="../manipulacion/10_agrupaciones.html" class="nav-item"><span class="nav-item-number">10</span>Agrupaciones</a></li>
+            <li><a href="../manipulacion/11_limpieza_validacion.html" class="nav-item"><span class="nav-item-number">11</span>Limpieza y validación</a></li>
+            <li><a href="../manipulacion/12_combinacion_fechas.html" class="nav-item"><span class="nav-item-number">12</span>Combinación y fechas</a></li>
+          </ul>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section collapsed" data-section="visualizacion">
+          <button class="nav-section-toggle" aria-expanded="false"><span class="nav-section-number">03</span><span>Visualización</span><svg class="nav-section-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="nav-section-items">
+            <li class="nav-subsection-label">Matplotlib</li>
+            <li><a href="../visualizacion/matplotlib/01_line_plot.html" class="nav-item"><span class="nav-item-number">01</span>Line plot</a></li>
+            <li><a href="../visualizacion/matplotlib/02_scatter_plot.html" class="nav-item"><span class="nav-item-number">02</span>Scatter plot</a></li>
+            <li><a href="../visualizacion/matplotlib/03_bar_chart.html" class="nav-item"><span class="nav-item-number">03</span>Bar chart</a></li>
+            <li><a href="../visualizacion/matplotlib/04_histogram.html" class="nav-item"><span class="nav-item-number">04</span>Histogram</a></li>
+            <li><a href="../visualizacion/matplotlib/05_box_plot.html" class="nav-item"><span class="nav-item-number">05</span>Box plot</a></li>
+            <li><a href="../visualizacion/matplotlib/06_violin_plot.html" class="nav-item"><span class="nav-item-number">06</span>Violin plot</a></li>
+            <li><a href="../visualizacion/matplotlib/07_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>Heatmap</a></li>
+            <li><a href="../visualizacion/matplotlib/08_pie_chart.html" class="nav-item"><span class="nav-item-number">08</span>Pie chart</a></li>
+            <li><a href="../visualizacion/matplotlib/09_subplots.html" class="nav-item"><span class="nav-item-number">09</span>Subplots</a></li>
+            <li class="nav-subsection-label">Seaborn</li>
+            <li><a href="../visualizacion/seaborn/01_sns_scatterplot.html" class="nav-item"><span class="nav-item-number">01</span>sns.scatterplot</a></li>
+            <li><a href="../visualizacion/seaborn/02_sns_lineplot.html" class="nav-item"><span class="nav-item-number">02</span>sns.lineplot</a></li>
+            <li><a href="../visualizacion/seaborn/03_sns_barplot.html" class="nav-item"><span class="nav-item-number">03</span>sns.barplot</a></li>
+            <li><a href="../visualizacion/seaborn/04_sns_boxplot.html" class="nav-item"><span class="nav-item-number">04</span>sns.boxplot</a></li>
+            <li><a href="../visualizacion/seaborn/05_sns_violinplot.html" class="nav-item"><span class="nav-item-number">05</span>sns.violinplot</a></li>
+            <li><a href="../visualizacion/seaborn/06_sns_histplot.html" class="nav-item"><span class="nav-item-number">06</span>sns.histplot</a></li>
+            <li><a href="../visualizacion/seaborn/07_sns_heatmap.html" class="nav-item"><span class="nav-item-number">07</span>sns.heatmap</a></li>
+            <li><a href="../visualizacion/seaborn/08_sns_pairplot.html" class="nav-item"><span class="nav-item-number">08</span>sns.pairplot</a></li>
+            <li><a href="../visualizacion/seaborn/09_sns_regplot.html" class="nav-item"><span class="nav-item-number">09</span>sns.regplot</a></li>
+            <li><a href="../visualizacion/seaborn/10_sns_facetgrid.html" class="nav-item"><span class="nav-item-number">10</span>sns.FacetGrid</a></li>
+            <li class="nav-subsection-label">Plotly Express</li>
+            <li><a href="../visualizacion/plotly/01_px_scatter.html" class="nav-item"><span class="nav-item-number">01</span>px.scatter</a></li>
+            <li><a href="../visualizacion/plotly/02_px_line.html" class="nav-item"><span class="nav-item-number">02</span>px.line</a></li>
+            <li><a href="../visualizacion/plotly/03_px_bar.html" class="nav-item"><span class="nav-item-number">03</span>px.bar</a></li>
+            <li><a href="../visualizacion/plotly/04_px_histogram.html" class="nav-item"><span class="nav-item-number">04</span>px.histogram</a></li>
+            <li><a href="../visualizacion/plotly/05_px_box.html" class="nav-item"><span class="nav-item-number">05</span>px.box</a></li>
+            <li><a href="../visualizacion/plotly/06_px_violin.html" class="nav-item"><span class="nav-item-number">06</span>px.violin</a></li>
+            <li><a href="../visualizacion/plotly/07_px_pie.html" class="nav-item"><span class="nav-item-number">07</span>px.pie</a></li>
+            <li><a href="../visualizacion/plotly/08_px_sunburst.html" class="nav-item"><span class="nav-item-number">08</span>px.sunburst</a></li>
+            <li><a href="../visualizacion/plotly/09_px_treemap.html" class="nav-item"><span class="nav-item-number">09</span>px.treemap</a></li>
+            <li><a href="../visualizacion/plotly/10_px_choropleth.html" class="nav-item"><span class="nav-item-number">10</span>px.choropleth</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+    <main class="main-content">
+      <article class="content-wrapper">
+
+        <header class="topic-header">
+          <div class="module-tag">Módulo 1 — Fundamentos</div>
+          <h1 class="topic-title">Tuplas en Python</h1>
+          <p class="topic-description">Colección ordenada e <strong>inmutable</strong>. Más rápida que las listas — ideal para datos que no deben modificarse: coordenadas, registros, claves de diccionario.</p>
+          <div class="topic-meta">
+            <span>⏱ Lectura: ~8 min</span>
+            <span>📘 Nivel: Básico</span>
+            <span>🐍 Python 3.x</span>
+          </div>
+        </header>
+
+        <div class="tab-container" data-tab-group="tuplas">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn" data-tab="que-es" role="tab">¿Qué es?</button>
+            <button class="tab-btn" data-tab="sintaxis" role="tab">Sintaxis</button>
+            <button class="tab-btn" data-tab="metodos" role="tab">Métodos</button>
+            <button class="tab-btn" data-tab="desempaquetado" role="tab">Desempaquetado</button>
+            <button class="tab-btn" data-tab="ejercicio" role="tab">Ejercicio</button>
+          </div>
+
+          <!-- ¿QUÉ ES? -->
+          <div class="tab-panel prose" data-panel="que-es">
+            <h2>¿Qué es una tupla?</h2>
+            <p>Una tupla es una <strong>colección ordenada e inmutable</strong> de elementos. A diferencia de las listas, una vez creada no se puede modificar: no se puede agregar, eliminar ni reemplazar ningún elemento.</p>
+
+            <div class="info-box info-box--tip">
+              <span class="info-box-icon">💡</span>
+              <span>Inmutable no significa "solo lectura inútil". Las tuplas son <strong>hashables</strong>, lo que permite usarlas como claves de diccionario y como elementos de conjuntos — algo imposible con listas.</span>
+            </div>
+
+            <h3>Características principales</h3>
+            <table class="comparison-table">
+              <thead><tr><th>Propiedad</th><th>Valor</th></tr></thead>
+              <tbody>
+                <tr><td>Ordenada</td><td>Sí — el orden de inserción se preserva</td></tr>
+                <tr><td>Inmutable</td><td>Sí — no se puede modificar tras crearla</td></tr>
+                <tr><td>Duplicados</td><td>Sí — permite valores repetidos</td></tr>
+                <tr><td>Indexable</td><td>Sí — acceso por índice y slicing</td></tr>
+                <tr><td>Hashable</td><td>Sí (si todos sus elementos lo son)</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Casos de uso reales</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># Coordenadas geograficas (lat, lon) — no deben cambiar
+san_jose = (9.9281, -84.0907)
+
+# Colores RGB — valores fijos
+rojo   = (255, 0, 0)
+verde  = (0, 255, 0)
+azul   = (0, 0, 255)
+
+# Fila de base de datos — registro inmutable
+fila_cliente = (101, "Ana Rodriguez", "ana@mail.com", "2024-01-15")
+
+# Clave compuesta de diccionario
+precios = {
+    ("San Jose", "Cartago"): 850,
+    ("San Jose", "Heredia"): 600,
+}
+print(precios[("San Jose", "Cartago")])  # 850</code></pre>
+            </div>
+
+            <h3>Lista vs Tupla — comparación</h3>
+            <table class="comparison-table">
+              <thead><tr><th>Característica</th><th>Lista <code>[]</code></th><th>Tupla <code>()</code></th></tr></thead>
+              <tbody>
+                <tr><td>Mutabilidad</td><td>Mutable</td><td>Inmutable</td></tr>
+                <tr><td>Sintaxis</td><td><code>[1, 2, 3]</code></td><td><code>(1, 2, 3)</code></td></tr>
+                <tr><td>Uso típico</td><td>Colecciones que cambian</td><td>Datos fijos o estructurales</td></tr>
+                <tr><td>Velocidad</td><td>Más lenta</td><td>Más rápida</td></tr>
+                <tr><td>Memoria</td><td>Más memoria</td><td>Menos memoria</td></tr>
+                <tr><td>Como clave dict</td><td>No (no hashable)</td><td>Sí (hashable)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SINTAXIS -->
+          <div class="tab-panel prose" data-panel="sintaxis">
+            <h2>Crear tuplas</h2>
+
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># Literal con parentesis
+colores = ("rojo", "verde", "azul")
+
+# Constructor tuple()
+numeros = tuple([1, 2, 3])
+desde_rango = tuple(range(5))    # (0, 1, 2, 3, 4)
+desde_string = tuple("hola")     # ('h', 'o', 'l', 'a')
+
+# Tuple packing — sin parentesis
+punto = 3.5, 7.2          # (3.5, 7.2)
+registro = "Ana", 28, True  # ("Ana", 28, True)
+
+print(type(punto))        # &lt;class 'tuple'&gt;</code></pre>
+            </div>
+
+            <h3>Tupla de un solo elemento — la coma es obligatoria</h3>
+            <div class="info-box info-box--warning">
+              <span class="info-box-icon">⚠️</span>
+              <span>Sin la coma, Python interpreta los paréntesis como agrupación matemática, no como tupla.</span>
+            </div>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># ❌ Esto NO es una tupla — es un int entre parentesis
+no_tupla = (5)
+print(type(no_tupla))   # &lt;class 'int'&gt;
+
+# ✅ Con la coma final — si es tupla
+si_tupla = (5,)
+print(type(si_tupla))   # &lt;class 'tuple'&gt;
+print(si_tupla)         # (5,)
+
+# Tambien sin parentesis
+otra = 5,
+print(type(otra))       # &lt;class 'tuple'&gt;</code></pre>
+            </div>
+
+            <h3>Acceso por índice y slicing</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">ciudad = ("San Jose", 9.9281, -84.0907, "Costa Rica")
+
+# Indexacion (igual que listas)
+print(ciudad[0])    # 'San Jose'
+print(ciudad[-1])   # 'Costa Rica'
+
+# Slicing
+print(ciudad[1:3])  # (9.9281, -84.0907)
+
+# Intento de modificacion — lanza TypeError
+# ciudad[0] = "Cartago"
+# TypeError: 'tuple' object does not support item assignment</code></pre>
+            </div>
+
+            <h3>Tuplas anidadas</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">matriz = ((1, 2, 3), (4, 5, 6), (7, 8, 9))
+
+print(matriz[0])       # (1, 2, 3)
+print(matriz[1][2])    # 6  — fila 1, columna 2
+print(matriz[-1][-1])  # 9  — ultima fila, ultimo elemento</code></pre>
+            </div>
+          </div>
+
+          <!-- MÉTODOS -->
+          <div class="tab-panel prose" data-panel="metodos">
+            <h2>Métodos de las tuplas</h2>
+            <p>Las tuplas solo tienen <strong>dos métodos</strong> propios (no pueden modificarse). Para operaciones adicionales se usan funciones built-in.</p>
+
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">notas = (8.5, 9.0, 7.5, 9.0, 8.5, 10.0)
+
+# .count(x) — cuantas veces aparece x
+print(notas.count(9.0))      # 2
+print(notas.count(8.5))      # 2
+print(notas.count(6.0))      # 0
+
+# .index(x, start, end) — posicion de la primera ocurrencia
+print(notas.index(9.0))      # 1
+print(notas.index(9.0, 2))   # 3  — busca desde posicion 2
+# notas.index(6.0)           # ValueError si no existe</code></pre>
+            </div>
+
+            <h3>Funciones built-in sobre tuplas</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">ventas = (1200, 850, 3400, 990, 2100)
+
+print(len(ventas))          # 5
+print(min(ventas))          # 850
+print(max(ventas))          # 3400
+print(sum(ventas))          # 8540
+
+# sorted() retorna una LISTA (no una tupla)
+ordenadas = sorted(ventas)
+print(ordenadas)            # [850, 990, 1200, 2100, 3400]
+print(type(ordenadas))      # &lt;class 'list'&gt;
+
+# reversed() retorna un iterador
+for v in reversed(ventas):
+    print(v, end=" ")       # 2100 990 3400 850 1200
+
+# Si necesitas una tupla ordenada
+tupla_ordenada = tuple(sorted(ventas))
+print(tupla_ordenada)       # (850, 990, 1200, 2100, 3400)</code></pre>
+            </div>
+
+            <div class="info-box info-box--info">
+              <span class="info-box-icon">ℹ️</span>
+              <span>Operaciones como <code>append</code>, <code>remove</code>, <code>sort</code> y <code>pop</code> no existen en tuplas porque modificarían el objeto — y las tuplas son inmutables.</span>
+            </div>
+          </div>
+
+          <!-- DESEMPAQUETADO -->
+          <div class="tab-panel prose" data-panel="desempaquetado">
+            <h2>Desempaquetado de tuplas</h2>
+            <p>El desempaquetado (<em>unpacking</em>) asigna los elementos de una tupla a variables individuales en una sola línea.</p>
+
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># Desempaquetado basico
+coordenada = (9.9281, -84.0907)
+lat, lon = coordenada
+print(f"Lat: {lat}, Lon: {lon}")
+
+# Tres valores
+persona = ("Ana", 28, "Ingeniera")
+nombre, edad, cargo = persona
+print(f"{nombre} tiene {edad} anos y es {cargo}")</code></pre>
+            </div>
+
+            <h3>Desempaquetado extendido con *</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">numeros = (1, 2, 3, 4, 5)
+
+# El * captura el "resto" como lista
+primero, *resto = numeros
+print(primero)  # 1
+print(resto)    # [2, 3, 4, 5]
+
+primero, *medio, ultimo = numeros
+print(primero)  # 1
+print(medio)    # [2, 3, 4]
+print(ultimo)   # 5</code></pre>
+            </div>
+
+            <h3>Ignorar valores con _</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">registro = (101, "Ana", "ana@mail.com", "2024-01-15")
+
+# Solo me interesa el nombre y el correo
+_, nombre, correo, _ = registro
+print(f"{nombre}: {correo}")</code></pre>
+            </div>
+
+            <h3>Desempaquetado en bucle for</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">empleados = [
+    ("Ana", 28, 950000),
+    ("Luis", 35, 1200000),
+    ("Maria", 31, 1050000),
+]
+
+for nombre, edad, salario in empleados:
+    print(f"{nombre:&lt;10} {edad} anos  salario: {salario:,}")</code></pre>
+            </div>
+
+            <h3>Named tuples — tuplas con nombres de campo</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python">from collections import namedtuple
+
+# Definir la estructura
+Punto = namedtuple("Punto", ["x", "y"])
+Ciudad = namedtuple("Ciudad", ["nombre", "lat", "lon"])
+
+# Crear instancias
+origen = Punto(0, 0)
+p1     = Punto(3, 4)
+
+san_jose = Ciudad("San Jose", 9.9281, -84.0907)
+
+# Acceso por nombre (mas legible) o por indice
+print(san_jose.nombre)   # 'San Jose'
+print(san_jose.lat)      # 9.9281
+print(san_jose[2])       # -84.0907
+
+# Sigue siendo una tupla
+print(isinstance(san_jose, tuple))  # True</code></pre>
+            </div>
+
+            <h3>Tupla como clave de diccionario y swap sin variable temporal</h3>
+            <div class="code-block">
+              <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+              <pre><code class="language-python"># Clave compuesta en diccionario
+coords = {
+    (0, 0): "origen",
+    (1, 0): "derecha",
+    (0, 1): "arriba",
+}
+print(coords[(1, 0)])  # 'derecha'
+
+# Intercambio de variables sin variable temporal
+a = 10
+b = 20
+a, b = b, a
+print(a, b)  # 20  10</code></pre>
+            </div>
+          </div>
+
+          <!-- EJERCICIO -->
+          <div class="tab-panel" data-panel="ejercicio">
+            <div class="exercise-block">
+              <div class="exercise-header">
+                <div class="exercise-icon">🧪</div>
+                <h3>Ejercicio: distancia entre ciudades con coordenadas</h3>
+              </div>
+              <p>Tienes una lista de ciudades representadas como tuplas <code>(nombre, lat, lon)</code>. Usa desempaquetado, <code>namedtuple</code> y la fórmula de distancia euclidiana para analizar las distancias.</p>
+
+              <div class="code-block">
+                <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Código inicial</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+                <pre><code class="language-python">import math
+from collections import namedtuple
+
+# Datos de ciudades (nombre, latitud, longitud)
+ciudades_raw = [
+    ("San Jose",  9.9281,  -84.0907),
+    ("Cartago",   9.8641,  -83.9194),
+    ("Heredia",   9.9993,  -84.1168),
+    ("Alajuela",  10.0162, -84.2141),
+]
+
+# TODO 1: Define namedtuple Ciudad con campos nombre, lat, lon
+Ciudad = ...
+
+# TODO 2: Convierte ciudades_raw a una lista de Ciudad usando list comprehension
+ciudades = ...
+
+# TODO 3: Desempaqueta e imprime la primera ciudad
+primera = ciudades[0]
+# Imprime: San Jose: lat=9.9281, lon=-84.0907
+
+# TODO 4: Funcion distancia euclidiana entre dos Ciudad
+def distancia(c1, c2):
+    ...
+
+# TODO 5: Calcula distancia entre San Jose y Cartago
+
+# TODO 6: Ordena las ciudades por latitud (ascendente)
+# Pista: usa sorted() con key=</code></pre>
+              </div>
+
+              <details class="solution-details">
+                <summary>Ver solución</summary>
+                <div>
+                  <div class="code-block">
+                    <div class="code-header"><div class="code-header-left"><div class="code-dots"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Solución</span></div><button class="copy-btn" aria-label="Copiar"></button></div>
+                    <pre><code class="language-python">import math
+from collections import namedtuple
+
+# Datos de ciudades
+ciudades_raw = [
+    ("San Jose",  9.9281,  -84.0907),
+    ("Cartago",   9.8641,  -83.9194),
+    ("Heredia",   9.9993,  -84.1168),
+    ("Alajuela",  10.0162, -84.2141),
+]
+
+# 1. Definir namedtuple
+Ciudad = namedtuple("Ciudad", ["nombre", "lat", "lon"])
+
+# 2. Convertir lista de tuplas a lista de Ciudad
+ciudades = [Ciudad(*c) for c in ciudades_raw]
+
+# 3. Desempaquetar e imprimir la primera ciudad
+primera = ciudades[0]
+print(f"{primera.nombre}: lat={primera.lat}, lon={primera.lon}")
+# San Jose: lat=9.9281, lon=-84.0907
+
+# 4. Distancia euclidiana (en grados — aproximacion simple)
+def distancia(c1, c2):
+    return math.sqrt((c1.lat - c2.lat)**2 + (c1.lon - c2.lon)**2)
+
+# 5. Distancia San Jose - Cartago
+sj = ciudades[0]
+ca = ciudades[1]
+d = distancia(sj, ca)
+print(f"Distancia {sj.nombre} - {ca.nombre}: {d:.4f} grados")
+
+# 6. Ordenar por latitud ascendente
+por_latitud = sorted(ciudades, key=lambda c: c.lat)
+print("\nCiudades de sur a norte:")
+for ciudad in por_latitud:
+    print(f"  {ciudad.nombre:&lt;12} lat={ciudad.lat}")</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <nav style="display:flex;justify-content:space-between;align-items:center;padding:var(--sp-8) 0;border-top:1px solid var(--border-faint);margin-top:var(--sp-8);">
+          <a href="05_listas.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            05. Listas
+          </a>
+          <a href="07_sets.html" style="display:flex;align-items:center;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary);" onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
+            07. Sets
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </nav>
+        <footer class="page-footer"><span>Grow Up Data Analytics · Python para Ciencia de Datos</span></footer>
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/copy-code.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/tabs.js"></script>
+  <script src="../js/theme.js"></script>
+</body>
+</html>
