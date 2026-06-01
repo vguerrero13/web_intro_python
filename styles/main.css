@@ -902,8 +902,8 @@ html {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(163, 230, 53, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(163, 230, 53, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(33, 88, 149, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(33, 88, 149, 0.07) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%);
   pointer-events: none;
@@ -911,13 +911,27 @@ html {
 
 .hero-glow {
   position: absolute;
-  width: 600px;
-  height: 600px;
+  width: 700px;
+  height: 700px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(163, 230, 53, 0.06) 0%, transparent 70%);
+  background: radial-gradient(circle,
+    rgba(0, 200, 192, 0.07) 0%,
+    rgba(33, 88, 149, 0.06) 40%,
+    transparent 70%);
   top: 50%;
   left: 50%;
   transform: translate(-50%, -60%);
+  pointer-events: none;
+}
+
+/* Línea divisora decorativa entre hero y módulos */
+#modulos { position: relative; }
+#modulos::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
+  width: 1px; height: 80px;
+  background: linear-gradient(180deg, transparent, rgba(0,200,192,0.35), transparent);
   pointer-events: none;
 }
 
@@ -989,16 +1003,18 @@ html {
   justify-content: center;
   gap: var(--sp-8);
   padding: var(--sp-6) var(--sp-8);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
+  background: rgba(25, 32, 53, 0.80);    /* fondo oscuro en dark mode */
+  border: 1px solid rgba(33, 88, 149, 0.30);
   border-radius: var(--r-xl);
   margin: 0 auto;
   width: fit-content;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 .stat-divider {
   width: 1px;
   height: 28px;
-  background: var(--border-subtle);
+  background: rgba(33, 88, 149, 0.30);
 }
 .stat-item { text-align: center; }
 .stat-value {

@@ -20,6 +20,19 @@
     document.documentElement.setAttribute('data-theme', theme);
     try { localStorage.setItem(STORAGE_KEY, theme); } catch (_) {}
     updateButton(theme);
+    swapChartImages(theme);
+  }
+
+  /* Intercambia las imágenes de charts PNG según el tema */
+  function swapChartImages(theme) {
+    document.querySelectorAll('.chart-img-block img[data-light-src]').forEach(function(img) {
+      if (theme === 'light') {
+        if (!img.dataset.darkSrc) img.dataset.darkSrc = img.src;
+        img.src = img.dataset.lightSrc;
+      } else {
+        if (img.dataset.darkSrc) img.src = img.dataset.darkSrc;
+      }
+    });
   }
 
   function updateButton(theme) {
@@ -40,6 +53,7 @@
     var btn = document.getElementById('themeToggle');
     if (btn) btn.addEventListener('click', toggle);
     updateButton(currentTheme());
+    swapChartImages(currentTheme());  /* aplicar imagen correcta al cargar */
   });
 
   /* Expuesto globalmente para uso desde onclicks inline si se necesita */

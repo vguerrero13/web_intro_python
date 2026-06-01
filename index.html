@@ -17,61 +17,7 @@
   <link rel="stylesheet" href="styles/main.css">
   <link rel="stylesheet" href="styles/animations.css">
 
-  <!-- ── Landing page — hero-specific styles ── -->
-  <style>
-    /* Grid de fondo azul en el hero */
-    .hero-grid-bg {
-      background-image:
-        linear-gradient(rgba(33, 88, 149, 0.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(33, 88, 149, 0.07) 1px, transparent 1px);
-    }
-
-    /* Glow del hero: teal + azul profundo */
-    .hero-glow {
-      background: radial-gradient(circle,
-        rgba(0, 200, 192, 0.07) 0%,
-        rgba(33, 88, 149, 0.06) 40%,
-        transparent 70%);
-      width: 700px;
-      height: 700px;
-    }
-
-    /* Gradiente del título "Python": teal → ámbar */
-    .hero-title .gradient-text {
-      background: linear-gradient(125deg, #00c8c0 0%, #00a89f 35%, #f9b62d 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* Stats box con tinte azul */
-    .hero-stats {
-      background: rgba(25, 32, 53, 0.80);
-      border-color: rgba(33, 88, 149, 0.30);
-      backdrop-filter: blur(10px);
-    }
-    .stat-divider { background: rgba(33, 88, 149, 0.30); }
-
-    /* Línea divisora decorativa antes de módulos */
-    #modulos { position: relative; }
-    #modulos::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 50%; transform: translateX(-50%);
-      width: 1px; height: 80px;
-      background: linear-gradient(180deg, transparent, rgba(0,200,192,0.35), transparent);
-    }
-
-    /* Separadores de sección y footer */
-    .stack-section   { border-top-color: rgba(33, 88, 149, 0.15); }
-    .landing-footer  { border-top-color: rgba(33, 88, 149, 0.15); }
-
-    /* Topic chips en las cards */
-    .topic-chip {
-      background: rgba(33, 88, 149, 0.15);
-      border-color: rgba(33, 88, 149, 0.25);
-    }
-  </style>
+  <!-- Estilos del landing movidos a styles/main.css para soporte correcto de temas -->
   <!-- Tema aplicado antes del render para evitar flash -->
   <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
