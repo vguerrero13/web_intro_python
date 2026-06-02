@@ -156,6 +156,11 @@
   --dur-enter:   560ms;
 }
 
+/* === FONT SIZE SCALING === */
+/* Escalar font-size raíz es suficiente — todo lo que usa rem se ajusta solo */
+html[data-font-size="large"]  { font-size: 112.5%; }  /* ~18px base */
+html[data-font-size="xlarge"] { font-size: 125%;    }  /* ~20px base */
+
 /* === CSS RESET === */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { font-size: 16px; scroll-behavior: smooth; text-size-adjust: 100%; }
@@ -1521,9 +1526,10 @@ html {
   transition: color var(--dur-fast), background var(--dur-fast), border-color var(--dur-fast);
   flex-shrink: 0;
 }
-/* En el app-header (páginas de contenido): reordena visualmente al extremo derecho */
+/* En el app-header: breadcrumb centro · A · 🌙 · margen derecho */
 .app-header .header-breadcrumb { order: 1; }
-.app-header .theme-toggle      { order: 2; margin-right: var(--sp-4); }
+.app-header .font-toggle       { order: 2; }   /* A primero */
+.app-header .theme-toggle      { order: 3; margin-right: var(--sp-4); } /* 🌙 al final */
 .theme-toggle:hover {
   color: var(--text-primary);
   background: var(--bg-elevated);
@@ -1531,3 +1537,46 @@ html {
 }
 [data-theme="light"] .theme-toggle { color: #475569; border-color: rgba(33,88,149,0.20); }
 [data-theme="light"] .theme-toggle:hover { color: #0f172a; background: #e8eef8; }
+
+/* ── Font size toggle button ── */
+.font-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-md);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: var(--w-bold);
+  letter-spacing: -0.02em;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: color var(--dur-fast), background var(--dur-fast), border-color var(--dur-fast);
+  flex-shrink: 0;
+  user-select: none;
+}
+.font-toggle:hover {
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  border-color: var(--border-default);
+}
+/* Indica cuándo el texto está aumentado */
+.font-toggle[data-size="large"],
+.font-toggle[data-size="xlarge"] {
+  color: var(--accent);
+  border-color: var(--border-accent);
+  background: var(--accent-muted);
+}
+.app-header .font-toggle { margin-right: var(--sp-2); }
+[data-theme="light"] .font-toggle { color: #475569; border-color: rgba(33,88,149,0.20); }
+[data-theme="light"] .font-toggle:hover { color: #0f172a; background: #e8eef8; }
+[data-theme="light"] .font-toggle[data-size="large"],
+[data-theme="light"] .font-toggle[data-size="xlarge"] {
+  color: #006d80;
+  border-color: rgba(0,158,151,0.35);
+  background: rgba(0,158,151,0.08);
+}

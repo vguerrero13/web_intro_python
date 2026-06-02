@@ -19,6 +19,8 @@
   <link rel="stylesheet" href="../../styles/charts.css">
   <!-- Tema aplicado antes del render para evitar flash -->
   <script>(function(){var t=localStorage.getItem('gu-theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <!-- Tamaño de fuente aplicado antes del render -->
+  <script>(function(){var f=localStorage.getItem('gu-font')||'normal';document.documentElement.setAttribute('data-font-size',f);})();</script>
 </head>
 <body class="app-shell" data-page="matplotlib-bar">
 
@@ -44,7 +46,8 @@
       <span class="breadcrumb-sep">/</span>
       <span class="breadcrumb-item">03. Bar chart</span>
     </nav>
-  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
+      <button class="font-toggle" id="fontToggle" title="Texto grande">A</button>
+    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema"></button>
   </header>
 
   <div class="app-body">
@@ -623,5 +626,6 @@ plt.show()</code></pre>
   <script src="../../js/navigation.js"></script>
   <script src="../../js/tabs.js"></script>
   <script src="../../js/theme.js"></script>
+  <script src="../../js/fontsize.js"></script>
 </body>
 </html>
