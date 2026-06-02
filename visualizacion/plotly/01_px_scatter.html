@@ -327,42 +327,6 @@ px.scatter(df, x="x", y="y",
                 loading="lazy">
               </iframe>
             </div>
-
-
-            <h2>Resultado interactivo</h2>
-            <p>El gráfico siguiente es 100% interactivo — hover para ver valores exactos, scroll para zoom, arrastrar para pan, y el botón de cámara exporta PNG.</p>
-            <div class="chart-plotly-block">
-              <div class="chart-plotly-header">
-                <span class="chart-plotly-badge">Plotly — Interactivo</span>
-                <span class="chart-plotly-hint">Hover · Zoom · Pan · Exportar PNG</span>
-              </div>
-              <div id="chart-px-scatter-01"></div>
-            </div>
-            <script>
-              // Carga el fragmento HTML generado por generate_charts.py
-              (function() {
-                var target = document.getElementById('chart-px-scatter-01');
-                if (!target) return;
-                fetch('../../assets/charts/plotly/01_px_scatter.html')
-                  .then(function(r){ return r.text(); })
-                  .then(function(html){
-                    var tmp = document.createElement('div');
-                    tmp.innerHTML = html;
-                    // Ejecutar scripts dentro del fragmento
-                    tmp.querySelectorAll('script').forEach(function(s){
-                      var ns = document.createElement('script');
-                      if(s.src){ ns.src = s.src; ns.async = false; }
-                      else { ns.textContent = s.textContent; }
-                      document.head.appendChild(ns);
-                    });
-                    // Insertar solo el div del gráfico (no los script tags ya ejecutados)
-                    tmp.querySelectorAll('script').forEach(function(s){ s.remove(); });
-                    target.appendChild(tmp);
-                  })
-                  .catch(function(){ target.innerHTML = '<p style="padding:1rem;color:#8a94a6;">Ejecuta generate_charts.py para generar el gráfico.</p>'; });
-              })();
-            </script>
-
             <h2>Código que genera el gráfico</h2>
             <div class="code-block">
               <div class="code-header"><div class="code-header-left"><div class="code-dots" aria-hidden="true"><span class="code-dot code-dot--red"></span><span class="code-dot code-dot--yellow"></span><span class="code-dot code-dot--green"></span></div><span class="lang-badge"><span class="lang-badge-icon lang-badge-icon--python"></span>Python</span></div><button class="copy-btn"></button></div>
