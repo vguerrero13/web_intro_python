@@ -320,37 +320,21 @@ px.histogram(df, x="valor",
           <!-- TAB: EJEMPLOS -->
           <div class="tab-panel prose" data-panel="ejemplos">
 
-            <!-- CHART INTERACTIVO: generado con generate_charts.py -->
+
+            <!-- CHART INTERACTIVO — iframe (confiable en sitios estáticos) -->
             <div class="chart-plotly-block">
               <div class="chart-plotly-header">
                 <span class="chart-plotly-badge">Plotly — Interactivo</span>
                 <span class="chart-plotly-hint">Hover · Zoom · Pan · Exportar PNG</span>
               </div>
-              <div id="chart-04-px-histogram"></div>
+              <iframe
+                src="../../assets/charts/plotly/04_px_histogram.html"
+                style="width:100%;height:460px;border:none;"
+                title="Grafico interactivo Plotly"
+                loading="lazy">
+              </iframe>
             </div>
-            <script>
-            (function(){
-              var el = document.getElementById('chart-04-px-histogram');
-              if(!el) return;
-              fetch('../../assets/charts/plotly/04_px_histogram.html')
-                .then(function(r){return r.text();})
-                .then(function(html){
-                  var d = document.createElement('div');
-                  d.innerHTML = html;
-                  d.querySelectorAll('script').forEach(function(s){
-                    var ns = document.createElement('script');
-                    if(s.src){ns.src=s.src; ns.async=false;}
-                    else{ns.textContent=s.textContent;}
-                    document.head.appendChild(ns);
-                  });
-                  d.querySelectorAll('script').forEach(function(s){s.remove();});
-                  el.appendChild(d);
-                })
-                .catch(function(){
-                  el.innerHTML='<p style="padding:1rem;color:#8a94a6;">Ejecuta generate_charts.py para ver este gráfico.</p>';
-                });
-            })();
-            </script>
+
 
             <h2>Ejemplo 1: Distribucion con marginal box</h2>
             <div class="code-block">
